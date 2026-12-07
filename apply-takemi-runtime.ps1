@@ -349,3 +349,29 @@ foreach ($destination in @($savedTheme)) {
 }
 
 Write-Output ("Takemi runtime supplement installed for Dream Skin " + $runtimeVersion + ". Select the saved theme from the tray, then restart or refresh Codex.")
+
+# Refresh only an already active Takemi session; installing must not switch themes.
+$statePath = Join-Path $StateRoot 'state.json'
+$activeTheme = Join-Path $StateRoot 'active-theme'
+$activeConfig = Join-Path $activeTheme 'theme.json'
+if ((Test-Path -LiteralPath $statePath) -and (Test-Path -LiteralPath $activeConfig) -and
+    -not (Test-Path -LiteralPath (Join-Path $StateRoot 'paused'))) {
+  try {
+    $active = Get-Content -LiteralPath $activeConfig -Raw | ConvertFrom-Json
+    $session = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+    if ($active.id -ceq 'p5r-tae-takemi-ethy' -and
+        $session.port -ge 1024 -and $session.port -le 65535 -and
+        [string]$session.browserId -match '^[0-9a-fA-F-]{36}$') {
+      $injector = Join-Path $EngineRoot 'scripts\injector.mjs'
+      $refreshOutput = & $bundledNode $injector --once --port $session.port --browser-id $session.browserId --theme-dir $activeTheme
+      if ($LASTEXITCODE -ne 0) { throw 'The live theme refresh failed.' }
+      $refresh = ($refreshOutput -join "`n") | ConvertFrom-Json
+      if (-not $refresh.targets -or @($refresh.targets | Where-Object { -not $_.result.pass }).Count) {
+        throw 'The live theme refresh was not verified.'
+      }
+      Write-Output 'The active Takemi theme was refreshed and verified.'
+    }
+  } catch {
+    Write-Warning 'Runtime installed. Select the saved Takemi theme again to refresh its appearance.'
+  }
+}

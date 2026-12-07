@@ -8,11 +8,13 @@ P5R red, white, and black visuals · Native control restyling · Static low-over
 
 [P5R · Tae Takemi Theme Background](./p5r-tae-takemi-ethy-theme/background.webp)
 
-> Current theme version: `v1.3.4`. The full Windows and macOS runtime patches currently support **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22**.
+> Current theme version: `v1.3.5`. The full Windows and macOS runtime patches currently support **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22**.
+
+After upgrading Dream Skin, rerun the theme installer to restore the full appearance.
 
 This project is an independently maintained fork based on [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin), focused on the Persona 5 Royal / Tae Takemi visual style, interface readability hierarchy, low-overhead static presentation, and theme localization.
 
-The v1.3.4 release files are located directly in the repository root, including the base theme, full visual override styles, and the one-click Windows installer.
+The v1.3.5 release files are located directly in the repository root, including the base theme, full visual override styles, and the one-click Windows installer.
 
 ## Features
 
@@ -120,7 +122,7 @@ Restore the original Dream Skin runtime while keeping the base Tae Takemi theme:
 
 | Item | Status |
 | --- | --- |
-| Theme version | `v1.3.4` |
+| Theme version | `v1.3.5` |
 | Windows full runtime theme | ✅ Verified with Dream Skin `1.5.20 / 1.5.21 / 1.5.22` |
 | Windows base theme ZIP | ✅ |
 | macOS base theme ZIP | ✅ |
