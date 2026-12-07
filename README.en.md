@@ -8,11 +8,11 @@ P5R red, white, and black visuals · Native control restyling · Static low-over
 
 [P5R · Tae Takemi Theme Background](./p5r-tae-takemi-ethy-theme/background.webp)
 
-> Current theme version: `v1.3.3`. The full Windows and macOS runtime patches currently support **Codex Dream Skin 1.5.20 / 1.5.21**.
+> Current theme version: `v1.3.4`. The full Windows and macOS runtime patches currently support **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22**.
 
 This project is an independently maintained fork based on [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin), focused on the Persona 5 Royal / Tae Takemi visual style, interface readability hierarchy, low-overhead static presentation, and theme localization.
 
-The v1.3.3 release files are located directly in the repository root, including the base theme, full visual override styles, and the one-click Windows installer.
+The v1.3.4 release files are located directly in the repository root, including the base theme, full visual override styles, and the one-click Windows installer.
 
 ## Features
 
@@ -29,7 +29,7 @@ The v1.3.3 release files are located directly in the repository root, including 
 
 ### Windows: One-click full theme installation
 
-The full theme currently supports **Codex Dream Skin 1.5.20 / 1.5.21**.
+The full theme currently supports **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22**.
 
 1. Install and launch Codex Dream Skin from [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin).
 2. Confirm that both Codex Desktop and Dream Skin open normally.
@@ -60,7 +60,7 @@ This directory stores the original runtime files.
 
 ### macOS: One-click full theme installation
 
-Install and launch Codex Dream Skin 1.5.20 / 1.5.21 first, then double-click the following file inside the repository's `macos` folder:
+Install and launch Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 first, then double-click the following file inside the repository's `macos` folder:
 
 ```text
 Install-Takemi-Theme.command
@@ -120,8 +120,8 @@ Restore the original Dream Skin runtime while keeping the base Tae Takemi theme:
 
 | Item | Status |
 | --- | --- |
-| Theme version | `v1.3.3` |
-| Windows full runtime theme | ✅ Verified with Dream Skin `1.5.20 / 1.5.21` |
+| Theme version | `v1.3.4` |
+| Windows full runtime theme | ✅ Verified with Dream Skin `1.5.20 / 1.5.21 / 1.5.22` |
 | Windows base theme ZIP | ✅ |
 | macOS base theme ZIP | ✅ |
 | macOS full runtime theme | ✅ Complete |
