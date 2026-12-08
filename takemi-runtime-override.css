@@ -1013,16 +1013,16 @@ html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]:h
   transform: rotate(-1.5deg) !important;
 }
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]
-  [class~="group/settings"] > div > section {
+  [class~="group/settings"] > div > :is(section, div:has(> [class~="@container/settings-row"])) {
   color: #fff !important;
-  background: rgba(7, 7, 10, .72) !important;
+  background: rgba(7, 7, 10, .96) !important;
   border: 1px solid rgba(255, 255, 255, .45) !important;
   border-left: 5px solid #e90019 !important;
   border-radius: 4px 17px 4px 14px !important;
   box-shadow: 5px 7px 20px rgba(0, 0, 0, .22) !important;
   backdrop-filter: blur(8px) saturate(110%) !important;
   -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
-  padding: 10px 4px !important;
+  padding: 10px 12px !important;
 }
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]
   [class~="group/settings"] > div > section section {
@@ -1042,8 +1042,8 @@ html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]
   -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
 }
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]
-  [class~="group/settings"] > div > section :is(.text-secondary, .text-tertiary) {
-  color: rgba(255, 255, 255, .78) !important;
+  [class~="group/settings"] > div > :is(section, div:has(> [class~="@container/settings-row"])) :is(.text-secondary, .text-tertiary) {
+  color: #d5d5db !important;
 }
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]
   [class~="group/settings"] > div > section button:not([role="switch"]):is(:hover, :focus-visible) {
@@ -1166,7 +1166,7 @@ html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]:h
   text-shadow: 1px 2px 0 #000 !important;
 }
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]:has(h1.heading-xl)
-  [class~="group/settings"] [style*="--color-background-panel"] {
+  [class~="group/settings"] [style*="--color-background-panel"]:not(:has(> [class~="@container/settings-row"])) {
   background: rgba(8, 8, 11, .88) !important;
   border-color: rgba(255, 255, 255, .4) !important;
   backdrop-filter: blur(8px) saturate(108%) !important;
