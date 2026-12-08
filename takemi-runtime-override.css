@@ -794,6 +794,16 @@ html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] [data-ds-part="dialog"] {
   -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
 }
 
+/* Native anchor positioning must not acquire a containing block from blur. */
+html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: blur(8px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
+}
+
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] [data-ds-part="dialog"]
   button:is(.bg-primary-solid, [data-color="primary"][data-variant="solid"]) {
   color: #fff !important;
@@ -973,6 +983,16 @@ html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] [data-codex-terminal="true"
 }
 
 /* Settings pages share a translucent black pane over the portrait. */
+/* Current settings headers use a titleContent prefix instead of _shell_. */
+html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]:has([class~="group/settings"])
+  [class*="titleContent-"]:has(> h1.heading-xl) {
+  padding: 8px 14px !important;
+  color: #fff !important;
+  background: rgba(8, 8, 11, .94) !important;
+  border-left: 4px solid #e90019 !important;
+  border-radius: 2px 12px 2px 10px !important;
+}
+
 html[data-dream-skin-theme-id="p5r-tae-takemi-ethy"] main[data-ds-part="main"]:has([class~="group/settings"]) [class~="electron:bg-surface"] {
   background: transparent !important;
 }
