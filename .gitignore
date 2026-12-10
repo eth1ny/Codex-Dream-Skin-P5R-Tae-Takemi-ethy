@@ -5,3 +5,16 @@ _validator-stage/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local build outputs and task evidence
+**/bin/
+**/obj/
+**/.build*/
+node_modules/
+windows/runtime/node/
+windows/assets/theme-manager/
+macos/release/
+windows/release/
+TASK_PROGRESS.md
+**/__pycache__/
+*.pdb

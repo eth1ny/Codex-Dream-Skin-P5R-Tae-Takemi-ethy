@@ -3,7 +3,7 @@
 set -euo pipefail
 . "$(cd "$(dirname "$0")" && pwd -P)/common-macos.sh"
 
-PORT=9341
+PORT=9441
 PORT_EXPLICIT="false"
 SCREENSHOT=""
 RELOAD="false"

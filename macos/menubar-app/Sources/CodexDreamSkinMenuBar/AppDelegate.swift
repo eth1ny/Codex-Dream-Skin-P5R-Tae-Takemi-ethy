@@ -22,10 +22,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
   private let menu = NSMenu()
   private var snapshot = StatusSnapshot()
   private var menuTracking = false
-  private var transparencyThemeID = ""
-  private var transparencySlider: NSSlider?
-  private var transparencyLabel: NSTextField?
-  private var transparencyResetItem: NSMenuItem?
   private var statusRefreshRunning = false
   private var operationInFlight = false
   private var engineInstallInFlight = false
@@ -38,21 +34,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
   private var availableUpdate: (version: String, releaseURL: String)?
   private var updateCheckInFlight = false
   private lazy var communityHTTP = BoundedCommunityHTTPClient(
-    userAgent: "CodexDreamSkin/\(appVersion)"
+    userAgent: "TakemiDreamSkin/\(appVersion)"
   )
   private let requiredEngineRelativePaths = [
     "VERSION",
     "assets/dream-skin.css",
-    "assets/portal-hero.png",
+    "assets/background.webp",
+    "assets/theme.css",
     "assets/renderer-inject.js",
     "assets/safe-css-policy.json",
     "assets/safe-css-validator.mjs",
     "assets/selectors.json",
     "assets/theme-package-validator.mjs",
     "assets/theme-preferences.mjs",
+    "assets/appearance-presets.json",
     "assets/theme.json",
-    "presets/preset-gothic-void-crusade/background.jpg",
-    "presets/preset-gothic-void-crusade/theme.json",
+    "presets/preset-takemi-default/background.webp",
+    "presets/preset-takemi-default/theme.json",
+    "presets/preset-takemi-default/theme.css",
     "scripts/apply-from-menubar-macos.sh",
     "scripts/apply-community-theme-macos.sh",
     "scripts/check-update-macos.sh",
@@ -89,12 +88,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
   }
 
   private var installedEngineURL: URL {
-    homeURL.appendingPathComponent(".codex/codex-dream-skin-studio", isDirectory: true)
+    homeURL.appendingPathComponent(".codex/takemi-dream-skin", isDirectory: true)
   }
 
   private var stateRootURL: URL {
     homeURL.appendingPathComponent(
-      "Library/Application Support/CodexDreamSkinStudio",
+      "Library/Application Support/TakemiDreamSkin",
       isDirectory: true
     )
   }
@@ -227,9 +226,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
       return true
     }
     mark.isTemplate = true
-    mark.accessibilityDescription = "Codex Dream Skin"
+    mark.accessibilityDescription = "Takemi Dream Skin"
     button.image = mark
-    button.toolTip = "Codex Dream Skin"
+    button.toolTip = "Takemi Dream Skin"
     rebuildMenu()
   }
 
@@ -355,7 +354,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
     addSavedThemesMenu(enabled: enabled, to: submenu)
     addDeleteThemesMenu(enabled: enabled, to: submenu)
     submenu.addItem(.separator())
-    addTransparencyControl(enabled: enabled, to: submenu)
+    addActionItem(copy.resolvedLanguage == .chinese ? "外观设置…" : "Appearance settings…",
+                  action: #selector(editAppearance), enabled: enabled && activeAppearanceTheme() != nil, to: submenu)
     submenu.addItem(.separator())
     addActionItem(copy.text(.openThemes), action: #selector(openThemesFolder), to: submenu)
     addActionItem(copy.text(.openImages), action: #selector(openImagesFolder), to: submenu)
@@ -367,7 +367,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
     stateRootURL.appendingPathComponent("theme-preferences.json")
   }
 
-  private func activeTransparencyTheme() -> (id: String, authored: Int)? {
+  private func activeAppearanceTheme() -> (id: String, authored: ThemeTransparencyPreferences.Entry)? {
     let url = stateRootURL.appendingPathComponent("theme/theme.json")
     guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
     defer { try? handle.close() }
@@ -375,72 +375,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
           let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
           let id = object["id"] as? String, !id.isEmpty else { return nil }
     let colors = object["colors"] as? [String: Any]
-    return (id, authoredThemeTransparency(panel: colors?["panel"] as? String))
+    return (id, .init(transparency: Double(authoredThemeTransparency(panel: colors?["panel"] as? String))))
   }
 
-  private func transparencyTitle(_ value: Int, following: Bool) -> String {
-    let chinese = copy.resolvedLanguage == .chinese
-    let title = chinese ? "背景透明度：\(value)%" : "Background transparency: \(value)%"
-    return following ? title + (chinese ? " · 跟随主题" : " · Theme default") : title
-  }
-
-  private func addTransparencyControl(enabled: Bool, to submenu: NSMenu) {
-    guard let theme = activeTransparencyTheme() else { return }
-    let preferences = try? ThemeTransparencyPreferences.read(from: transparencyPreferencesURL)
-    let override = preferences?.themes[theme.id]?.transparency
-    let value = override.map { Int($0.rounded()) } ?? theme.authored
-    transparencyThemeID = theme.id
-    let chinese = copy.resolvedLanguage == .chinese
-    let view = NSView(frame: NSRect(x: 0, y: 0, width: 310, height: 82))
-    let label = NSTextField(labelWithString: transparencyTitle(value, following: override == nil))
-    label.frame = NSRect(x: 18, y: 55, width: 280, height: 20)
-    label.font = .menuFont(ofSize: 12)
-    view.addSubview(label)
-    let slider = NSSlider(value: Double(value), minValue: 0, maxValue: 100,
-                          target: self, action: #selector(changeTransparency(_:)))
-    slider.frame = NSRect(x: 18, y: 27, width: 274, height: 24)
-    slider.isContinuous = false // AppKit sends the action on release (and keyboard adjustment).
-    slider.isEnabled = enabled
-    slider.setAccessibilityLabel(chinese ? "背景透明度" : "Background transparency")
-    view.addSubview(slider)
-    let limits = NSTextField(labelWithString: chinese ? "0% 不透明                       100% 全透明" : "0% Opaque                          100% Transparent")
-    limits.frame = NSRect(x: 18, y: 6, width: 280, height: 18)
-    limits.font = .systemFont(ofSize: 10)
-    limits.textColor = .secondaryLabelColor
-    view.addSubview(limits)
-    let item = NSMenuItem()
-    item.view = view
-    submenu.addItem(item)
-    let reset = addActionItem(chinese ? "跟随主题" : "Follow theme", action: #selector(resetTransparency), enabled: enabled, to: submenu)
-    reset.state = override == nil ? .on : .off
-    transparencySlider = slider
-    transparencyLabel = label
-    transparencyResetItem = reset
-  }
-
-  private func saveTransparency(_ value: Int?) {
-    guard let theme = activeTransparencyTheme(), theme.id == transparencyThemeID else { return }
-    do {
-      var preferences = try ThemeTransparencyPreferences.read(from: transparencyPreferencesURL)
-      preferences.themes[theme.id] = value.map { .init(transparency: Double($0)) }
-      try preferences.write(to: transparencyPreferencesURL)
-      transparencySlider?.integerValue = value ?? theme.authored
-      transparencyLabel?.stringValue = transparencyTitle(value ?? theme.authored, following: value == nil)
-      transparencyResetItem?.state = value == nil ? .on : .off
-    } catch {
-      let chinese = copy.resolvedLanguage == .chinese
-      showError(title: chinese ? "无法保存透明度" : "Could not save transparency",
-                message: chinese ? "设置未保存，请检查本地设置文件后重试。" : "Settings were not saved. Check the local settings file and try again.")
+  private func appearancePresets() -> [ThemeTransparencyPreferences.AppearancePreset: ThemeTransparencyPreferences.Entry] {
+    for engine in [bundledEngineURL, installedEngineURL].compactMap({ $0 }) {
+      let url = engine.appendingPathComponent("assets/appearance-presets.json")
+      if let presets = try? ThemeTransparencyPreferences.readAppearancePresets(from: url) { return presets }
     }
+    return [:]
   }
 
-  @objc private func changeTransparency(_ sender: NSSlider) {
-    let value = min(100, max(0, Int(sender.doubleValue.rounded())))
-    saveTransparency(value)
-  }
-
-  @objc private func resetTransparency() {
-    saveTransparency(nil)
+  @MainActor
+  @objc private func editAppearance() {
+    guard !operationInFlight, !engineInstallInFlight, !themeRecoveryInFlight, !snapshot.busy,
+          let theme = activeAppearanceTheme() else { return }
+    let chinese = copy.resolvedLanguage == .chinese
+    operationInFlight = true
+    defer {
+      operationInFlight = false
+      rebuildMenu()
+    }
+    do {
+      let preferences = try ThemeTransparencyPreferences.read(from: transparencyPreferencesURL)
+      let original = preferences.themes[theme.id]
+      let originalProfiles = preferences.appearanceProfiles?[theme.id]
+      let presets = appearancePresets()
+      var draft = original ?? .init()
+      if let preset = draft.appearancePreset, draft.appearancePresetEditable != true, let template = presets[preset] {
+        draft = template
+        draft.appearancePreset = preset
+        draft.appearancePresetEditable = true
+      }
+      let initialDraft = draft
+      var session = ThemeTransparencyPreferences.AppearancePreview(
+        url: transparencyPreferencesURL, themeID: theme.id, original: original, originalProfiles: originalProfiles
+      )
+      activateForUserInteraction()
+      let editor = AppearanceSettings(draft: draft, authored: theme.authored, presets: presets,
+                                      profiles: originalProfiles ?? .init(), chinese: chinese) { [weak self] entry in
+        guard self?.activeAppearanceTheme()?.id == theme.id else {
+          throw ThemeTransparencyPreferences.AppearancePreview.Conflict.preferencesChanged
+        }
+        try session.update(entry == initialDraft ? original ?? .init() : entry)
+      } save: { [weak self] entry, library in
+        guard self?.activeAppearanceTheme()?.id == theme.id else {
+          throw ThemeTransparencyPreferences.AppearancePreview.Conflict.preferencesChanged
+        }
+        let unchangedPreset = entry == .init(appearancePreset: initialDraft.appearancePreset)
+          && initialDraft.appearancePreset.flatMap { presets[$0] } == initialDraft.profileSettings
+        let unchanged = (entry == initialDraft || unchangedPreset) && library == (originalProfiles ?? .init())
+        try session.save(unchanged ? original ?? .init() : entry, profiles: library)
+      }
+      if !editor.edit() { try session.cancel() }
+    } catch {
+      showError(title: chinese ? "无法更新外观设置" : "Could not update appearance settings",
+                message: chinese ? "请检查本地设置文件后重试。" : "Check the local settings file and try again.")
+    }
   }
 
   private func addLinksMenu() {
@@ -569,7 +560,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
     if themes.isEmpty {
       addDisabledItem(copy.text(.noSavedThemes), to: submenu)
     } else {
-      let activeID = activeTransparencyTheme()?.id ?? snapshot.themeID
+      let activeID = activeAppearanceTheme()?.id ?? snapshot.themeID
       for theme in themes {
         let active = theme.id.caseInsensitiveCompare(activeID) == .orderedSame
           || theme.id.caseInsensitiveCompare(snapshot.themeID) == .orderedSame
@@ -716,7 +707,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
       if result.succeeded,
          let parsed = StatusSnapshot(jsonData: Data(result.output.utf8)) {
         self.snapshot = parsed
-        self.statusItem.button?.toolTip = "Codex Dream Skin · \(self.copy.statusTitle(session: parsed.session, operation: parsed.operation))"
+        self.statusItem.button?.toolTip = "Takemi Dream Skin · \(self.copy.statusTitle(session: parsed.session, operation: parsed.operation))"
         self.statusItem.button?.appearsDisabled = parsed.session == "unknown" || parsed.session == "stale"
         self.rebuildMenu()
       }
@@ -1347,7 +1338,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         alert.addButton(withTitle: self.copy.text(.later))
         self.activateForUserInteraction()
         if alert.runModal() == .alertFirstButtonReturn,
-           let url = URL(string: "https://github.com/Fei-Away/Codex-Dream-Skin/releases/latest") {
+           let url = URL(string: "https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/latest") {
           NSWorkspace.shared.open(url)
         }
       } else {
@@ -1389,7 +1380,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         return
       }
       let releaseURL = (value["releaseUrl"] as? String)
-        ?? "https://github.com/Fei-Away/Codex-Dream-Skin/releases/latest"
+        ?? "https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/latest"
       self.availableUpdate = (version: latest, releaseURL: releaseURL)
       self.rebuildMenu()
       let lastNotifiedKey = "lastNotifiedUpdateVersion"
@@ -1402,16 +1393,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
   private func postUpdateAvailableNotification(version: String, releaseURL: String) {
     let content = UNMutableNotificationContent()
     if copy.resolvedLanguage == .chinese {
-      content.title = "Codex Dream Skin 有新版本"
+      content.title = "Takemi Dream Skin 有新版本"
       content.body = "\(version) 已发布，点按前往下载页面。"
     } else {
-      content.title = "Codex Dream Skin update available"
+      content.title = "Takemi Dream Skin update available"
       content.body = "\(version) is available. Click to open the download page."
     }
     content.sound = .default
     content.userInfo = ["releaseURL": releaseURL]
     let request = UNNotificationRequest(
-      identifier: "dreamskin-update-\(version)",
+      identifier: "takemi-update-\(version)",
       content: content,
       trigger: nil
     )
@@ -1420,7 +1411,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
 
   @objc private func openAvailableUpdate() {
     guard let url = URL(string: availableUpdate?.releaseURL
-      ?? "https://github.com/Fei-Away/Codex-Dream-Skin/releases/latest") else { return }
+      ?? "https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/latest") else { return }
     NSWorkspace.shared.open(url)
   }
 
@@ -1725,13 +1716,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
 
   private func legacyPluginURLs() -> [URL] {
     var candidates = [
-      stateRootURL.appendingPathComponent("menubar/codex_dream_skin.10s.sh")
+      stateRootURL.appendingPathComponent("menubar/takemi_dream_skin.10s.sh")
     ]
     if let pluginDirectory = UserDefaults(suiteName: "com.ameba.SwiftBar")?
       .string(forKey: "PluginDirectory"), !pluginDirectory.isEmpty {
       candidates.append(
         URL(fileURLWithPath: pluginDirectory, isDirectory: true)
-          .appendingPathComponent("codex_dream_skin.10s.sh")
+          .appendingPathComponent("takemi_dream_skin.10s.sh")
       )
     }
     var seen = Set<String>()

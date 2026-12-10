@@ -1,175 +1,140 @@
-# Codex Dream Skin · 女神异闻录5皇家版(P5R) · 武见妙 主题
+# Takemi Dream Skin · P5R 武见妙主题
 
-[English](./README.en.md)
+[English](README.en.md)
 
-**本项目为 Codex 制作的 Persona 5 Royal / 武见妙 风格沉浸式主题。**  
-P5R 红白黑视觉 · 原生控件换肤 · 静态低负载 · 中英文标题适配
-<img width="1726" height="1261" alt="002" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
+为 Codex 桌面端制作的 Persona 5 Royal / 武见妙主题：红白黑视觉、人物背景、玻璃质感消息区与原生控件换肤。
 
-[P5R · Tae Takemi 主题背景](./p5r-tae-takemi-ethy-theme/background.webp)
+<img width="1726" alt="P5R 武见妙主题效果参考" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
 
-> 当前主题版本：`v1.3.7`。Windows 与 macOS 完整运行时补丁目前适配 **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25**。
+> **当前正式版本：v1.5.26。完整主题适配基线：Codex Dream Skin 1.5.26。**
+> v3 表示本次三种交付方式的主题批次；正式发行号与内置引擎版本统一为 1.5.26，保证应用更新检测一致。
+> 三种方式均需要先安装 Codex 桌面应用。
 
-升级 Dream Skin 后，请重新运行主题安装器以恢复完整外观。
+[下载 v1.5.26](https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/tag/v1.5.26) · [本次更新](docs/releases/v1.5.26.md) · [上游项目](https://github.com/Fei-Away/Codex-Dream-Skin)
 
-本项目是基于 [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin) 持续维护的独立 fork，主要维护 Persona 5 Royal / 武见妙视觉、界面阅读层级、低负载静态表现与主题本地化。
+## 选哪一种？
 
-本仓库的 v1.3.7 发布文件直接位于仓库根目录，包括基础主题、完整视觉覆盖样式与 Windows 一键安装脚本。
+三个下载提供同一套武见妙主题，区别在于是否使用你现有的主题管理器。
 
-## 功能
+| 下载 | 适用系统 | 适合谁 | 是否需要原版 Dream Skin |
+| --- | --- | --- | --- |
+| **TakemiDreamSkin-v3.zip** | Windows / macOS | 已在使用原版管理器、经常切换皮肤，希望继续自行跟进上游的人 | **需要 1.5.26** |
+| **TakemiDreamSkin-Setup-v1.5.26.exe** | Windows x64 | 希望安装后直接使用武见妙主题，减少手动适配的人 | 不需要，已包含独立管理器和引擎 |
+| **TakemiDreamSkin-v1.5.26.dmg** | macOS 13 及以上 | 希望像安装普通 Mac 应用一样使用这套主题的人 | 不需要，已包含独立管理器和引擎 |
 
-- 以 **Persona 5 Royal / 武见妙** 为核心重新设计 Codex Desktop 首页、侧栏、输入区、聊天内容、思考过程与工具详情的视觉表现。
-- 使用红、白、黑为主的 P5R 风格界面层级，同时保留 Codex 原生控件和交互逻辑。
-- Chat、Codex 正文、Reasoning / Thinking 与展开的工具详情增加深色阅读蒙版，减少复杂背景对文字可读性的影响。
-- Tooltip、历史聊天 Hover Card 与 Radix 菜单使用统一的 P5R Floating Surface；选择器只依赖语义属性，不依赖中英文界面文案。
-- Terminal 使用单层深色阅读底，保留 ANSI 颜色与原生 xterm 行为，同时避免多层黑底叠加。
-- 侧边栏装饰主要由 CSS 实现，并跟随原生侧边栏的展开 / 收起状态。
-- 当前版本采用**静态低负载方案**，已移除早期测试中的角色动态贴图、HUD 动画、自动消息闪动和额外动态资源。
-- 语言切换后主题标题可随运行时 `lang` 变化刷新；Codex 其他原生文本仍由 Codex 自身的本地化系统负责。
+**已有 Dream Skin、想保留多主题选择：下载 ZIP。只想稳定使用这一套主题：Windows 下载 EXE，Mac 下载 DMG。**
 
-## 安装
+GitHub 自动生成的 `Source code (zip/tar.gz)` 是开发源码，不是上述纯净主题安装包。请从 Release 的 Assets 下载对应文件。
 
-### Windows ：一键安装完整主题
+## 方法一：ZIP，继续使用原版主题管理器
 
-完整主题当前适配 **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25**。
+### 适用情况
 
-1. 先从 [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin) 安装并启动 Codex Dream Skin。
-2. 确认 Codex Desktop 与 Dream Skin 可以正常打开。
-3. 下载本仓库 ZIP 并解压到任意位置。
-4. **双击仓库根目录中的 `Install-Takemi-Theme.bat`。**
-5. 等待安装完成后，在 Dream Skin 托盘菜单的 **Saved Themes / 已保存主题** 中选择 **P5R · Tae Takemi · ethy**。
-6. 重启或刷新 Codex。
+保留原版 Codex Dream Skin 的主题库和使用习惯，将武见妙作为其中一个主题。安装包只包含主题素材、必要的兼容文件和安装/恢复入口，不包含独立管理器、测试文件或构建缓存。
 
-批处理文件会调用同目录下的 `apply-takemi-runtime.ps1`。脚本会自动检查 Dream Skin 运行时版本；会检查运行时关键代码结构和语法，不会按固定版本号直接拒绝；不兼容时安全停止。
+完整外观需要少量原版管理器尚未开放的渲染能力。因此，此包既保存基础主题，也会为 **1.5.26** 安装配套的两份渲染文件；并非只有一张背景图的普通皮肤。
 
-安装过程中会修改：
+### Windows 安装
 
-```text
-%LOCALAPPDATA%\CodexDreamSkin\engine
-```
+1. 安装并打开原版 **Codex Dream Skin 1.5.26**。
+2. 下载 `TakemiDreamSkin-v3.zip`，完整解压。
+3. 双击解压目录内 `Windows/Install-Theme.bat`，查看完成提示。
+4. 在原版 Dream Skin 的 **Saved Themes / 已保存主题** 中选择 **P5R · Tae Takemi · v3**，点击 **应用**。
+5. 如果应用提示需要重启 Codex，按提示完成。
 
-中的 Dream Skin 本地运行时资源，并把主题复制到 Dream Skin 的本地主题目录。
+### Mac 安装
 
-首次修改前会自动创建：
+1. 安装原版 **Codex Dream Skin 1.5.26**，完整解压同一份 ZIP。
+2. 打开 `Mac/Install-Theme.command`。
+3. 在原版 Dream Skin 的已保存主题中选择 **P5R · Tae Takemi · v3**，点击应用，按提示完成重启。
+4. 若传输后双击提示没有执行权限，在终端输入 `bash `（末尾留一个空格），把该文件拖入终端，再回车。
 
-```text
-%LOCALAPPDATA%\CodexDreamSkin\backups\p5r-tae-takemi-ethy\<runtime-version>\
-```
+Windows 入口使用原版 Dream Skin 自带的 Node；Mac 优先查找已安装的 Node，再查找 Codex / ChatGPT 应用内的 Node。Mac 若找不到可用环境，需要 Node.js 22 或更高版本。普通使用不需要 Xcode。
 
-用于保存原始运行时文件。
+### 升级、恢复与注意事项
 
-> Dream Skin 更新到新版本后，不建议绕过版本检查。应先重新验证运行时结构、DOM 选择器和视觉覆盖，再提升兼容版本。
+- **先解压并运行安装入口，不要把整个 ZIP 拖入管理器的“导入主题”窗口。** 它包含兼容安装文件，不是受限导入器只接受的三文件主题 ZIP。
+- 安装不会替你切换当前主题，仍需在管理器中明确选择并应用。
+- 安装器先备份原版两份渲染文件；重复安装不会覆盖最初的备份。
+- 原版管理器升级可能覆盖这些兼容文件。**本次只验证并允许 1.5.26**；未知版本会停止安装，避免盲目覆盖。
+- 需要撤销兼容补丁时，Windows 运行 `Windows/Restore-Compatibility.bat`，Mac 运行 `Mac/Restore-Compatibility.command`。如果文件已被其他升级修改，恢复器会拒绝覆盖，请使用对应版本重新安装管理器。
+- 恢复兼容文件与切换主题是两件事；需要原生外观时，同时在管理器里恢复或暂停主题。
 
-### MacOS ：一键安装完整主题
+## 方法二：Windows EXE，独立安装使用
 
-先安装并启动 Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25，然后直接双击 根目录macos文件夹内：
+### 适用情况
 
-```text
-Install-Takemi-Theme.command
-```
+不想先安装原版管理器，也不想每次上游更新后手动重新适配，希望直接使用武见妙主题。
 
-### 🍎 macOS 安装问题解决方法
+安装程序包含独立的 **Takemi Dream Skin** 管理器、固定版本引擎及运行环境，无需另装 Node 或 .NET。支持 Windows 10 / 11 x64；仍需已安装 Codex 桌面应用。
 
-如果双击 `Install-Takemi-Theme.command` 时，提示**「没有正确的访问权限」**或 `Permission denied`，请按照以下步骤操作。
+### 安装与使用
 
-**第一步：给安装文件添加运行权限**
+1. 下载并运行 `TakemiDreamSkin-Setup-v1.5.26.exe`。
+2. 按安装向导完成安装，打开 **Takemi Dream Skin**。
+3. 选择默认武见妙主题，点击 **应用**；需要重启时按提示操作。
+4. 后续通过 Takemi Dream Skin 管理、暂停或恢复主题。
 
-1. 打开 Mac 自带的「终端」（Terminal）。
+它使用独立的应用和配置目录，不替换原版主题管理器。安装位置默认为当前用户的 `%LOCALAPPDATA%/Programs/TakemiDreamSkin`，状态位于 `%LOCALAPPDATA%/TakemiDreamSkin`。
 
-2. 复制下面的命令，粘贴到终端：
+原版管理器可以保留。切换使用方式前，请先在当前管理器中暂停/恢复主题并退出，避免两个管理器同时应用、互相覆盖。
 
-   `chmod +x`
+## 方法三：Mac DMG，独立应用
 
-3. 在命令末尾按一次**空格键**。
+### 适用情况
 
-4. 从 Finder 中找到 `Install-Takemi-Theme.command`，**用鼠标将它拖进终端窗口**。
+与 Windows EXE 对应，适合希望直接安装独立武见妙主题应用的 Mac 用户，不需要先安装原版 Dream Skin。
 
-5. 按下 **Enter（回车键）**。
+### 安装与使用
 
-终端没有显示任何内容或报错，就是正常现象，说明权限设置成功。
+1. 下载 `TakemiDreamSkin-v1.5.26.dmg` 并打开。
+2. 将 **Takemi Dream Skin.app** 拖入 **Applications / 应用程序**。
+3. 从应用程序中打开它，在菜单栏管理器内选择武见妙主题并应用。
+4. 根据提示启动或重启 Codex。
 
-**第二步：启动安装**
+DMG 为 macOS 13+ 的独立应用；安装使用不需要 Xcode，也不需要自行编译。应用配置位于 `~/Library/Application Support/TakemiDreamSkin`，引擎位于 `~/.codex/takemi-dream-skin`，与原版管理器分开。
 
-返回 Finder，直接**双击 `Install-Takemi-Theme.command`**，即可启动主题安装程序。
+本项目未提供 Apple Developer ID 公证承诺。遇到系统拦截时，应先核对来源和 SHA-256，再按 macOS 对已确认来源应用的正常打开流程处理；不要关闭系统安全保护。与 Windows 一样，请勿同时让原版管理器与独立版应用主题。
 
-如果希望直接从终端启动，也可以再次把该文件拖入终端，然后按回车。
+## v3 这次改了什么？
 
-✅ **只需设置一次权限，以后通常可以直接双击运行，无需重复操作。**
+- **三种交付**：保留适合原版管理器的纯净 ZIP，同时提供 Windows EXE 与 Mac DMG，用户自行选择。
+- **聊天与 Dot**：统一玻璃质感阅读背景，消除消息内外层深浅不一及重复底色；保留按钮、卡片和输入交互。
+- **首页与工作页**：修复聊天/工作切换按钮宽度、对话区域内居中与顶部挤压；优化工作页标题、输入框边框及推荐项。
+- **设置页**：统一卡片和文字可读性，补齐个人资料、应用快照、代码审查页面。
+- **侧栏与新标签页**：项目文件夹保留红色装饰，普通对话移除前置红色装饰；调整新标签页搜索框及功能卡片。
+- **Windows 图标**：改用取自人物背景、具有 P5R 风格的独立图标。
+- **维护方式**：共享维护双端渲染源，加入布局回归与兼容安装/恢复校验；独立版固定引擎，减少被原版管理器升级覆盖的情况。
 
-*注意：请仅运行从可信来源下载的安装文件。若系统出现开发者安全验证提示，则需要按照 macOS 的安全提示另行处理。*
+## 兼容范围与更新方式
 
-安装器会自动备份运行时、安装主题、立即应用并验证结果。
-
-终端方式：
-
-```bash
-./macos/apply-takemi-runtime-macos.sh --screenshot ./macos/local-evidence/takemi.png
-```
-
-只检查兼容性而不写入：
-
-```bash
-./macos/apply-takemi-runtime-macos.sh --dry-run
-```
-
-恢复 Dream Skin 原始运行时、但保留基础武见妙主题：
-
-```bash
-./macos/restore-takemi-runtime-macos.sh
-```
-
-## 当前兼容状态
-
-| 项目 | 状态 |
+| 项目 | 当前说明 |
 | --- | --- |
-| 主题版本 | `v1.3.7` |
-| Windows 完整运行时主题 | ✅ Dream Skin `1.5.20 / 1.5.21 / 1.5.22 / 1.5.25` 已验证 |
-| Windows 基础主题 ZIP | ✅ |
-| macOS 基础主题 ZIP | ✅ |
-| macOS 完整运行时主题 | ✅ 已完成 |
+| 本仓库发行版本 | **v1.5.26** |
+| 上游引擎基线 | **Codex Dream Skin 1.5.26** |
+| ZIP 的完整适配 | 原版 Dream Skin **1.5.26**，Windows / macOS |
+| Windows 独立版 | Windows 10 / 11 x64，内置 1.5.26 引擎 |
+| Mac 独立版 | macOS 13+，内置 1.5.26 引擎 |
+| Codex 实机验证 | Windows 验证基线 26.1201.5006.0；既有 Mac 候选已实机确认，发布 DMG 从最终源码重新构建校验 |
 
+独立版减少了“原版主题管理器升级覆盖增强文件”的影响，**不代表可以永久兼容所有未来 Codex 界面重构**。Codex 更新后若出现错位或无法应用，应先暂停主题，使用本项目验证后的更新版本。
 
-## 更新与恢复
+旧版 README 中的 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25 属于历史适配范围，不能据此推断本次 v3 安装器支持这些版本。旧发行保留在 Releases，升级 v3 请按本页选择安装方式。
 
-- 更新主题前建议保留当前可用版本。
-- `apply-takemi-runtime.ps1` 首次运行时会把原始 Dream Skin 运行时备份到 Dream Skin 状态目录；仓库不保存或维护运行时生成物。
-- Dream Skin 主版本更新后，应重新适配并验证主题补丁，而不是直接沿用旧版本补丁。
-- 如果完整运行时主题出现兼容问题，可以先恢复 / 重装原版 Dream Skin，再使用基础主题 ZIP。
+## 校验下载
 
-## 技术与安全
+Release 提供 `SHA256SUMS.txt`，用于核对三个下载文件：
 
-- 本主题不会修改官方 Codex Desktop 二进制文件。
-- 不修改官方应用签名、`WindowsApps` 权限或 `app.asar`。
-- 完整 Windows 方案修改的是 Dream Skin 位于 `%LOCALAPPDATA%\CodexDreamSkin` 下的本地运行时副本。
-- 运行时补丁会在修改前保存原始文件备份。
-- Dream Skin 使用本机回环 CDP 与 Codex 渲染器交互；回环地址并不等同于身份认证。
-- 关于 CDP、主题 ZIP、Safe CSS、文件校验与本地运行时的完整安全边界，请参阅上游 [`SECURITY.md`](./SECURITY.md)。
+- Windows PowerShell：`Get-FileHash .\下载文件名 -Algorithm SHA256`
+- macOS 终端：`shasum -a 256 下载文件名`
 
-## 开发与维护
+将结果与校验文件对应行比较。解压 ZIP 后的 `FILE-HASHES.json` 另外记录包内文件摘要。
 
-主题当前主要由以下三部分组成：
+## 源码与致谢
 
-### 基础主题
+- `runtime/`：共享渲染和样式源。
+- `windows/`、`macos/`：独立应用及原生构建工具。
+- `theme-package/`：纯净 ZIP 对应的主题、兼容文件和安装/恢复入口。
+- `docs/releases/`：中英文版本记录。
 
-[`p5r-tae-takemi-ethy-theme/`](./p5r-tae-takemi-ethy-theme/)
-
-### P5R 完整视觉覆盖
-
-[`takemi-runtime-override.css`](./takemi-runtime-override.css)
-
-### Windows 运行时补丁
-
-[`apply-takemi-runtime.ps1`](./apply-takemi-runtime.ps1)
-
-`takemi-runtime-override.css` 与 `p5r-tae-takemi-ethy-theme/` 是 Windows / macOS 共用的唯一视觉源码。`macos/` 只保留平台安装、恢复和 renderer hook；不再维护 CSS、主题资源或运行时备份副本。Tooltip、Menu、Popover、Dialog 等浮层通过 renderer selector contract 和 CSS surface primitive 定位，Codex DOM 更新时优先检查对应 contract，而不是新增按页面或文案命名的补丁。
-
-## 许可与声明
-
-- 本项目基于 [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin) 开发，并保留原项目的 MIT 许可证与作者信息。
-- 非 OpenAI 官方产品；Codex 及相关权利归其权利人。
-- 《Persona 5 Royal》、武见妙及相关角色名称、形象、素材与商标权利归其各自权利人。
-- 本主题属于非官方粉丝创作，本仓库不授予对相关角色素材的商业使用权。
-
-## 致谢
-
-- 原始项目：[Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin)
+基于 [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin) 的开源实现维护，保留其许可证与声明；P5R / 武见妙相关角色和作品权利归原权利方。本项目是社区主题，与 Atlus、SEGA 或 OpenAI 无官方隶属关系。

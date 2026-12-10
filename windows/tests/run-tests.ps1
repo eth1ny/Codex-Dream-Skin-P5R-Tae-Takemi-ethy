@@ -8,6 +8,9 @@ $Root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $Root 'scripts\localization-windows.ps1')
 & (Join-Path $PSScriptRoot 'theme-manager-maintenance.tests.ps1')
 & (Join-Path $PSScriptRoot 'codex-home.tests.ps1')
+& (Join-Path $PSScriptRoot 'state-timestamp.tests.ps1')
+& (Join-Path $PSScriptRoot 'tray-process.tests.ps1')
+& (Join-Path $PSScriptRoot 'tray-process-native.tests.ps1')
 
 if ((Resolve-DreamSkinLanguage -Language 'zh-CN') -cne 'zh-CN' -or
   (Resolve-DreamSkinLanguage -Language 'en-US') -cne 'en-US') {
@@ -818,7 +821,7 @@ try {
     throw 'Packaged-app argument line quoting failed.'
   }
   Initialize-DreamSkinPackageLauncher
-  if (-not ('CodexDreamSkin.PackageLauncher' -as [type])) {
+  if (-not ('TakemiDreamSkin.PackageLauncher' -as [type])) {
     throw 'Packaged-app activation helper did not compile.'
   }
   $invalidActivationRejected = $false
@@ -1073,31 +1076,30 @@ try {
   [System.IO.File]::WriteAllText((Join-Path $legacyPresetDirectory 'retired-marker'), 'retired', $utf8NoBom)
   [System.IO.File]::WriteAllText((Join-Path $customThemeDirectory 'keep-marker'), 'keep', $utf8NoBom)
   $themePaths = Initialize-DreamSkinThemeStore -SkillRoot $Root -StateRoot $themeStateRoot
-  if ((Test-Path -LiteralPath $legacyPresetDirectory) -or
+  if (-not (Test-Path -LiteralPath $legacyPresetDirectory) -or
     -not (Test-Path -LiteralPath (Join-Path $customThemeDirectory 'keep-marker'))) {
-    throw 'Theme-store migration did not retire the old preset ID while preserving custom themes.'
+    throw 'Takemi theme seeding must preserve unrelated saved directories.'
   }
   $initialTheme = Read-DreamSkinTheme -ThemeDirectory $themePaths.Active
-  if ($initialTheme.Theme.id -cne 'preset-arina-hashimoto' -or
-    $initialTheme.Theme.name -cne '桥本有菜' -or
-    $initialTheme.Theme.appearance -cne 'auto' -or
-    $initialTheme.Theme.art.safeArea -cne 'left' -or
-    $initialTheme.Theme.art.taskMode -cne 'ambient' -or
-    [System.IO.Path]::GetExtension($initialTheme.ImagePath) -cne '.jpg') {
-    throw 'Default Windows theme did not seed the Arina Hashimoto wallpaper contract.'
+  if ($initialTheme.Theme.id -cne 'preset-takemi-default' -or
+    $initialTheme.Theme.name -cne 'P5R · Tae Takemi' -or
+    $initialTheme.Theme.appearance -cne 'dark' -or
+    $initialTheme.Theme.art.safeArea -cne 'none' -or
+    $initialTheme.Theme.art.taskMode -cne 'full' -or
+    [System.IO.Path]::GetExtension($initialTheme.ImagePath) -cne '.webp') {
+    throw 'Default Windows theme did not seed the Takemi wallpaper contract.'
   }
   $preseededThemes = @(Get-DreamSkinSavedThemes -StateRoot $themeStateRoot)
   $preseededIds = @($preseededThemes | ForEach-Object { $_.Id })
-  if ($preseededThemes.Count -lt 2 -or
-    $preseededIds -notcontains 'preset-arina-hashimoto' -or
-    $preseededIds -notcontains 'preset-gothic-void-crusade') {
-    throw 'Windows did not preseed both Arina Hashimoto and Gothic Void Crusade.'
+  if ($preseededThemes.Count -ne 1 -or
+    $preseededIds -notcontains 'preset-takemi-default') {
+    throw 'Windows did not seed exactly the bundled Takemi default.'
   }
-  $gothicSeed = $preseededThemes | Where-Object { $_.Id -ceq 'preset-gothic-void-crusade' } | Select-Object -First 1
-  if ($null -eq $gothicSeed -or $gothicSeed.Name -cne 'Gothic Void Crusade') {
-    throw 'Gothic Void Crusade was not preseeded with the expected display name.'
+  $gothicSeed = $preseededThemes | Where-Object { $_.Id -ceq 'preset-takemi-default' } | Select-Object -First 1
+  if ($null -eq $gothicSeed -or $gothicSeed.Name -cne 'P5R · Tae Takemi') {
+    throw 'Takemi was not preseeded with the expected display name.'
   }
-  $updatedTheme = Set-DreamSkinActiveTheme -ImagePath (Join-Path $Root 'assets\dream-reference.jpg') `
+  $updatedTheme = Set-DreamSkinActiveTheme -ImagePath (Join-Path $Root 'assets\background.webp') `
     -Theme $null -Name '测试主题' -StateRoot $themeStateRoot
   if ($updatedTheme.Theme.name -cne '测试主题' -or
     $updatedTheme.Theme.id -cne 'custom' -or
@@ -1125,10 +1127,10 @@ try {
     }
   }
   $beforeBackgroundUpdate = Set-DreamSkinActiveTheme `
-    -ImagePath (Join-Path $Root 'assets\dream-reference.jpg') `
+    -ImagePath (Join-Path $Root 'assets\background.webp') `
     -Theme $preservedContract -SafeCssPath $safeCssFixture -StateRoot $themeStateRoot
   $backgroundOnlyUpdate = Set-DreamSkinActiveThemeImage `
-    -ImagePath (Join-Path $Root 'assets\dream-reference.jpg') -StateRoot $themeStateRoot
+    -ImagePath (Join-Path $Root 'assets\background.webp') -StateRoot $themeStateRoot
   $preservedCssPath = Join-Path $themePaths.Active 'theme.css'
   if ($backgroundOnlyUpdate.Theme.id -cne 'preserved-theme' -or
     $backgroundOnlyUpdate.Theme.name -cne '保留主题配置' -or
@@ -1148,7 +1150,7 @@ try {
   $null = Initialize-DreamSkinThemeStore -SkillRoot $Root -StateRoot $themeStateRoot
   $idempotentTheme = Read-DreamSkinTheme -ThemeDirectory $themePaths.Active
   $afterReinitCount = @(Get-DreamSkinSavedThemes -StateRoot $themeStateRoot).Count
-  if ($idempotentTheme.Theme.id -cne 'preserved-theme' -or $afterReinitCount -ne 2) {
+  if ($idempotentTheme.Theme.id -cne 'preserved-theme' -or $afterReinitCount -ne 1) {
     throw 'Theme-store initialization overwrote the active custom theme or duplicated its bundled presets.'
   }
 
@@ -1156,15 +1158,15 @@ try {
   $releaseFixtureAssets = Join-Path $releaseFixtureRoot 'assets'
   $releaseFixtureScripts = Join-Path $releaseFixtureRoot 'scripts'
   $releaseFixturePresets = Join-Path $releaseFixtureRoot 'presets'
-  $releaseFixturePresetDirectory = Join-Path $releaseFixturePresets 'preset-gothic-void-crusade'
+  $releaseFixturePresetDirectory = Join-Path $releaseFixturePresets 'preset-takemi-default'
   $releaseFixtureState = Join-Path $temporaryRoot 'release-theme-state'
   $repositoryRoot = Split-Path -Parent $Root
-  $publicPresetRoot = Join-Path $repositoryRoot 'macos\presets\preset-gothic-void-crusade'
+  $publicPresetRoot = Join-Path $repositoryRoot 'macos\presets\preset-takemi-default'
   New-Item -ItemType Directory -Path $releaseFixtureAssets, $releaseFixtureScripts, $releaseFixturePresetDirectory -Force | Out-Null
   Copy-Item -LiteralPath (Join-Path $Root 'VERSION') -Destination $releaseFixtureRoot -Force
   foreach ($releaseAsset in @(
     'dream-skin.css', 'renderer-inject.js', 'safe-css-policy.json', 'safe-css-validator.mjs', 'selectors.json',
-    'theme-package-validator.mjs'
+    'theme-package-validator.mjs', 'theme-preferences.mjs', 'appearance-presets.json'
   )) {
     Copy-Item -LiteralPath (Join-Path $Root "assets\$releaseAsset") `
       -Destination $releaseFixtureAssets -Force
@@ -1184,42 +1186,42 @@ try {
   Copy-Item -LiteralPath (Join-Path $Root 'scripts\tray-dream-skin.ps1') -Destination $releaseFixtureScripts -Force
   Copy-Item -LiteralPath (Join-Path $Root 'scripts\validate-safe-css-file.mjs') -Destination $releaseFixtureScripts -Force
   Copy-Item -LiteralPath (Join-Path $Root 'scripts\verify-dream-skin.ps1') -Destination $releaseFixtureScripts -Force
-  Copy-Item -LiteralPath (Join-Path $publicPresetRoot 'background.jpg') `
+  Copy-Item -LiteralPath (Join-Path $publicPresetRoot 'background.webp') `
     -Destination $releaseFixturePresetDirectory -Force
   Copy-Item -LiteralPath (Join-Path $publicPresetRoot 'theme.json') `
     -Destination $releaseFixturePresetDirectory -Force
-  Copy-Item -LiteralPath (Join-Path $publicPresetRoot 'background.jpg') `
-    -Destination (Join-Path $releaseFixtureAssets 'dream-reference.jpg') -Force
+  Copy-Item -LiteralPath (Join-Path $publicPresetRoot 'background.webp') `
+    -Destination (Join-Path $releaseFixtureAssets 'background.webp') -Force
   $releaseFixtureTheme = (Read-DreamSkinUtf8File -Path (Join-Path $publicPresetRoot 'theme.json')) |
     ConvertFrom-Json
-  $releaseFixtureTheme.image = 'dream-reference.jpg'
+  $releaseFixtureTheme.image = 'background.webp'
   Write-DreamSkinUtf8FileAtomically -Path (Join-Path $releaseFixtureAssets 'theme.json') `
     -Content (($releaseFixtureTheme | ConvertTo-Json -Depth 8) + "`r`n")
   $releaseThemePaths = Initialize-DreamSkinThemeStore -SkillRoot $releaseFixtureRoot `
     -StateRoot $releaseFixtureState
   $releaseActiveTheme = Read-DreamSkinTheme -ThemeDirectory $releaseThemePaths.Active
   $releaseSavedThemes = @(Get-DreamSkinSavedThemes -StateRoot $releaseFixtureState)
-  if ($releaseActiveTheme.Theme.id -cne 'preset-gothic-void-crusade' -or
+  if ($releaseActiveTheme.Theme.id -cne 'preset-takemi-default' -or
     $releaseSavedThemes.Count -ne 1 -or
-    $releaseSavedThemes[0].Id -cne 'preset-gothic-void-crusade') {
+    $releaseSavedThemes[0].Id -cne 'preset-takemi-default') {
     throw 'Release-safe bundled theme did not seed dynamically by its validated preset id.'
   }
   $releaseEngine = Install-DreamSkinRuntimeEngine -SkillRoot $releaseFixtureRoot `
     -StateRoot (Join-Path $temporaryRoot 'release-engine-state')
-  if (-not (Test-Path -LiteralPath (Join-Path $releaseEngine.Root 'presets\preset-gothic-void-crusade\theme.json') -PathType Leaf)) {
-    throw 'Release-shaped payload could not stage its public Gothic preset into the managed engine.'
+  if (-not (Test-Path -LiteralPath (Join-Path $releaseEngine.Root 'presets\preset-takemi-default\theme.json') -PathType Leaf)) {
+    throw 'Release-shaped payload could not stage its Takemi preset into the managed engine.'
   }
 
   $savedTheme = Save-DreamSkinCurrentTheme -Name '已保存主题' -StateRoot $themeStateRoot
-  if ($savedTheme.Theme.name -cne '已保存主题' -or @(Get-DreamSkinSavedThemes -StateRoot $themeStateRoot).Count -ne 3) {
+  if ($savedTheme.Theme.name -cne '已保存主题' -or @(Get-DreamSkinSavedThemes -StateRoot $themeStateRoot).Count -ne 2) {
     throw 'Saved theme creation or discovery failed.'
   }
   $null = Use-DreamSkinSavedTheme -ThemeDirectory $savedTheme.Directory -StateRoot $themeStateRoot
 
   $outsideTheme = Join-Path $temporaryRoot 'outside-theme'
   New-Item -ItemType Directory -Path $outsideTheme | Out-Null
-  Copy-Item -LiteralPath (Join-Path $Root 'assets\dream-reference.jpg') `
-    -Destination (Join-Path $outsideTheme 'dream-reference.jpg')
+  Copy-Item -LiteralPath (Join-Path $Root 'assets\background.webp') `
+    -Destination (Join-Path $outsideTheme 'background.webp')
   Copy-Item -LiteralPath (Join-Path $Root 'assets\theme.json') `
     -Destination (Join-Path $outsideTheme 'theme.json')
   $junctionTheme = Join-Path $themePaths.Saved 'junction-escape'
@@ -1279,7 +1281,7 @@ try {
   $css = Read-DreamSkinUtf8File -Path (Join-Path $Root 'assets\dream-skin.css')
   foreach ($requiredCss in @(
     'background-image: var(--dream-skin-art)',
-    'main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])',
+    'main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])',
     '[class~="group/application-menu-top-bar"]',
     '.app-shell-main-content-top-fade',
     'data-app-shell-main-content-top-fade',
@@ -1526,6 +1528,7 @@ try {
   }
   $node = Get-DreamSkinNodeRuntime
   & (Join-Path $PSScriptRoot 'community-theme-link.tests.ps1') -Root $Root
+  & (Join-Path $PSScriptRoot 'native-stderr.tests.ps1') -Root $Root
   & (Join-Path $PSScriptRoot 'theme-zip-import.tests.ps1') -Root $Root
   & (Join-Path $PSScriptRoot 'config-startup-rollback.tests.ps1') -Root $Root
   & (Join-Path $PSScriptRoot 'start-result-contract.tests.ps1') -Root $Root
@@ -1602,6 +1605,23 @@ try {
       port = $recordedInjectorPort
       browserId = $recordedInjectorBrowserId
     }
+    $recordedInjectorStatePath = Join-Path $temporaryRoot 'recorded-injector-state.json'
+    Write-DreamSkinState -Path $recordedInjectorStatePath -State $recordedInjectorState
+    $recordedInjectorState = Read-DreamSkinState -Path $recordedInjectorStatePath
+    $recordedInjectorStartedAt = $recordedInjectorState.injectorStartedAt
+    $recordedInjectorState.injectorStartedAt = $recordedInjectorProcess.StartTime.ToUniversalTime().AddTicks(1).ToString('o')
+    $wrongStartTimeRejected = $false
+    try {
+      $null = Stop-DreamSkinRecordedInjector -State $recordedInjectorState
+    } catch {
+      if ($_.Exception.Message -notmatch 'visible identity does not match') { throw }
+      $wrongStartTimeRejected = $true
+    }
+    $recordedInjectorProcess.Refresh()
+    if (-not $wrongStartTimeRejected -or $recordedInjectorProcess.HasExited) {
+      throw 'A different process start tick was not rejected with the process preserved.'
+    }
+    $recordedInjectorState.injectorStartedAt = $recordedInjectorStartedAt
     if (-not (Stop-DreamSkinRecordedInjector -State $recordedInjectorState)) {
       throw 'The identity-validated recorded injector did not report a successful stop.'
     }

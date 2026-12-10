@@ -1,32 +1,29 @@
-# v1.3.1 maintenance map
+# Takemi v3 maintenance
 
 ## Canonical sources
 
-- `takemi-runtime-override.css` is the only cross-platform full-theme CSS source.
-- `p5r-tae-takemi-ethy-theme/` is the only base-theme asset source.
-- `apply-takemi-runtime.ps1` owns Windows runtime patching.
-- `macos/patch-takemi-runtime.mjs` owns macOS runtime patching.
-- `macos/renderer-takemi-hooks.js` is the single cross-platform renderer-hook source; both patchers must install it verbatim.
-- Runtime backups are generated under the Dream Skin state directory. They are not repository sources and must not be committed or copied into a release.
+- `runtime/takemi.css` and `runtime/takemi-renderer.js` own the shared Takemi visual behavior.
+- `runtime/` and `tools/selectors.json` compile through `node tools/sync-runtime-assets.mjs`; verify with `--check`.
+- `windows/` and `macos/` contain the independent managers and their build scripts.
+- `theme-package/` is the exact 15-file ZIP input. Its `compat/` payload must match the generated Windows runtime, allowing only line-ending differences. Preserve its binary Git attributes: FILE-HASHES describes the actual released bytes.
+- `takemi-release.json` owns the downstream release number separately from the six synchronized upstream engine-version sources. The current release and engine are both 1.5.26; v3 denotes the delivery batch. Keep release tags aligned with the installed update-check version.
 
-## Floating surface contracts
+## Validation
 
-| Surface | Preferred selector contract | CSS primitive |
-| --- | --- | --- |
-| Tooltip and history hover card | `overlay-tooltip` → `[role="tooltip"]` | `[data-ds-part="tooltip"], [role="tooltip"]` |
-| Menu, including profile menu | `overlay-menu` → `[role="menu"]` | `[data-ds-part="menu"], [data-radix-menu-content]` |
-| Other Radix popper | `overlay-popper` → `[data-radix-popper-content-wrapper]` | component-specific rule only when semantics are insufficient |
-| Dialog | `overlay-dialog` → `[role="dialog"]` | existing dialog rules |
+1. Run shared sync checks, both platform payload checks and `node tools/check-takemi-package.mjs`.
+2. Run the Node suites in `macos/tests`, `windows/tests` and `tools`; native Windows PowerShell/.NET and macOS shell/Swift checks run on their respective hosts in CI.
+3. Run `tools/takemi-browser.mjs` with Playwright 1.65.2. It covers both compiled platforms, Chinese/English, sidebar/window variants, Chat/Work, settings and Dot. Isolated rendering is not a substitute for native visual confirmation.
+4. On both platforms, preview the exact final payload in Codex, including theme selection/restore, settings, Dot and native controls. Do not record or commit account/chat data.
+5. Build clean ZIP with `python tools/package-takemi-theme.py --output dist`. Confirm its 15 entries, hashes and executable Mac launchers. Build Setup/DMG from the same release source.
 
-Do not add selectors based on translated UI text. Prefer stable `data-*`, test IDs, roles, and Radix attributes in that order. Class fragments are compatibility fallbacks only.
+## Publication
 
-## Update checklist
+Use an independent release branch and bilingual version notes. CI builds all three distributions from the checked-out source. Review its checks and use artifacts from the exact commit selected for the downstream tag; never derive the tag from the fixed engine VERSION.
 
-1. Reinstall the unmodified target Dream Skin runtime.
-2. Verify runtime structure and version-isolated backups instead of relying on a fixed version allowlist.
-3. Re-run the Windows patch against a copied engine and the macOS patch test.
-4. Inspect the live Codex DOM for each selector contract.
-5. Verify tooltip, history hover card, profile menu, reasoning expanded/collapsed states, and terminal focus/resize.
-6. Test both Chinese and English without adding text-dependent selectors.
-7. Confirm the runtime supplement marker and renderer hook block occur exactly once after a second install.
-8. Build releases from the canonical root CSS and base-theme directory only.
+For v1.5.26, publish the three named assets from `takemi-release.json` and `SHA256SUMS.txt`. Before publishing, verify the release does not already exist publicly, tag/commit identity, file sizes, all digests and DMG mounted-signature/payload checks. After publishing, verify public asset metadata and download hashes. Do not overwrite a public release or tag. `release.yml` is a manual read-only verification workflow; publication is a maintainer action after CI and user acceptance.
+
+Legacy v1 installers and patchers are no longer current entry points. Their prior source remains in Git history and old release tags. See README for current ZIP / EXE / DMG usage.
+
+## Compatibility limits
+
+Prefer semantic markers and centralized selectors over translated text or repeated source-string patches. Unknown ZIP manager versions must fail closed. Keep atomic backup/restore behavior and preserve the original manager's active theme. Independent managers avoid upstream manager replacement but do not guarantee compatibility with arbitrary future Codex changes. Never modify official app archives, signatures, ACLs or system security settings.

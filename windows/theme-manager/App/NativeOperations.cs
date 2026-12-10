@@ -13,7 +13,7 @@ internal sealed class OperationLease : IDisposable
         {
             foreach (var suffix in new[] { "Operation", "ThemeImport" })
             {
-                var mutex = new Mutex(false, $"Local\\CodexDreamSkin.{sid}.{suffix}");
+                var mutex = new Mutex(false, $"Local\\TakemiDreamSkin.{sid}.{suffix}");
                 bool acquired;
                 try { acquired = mutex.WaitOne(0); }
                 catch (AbandonedMutexException) { acquired = true; }

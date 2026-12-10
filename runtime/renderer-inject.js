@@ -20,7 +20,8 @@
     "data-dream-skin", SHELL_ATTR, "data-dream-upload-alpha",
     "data-dream-art-wide", "data-dream-art-safe", "data-dream-task-mode",
     "data-dream-art-safe-area", "data-dream-art-task-mode", "data-dream-art-aspect",
-    "data-dream-art-ready",
+    "data-dream-art-ready", "data-dream-appearance",
+    "data-takemi-theme", "data-takemi-profile-page", "data-takemi-settings-page", "data-takemi-home-mode-switch",
   ];
   const initialRoute = new URLSearchParams(String(location.search || ""))
     .get("initialRoute") || "";
@@ -39,14 +40,16 @@
   const STYLE_REVISION = __DREAM_SKIN_STYLE_REVISION_JSON__;
   const PAYLOAD_REVISION = __DREAM_SKIN_PAYLOAD_REVISION_JSON__;
   const THEME = themeConfig && typeof themeConfig === "object" ? themeConfig : {};
+  __TAKEMI_RENDERER_MODULE__
   // Only adapt declarations in the already validated community layer. Keep
   // foregrounds, borders and element opacity intact. Relative colors preserve
   // authored RGB/alpha (including percentages); local preferences replace alpha
   // rather than multiplying it. Opaque legacy literals use the same 30% default
   // as public background tokens. Explicit `transparent` remains an empty layer.
-  const communityStart = cssText.indexOf("@layer dreamskin-community {");
-  if (communityStart >= 0) {
-    const communityCss = cssText.slice(communityStart).replace(
+  const communityOffset = THEME.communityCssOffset;
+  if (Number.isSafeInteger(communityOffset) && communityOffset >= 0 && communityOffset < cssText.length) {
+    const communityCss = cssText.slice(communityOffset).replace(/^@layer dreamskin-community \{\r?\n[\s\S]*?^\}/gm, (block) =>
+      block.replace(
       /(^[ \t]*background-color:\s*)([^;]+?)(\s*!important;)/gm,
       (declaration, prefix, color, suffix) => {
         const value = color.trim();
@@ -55,13 +58,18 @@
           || /^rgba\(/i.test(value) || /^var\(/i.test(value);
         return `${prefix}rgb(from ${value} r g b / var(--ds-user-surface-alpha, ${hasAlpha ? "alpha" : "0.70"}))${suffix}`;
       },
+      ),
     );
-    cssText = cssText.slice(0, communityStart) + communityCss;
+    cssText = cssText.slice(0, communityOffset) + communityCss;
   }
   // Cache structural :has() predicates as element markers. Chromium otherwise
   // re-evaluates these stylesheet conditions during every native hover update.
+  const liveAppearancePredicates = new Set([
+    ':has(> .w-90.rounded-xl > .h-toolbar)', ':has([role="tooltip"][id])',
+    ':has([data-ds-part="composer"]:focus-within)', ':has([data-ds-part="home"])',
+  ]);
   const CSS_PREDICATES = __DREAM_SKIN_CSS_PREDICATES_JSON__
-    .filter((item) => cssText.includes(item.selector));
+    .filter((item) => cssText.includes(item.selector) && !liveAppearancePredicates.has(item.selector));
   for (const { selector, replacement } of CSS_PREDICATES) {
     cssText = cssText.replaceAll(selector, replacement);
   }
@@ -70,8 +78,13 @@
     ? THEME.artMetadata : null;
   const ANALYSIS_CACHE_KEY = "__CODEX_DREAM_SKIN_ANALYSIS_CACHE__";
   const THEME_VARIABLES = [
+    "--ds-sidebar-alpha", "--ds-message-alpha", "--ds-message-focused-alpha",
+    "--ds-composer-alpha", "--ds-composer-focused-alpha", "--ds-base-text", "--ds-base-muted",
+    "--ds-wallpaper-overlay", "--ds-caret-color", "--ds-composer-override-color",
+    "--ds-menu-override-color", "--ds-composer-override-blur", "--ds-menu-override-blur",
+    "--ds-menu-override-alpha",
     "--ds-upload-panel-alpha", "--ds-upload-bg-alpha", "--ds-upload-panel-alt-alpha",
-    "--ds-user-surface-alpha",
+    "--ds-user-surface-alpha", "--ds-art-bg-alpha", "--ds-art-panel-alpha",
     "--ds-bg", "--ds-panel", "--ds-panel-2", "--ds-green", "--ds-lime", "--ds-on-accent",
     "--ds-cyan", "--ds-purple", "--ds-text", "--ds-muted", "--ds-line",
     "--ds-bg-rgb", "--ds-panel-rgb", "--ds-panel-2-rgb", "--ds-accent-rgb",
@@ -95,6 +108,15 @@
     "--ds-theme-image-dim", "--ds-theme-image-task-intensity",
     "--ds-theme-density-scale", "--ds-theme-motion-level",
   ];
+  const appearancePresets = __DREAM_SKIN_APPEARANCE_PRESETS_JSON__;
+  const legacyPreset = THEME.userAppearancePresetEditable !== true
+    && typeof THEME.userAppearancePreset === "string"
+    && Object.hasOwn(appearancePresets, THEME.userAppearancePreset)
+    ? appearancePresets[THEME.userAppearancePreset] : null;
+  const appearanceOverrides = legacyPreset?.appearanceOverrides ?? THEME.userAppearanceOverrides ?? {};
+  const overrideColor = (value) => typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : null;
+  const overrideNumber = (value, maximum = 100) => typeof value === "number"
+    && Number.isFinite(value) && value >= 0 && value <= maximum ? value : null;
   const selectorByKey = new Map(SELECTOR_CONTRACT.selectors.map((entry) => [entry.key, entry]));
   const stableTestidSelector = (testid) => SELECTOR_CONTRACT.stableTestids?.includes(testid)
     ? `[data-testid="${testid}"]` : null;
@@ -329,6 +351,8 @@
   };
 
   const resolvedShell = () => {
+    if (appearanceOverrides.shell === "light" || appearanceOverrides.shell === "dark") return appearanceOverrides.shell;
+    if (appearanceOverrides.shell === "auto") return detectShellAppearance();
     if (THEME.appearance === "light" || THEME.appearance === "dark") return THEME.appearance;
     // Image luminance may tune accents and scrims, but auto appearance follows
     // Codex/ChatGPT (or the OS fallback) so a bright wallpaper cannot flip a
@@ -358,16 +382,74 @@
     };
     // Preferences are supplied by the local injector, never by the theme ZIP.
     // Transparency is the visible wallpaper percentage (30 => alpha .70).
-    const userAlpha = typeof THEME.userTransparency === "number"
-      && Number.isFinite(THEME.userTransparency)
-      && THEME.userTransparency >= 0 && THEME.userTransparency <= 100
-      ? (100 - THEME.userTransparency) / 100 : null;
+    const transparencyEnabled = Boolean(legacyPreset) || THEME.transparencyEnabled !== false;
+    const followTheme = !legacyPreset && THEME.followTheme === true;
+    const configuredGeneral = legacyPreset?.transparency ?? THEME.userTransparency;
+    const general = overrideNumber(configuredGeneral);
+    const userAlpha = !transparencyEnabled ? 1 : followTheme || general === null ? null : (100 - general) / 100;
     const panelAlpha = userAlpha ?? explicitAlpha("panel") ?? 0.70;
     const backgroundAlpha = userAlpha ?? explicitAlpha("background") ?? panelAlpha;
     const panelAltAlpha = userAlpha ?? explicitAlpha("panelAlt") ?? panelAlpha;
+    const surfaces = legacyPreset?.surfaceTransparency ?? THEME.userSurfaceTransparency ?? {};
+    const surfaceAlphas = {};
+    const enabled = [];
+    for (const key of ["sidebar", "message", "composer", "messageFocused", "composerFocused"]) {
+      const ordinary = key.replace("Focused", "");
+      const configured = followTheme ? null : overrideNumber(surfaces[key]) ?? overrideNumber(surfaces[ordinary]);
+      const alpha = !transparencyEnabled ? 1 : configured === null ? null : (100 - configured) / 100;
+      surfaceAlphas[key] = alpha;
+      if (key === "message" && alpha === 0) enabled.push("message-clear");
+      if (key === "messageFocused" && alpha === 0) enabled.push("message-focused-clear");
+      const variable = `--ds-${key.replace("Focused", "-focused")}-alpha`;
+      if (alpha !== null) {
+        setStyleProperty(root, variable, String(alpha));
+        enabled.push(key);
+      } else root.style.removeProperty(variable);
+    }
+    for (const surface of ["composer", "menu"]) {
+      const color = overrideColor(appearanceOverrides[`${surface}Color`]);
+      const blur = overrideNumber(appearanceOverrides[`${surface}Blur`], 60);
+      if (color) {
+        enabled.push(`${surface}-color`);
+        setStyleProperty(root, `--ds-${surface}-override-color`, rgbString(color));
+      }
+      if (blur !== null) {
+        enabled.push(`${surface}-blur`);
+        if (surface === "composer" && blur > 0) enabled.push("composer-frost");
+        setStyleProperty(root, `--ds-${surface}-override-blur`, blur === 0 ? "none" : `blur(${blur}px)`);
+      }
+    }
+    const menuTransparency = overrideNumber(appearanceOverrides.menuTransparency);
+    if (menuTransparency !== null || !transparencyEnabled) {
+      enabled.push("menu-alpha");
+      setStyleProperty(root, "--ds-menu-override-alpha", String(!transparencyEnabled ? 1 : (100 - menuTransparency) / 100));
+    }
+    const overlay = overrideColor(appearanceOverrides.overlayColor);
+    const overlayOpacity = overrideNumber(appearanceOverrides.overlayOpacity);
+    if (overlay || overlayOpacity !== null) {
+      enabled.push("wallpaper");
+      setStyleProperty(root, "--ds-wallpaper-overlay", `rgb(${rgbString(overlay ?? "#000000")} / ${(overlayOpacity ?? 35) / 100})`);
+    }
+    const caret = overrideColor(appearanceOverrides.caretColor);
+    if (caret) {
+      enabled.push("caret");
+      setStyleProperty(root, "--ds-caret-color", caret);
+    }
+    if (overrideColor(appearanceOverrides.textColor)) enabled.push("text");
+    if (overrideColor(appearanceOverrides.mutedColor)) enabled.push("muted");
+    const borderOpacity = overrideNumber(appearanceOverrides.borderOpacity);
+    if (borderOpacity !== null) enabled.push("border");
+    if (enabled.length) setAttribute(root, "data-dream-appearance", enabled.join(" "));
+    else root.removeAttribute("data-dream-appearance");
     if (userAlpha !== null) setStyleProperty(root, "--ds-user-surface-alpha", String(userAlpha));
     else root.style.removeProperty("--ds-user-surface-alpha");
+    // Preserve authored spatial scrims when no opacity was explicitly requested.
+    // Public surfaces still use the default 30% transparency above.
+    const artPanelAlpha = userAlpha ?? explicitAlpha("panel");
+    const artBackgroundAlpha = userAlpha ?? explicitAlpha("background") ?? artPanelAlpha;
     const uploadAlphas = {
+      "--ds-art-panel-alpha": artPanelAlpha,
+      "--ds-art-bg-alpha": artBackgroundAlpha,
       "--ds-upload-panel-alpha": panelAlpha,
       "--ds-upload-bg-alpha": backgroundAlpha,
       "--ds-upload-panel-alt-alpha": panelAltAlpha,
@@ -388,8 +470,10 @@
       const allowExplicit = explicit.has(name) && !(legacyLight && structural.has(name));
       return allowExplicit && typeof colors[name] === "string" ? colors[name] : adaptive[name];
     };
-    const accent = pick("accent");
-    const accentAlt = explicit.has("accentAlt") ? pick("accentAlt") : (explicit.has("accent") ? accent : adaptive.accentAlt);
+    const accentOverride = overrideColor(appearanceOverrides.accentColor);
+    const accent = accentOverride ?? pick("accent");
+    const accentAlt = accentOverride ?? (explicit.has("accentAlt") ? pick("accentAlt") : (explicit.has("accent") ? accent : adaptive.accentAlt));
+    const themeLine = explicit.has("line") && typeof colors.line === "string" ? colors.line : adaptive.line;
     const variables = {
       "--ds-bg": pick("background"),
       "--ds-panel": pick("panel"),
@@ -398,19 +482,21 @@
       "--ds-lime": accentAlt,
       "--ds-cyan": pick("secondary"),
       "--ds-purple": pick("highlight"),
-      "--ds-text": pick("text"),
-      "--ds-muted": pick("muted"),
-      "--ds-line": explicit.has("line") && typeof colors.line === "string" ? colors.line : adaptive.line,
+      "--ds-text": overrideColor(appearanceOverrides.textColor) ?? pick("text"),
+      "--ds-muted": overrideColor(appearanceOverrides.mutedColor) ?? pick("muted"),
+      "--ds-line": borderOpacity === null ? themeLine : `rgb(${rgbString(themeLine)} / ${borderOpacity / 100})`,
     };
 
     for (const [name, value] of Object.entries(variables)) {
       if (typeof value === "string" && value) setStyleProperty(root, name, value);
     }
-    if (explicit.has("accent")) {
+    if (overrideColor(appearanceOverrides.textColor)) setStyleProperty(root, "--ds-base-text", pick("text"));
+    if (overrideColor(appearanceOverrides.mutedColor)) setStyleProperty(root, "--ds-base-muted", pick("muted"));
+    if (accentOverride || explicit.has("accent")) {
       const accentInk = readableAccentInk(
         accent,
-        variables["--ds-panel"],
-        panelAlpha ?? 0.94,
+        overrideColor(appearanceOverrides.composerColor) ?? variables["--ds-panel"],
+        surfaceAlphas.composer ?? panelAlpha,
       );
       if (accentInk) setStyleProperty(root, "--ds-on-accent", accentInk);
     }
@@ -434,7 +520,7 @@
     setStyleProperty(root, "--ds-theme-surface-blur", "0px");
     setStyleProperty(root, "--ds-theme-font-family", "system");
     setStyleProperty(root, "--ds-theme-font-scale", "1");
-    setStyleProperty(root, "--ds-theme-surface-border-alpha", "0.14");
+    setStyleProperty(root, "--ds-theme-surface-border-alpha", String(borderOpacity === null ? 0.14 : borderOpacity / 100));
     setStyleProperty(root, "--ds-theme-surface-shadow", "soft");
     setStyleProperty(root, "--ds-theme-image-zoom", "1");
     setStyleProperty(root, "--ds-theme-image-dim", "0");
@@ -697,6 +783,8 @@
     ensureStyle();
     const shell = resolvedShell();
     setAttribute(root, "data-dream-skin", "active");
+    if (isTakemiTheme()) setAttribute(root, "data-takemi-theme", "true");
+    else root.removeAttribute("data-takemi-theme");
     setAttribute(root, SHELL_ATTR, shell);
     setStyleProperty(root, "--dream-skin-art", `url("${artUrl}")`);
     applyTheme(root, shell);
@@ -800,6 +888,10 @@
     composerBorderRestores.delete(node);
   };
   const refreshComposerBorders = (composerNodes) => {
+    if (isTakemiTheme()) {
+      for (const node of [...composerBorderRestores.keys()]) restoreComposerBorders(node);
+      return;
+    }
     const desired = new Set(COMPOSER_BORDER_BRIDGES.length ? composerNodes : []);
     for (const node of composerBorderRestores.keys()) {
       if (!desired.has(node)) restoreComposerBorders(node);
@@ -812,7 +904,8 @@
           value: node.style.getPropertyValue(property),
           priority: node.style.getPropertyPriority(property),
         });
-        node.style.setProperty(property, `var(${variable})`, "important");
+        const localColor = property.endsWith("color") && overrideNumber(appearanceOverrides.borderOpacity) !== null;
+        node.style.setProperty(property, localColor ? "var(--ds-line)" : `var(${variable})`, "important");
         metrics.styleWrites += 1;
       }
       composerBorderRestores.set(node, saved);
@@ -820,11 +913,14 @@
   };
   const resolvedMessageNodes = () => selectorNodes("message").map((node) => {
     if (!node?.hasAttribute?.("data-local-conversation-user-anchor")) return node;
-    // Current Codex user anchors span the conversation column. Prefer the
-    // adaptive native bubble, while retaining the older anchor as a fallback.
-    return node.querySelector?.(
+    const bubble = node.querySelector?.(
       '[class*="max-w-"][class*="rounded-2xl"][class*="text-start"]',
-    ) ?? node;
+    );
+    if (bubble) return bubble;
+    if (node.querySelector?.(
+      'button[data-composer-attachment-pill][data-slot="popover-trigger"][aria-haspopup="dialog"]',
+    ) && !node.querySelector?.("[data-user-message-bubble]")) return null;
+    return node;
   });
   const refreshParts = () => {
     metrics.partPasses += 1;
@@ -834,7 +930,7 @@
     addPart(desired, "header", selectorNodes("header-tint"));
     // Route-specific parts win when a generic shell collapses home and main
     // onto the same element.
-    addPart(desired, "home", selectorNodes("home-route"));
+    addPart(desired, "home", [...selectorNodes("home-route"), ...selectorNodes("work-home-route")]);
     addPart(desired, "main", [...selectorNodes("shell-main"), ...fallbackMainNodes()]);
     addPart(desired, "project-list", selectorNodes("project-selector"));
     addPart(desired, "thread", selectorNodes("thread-surface"));
@@ -845,6 +941,10 @@
       ...selectorNodes("composer-toolbar"), ...fallbackComposerToolbarNodes(composerNodes),
     ]);
     addPart(desired, "dialog", selectorNodes("overlay-dialog"));
+    if (isTakemiTheme()) {
+      addPart(desired, "menu", queryAll('[role="menu"]'));
+      addPart(desired, "tooltip", queryAll('[role="tooltip"]'));
+    }
     const homeHero = selectorNodes("game-source")[0] ??
       selectorNodes("home-icon")[0]?.parentElement;
     addPart(desired, "home-hero", homeHero ? [homeHero] : []);
@@ -936,14 +1036,18 @@
   const detectScope = () => {
     const overlay = selectorHit("overlay-menu") || selectorHit("overlay-dialog") ||
       selectorHit("overlay-popper");
+    const workHome = selectorHit("work-home-route");
     let baseState = "thread";
     if (selectorHit("settings-panel") || selectorHit("appearance-radio") ||
       stableTestidHit("theme-preview")) baseState = "settings";
-    else if (selectorHit("home-icon") || selectorHit("home-route")) baseState = "home";
+    else if (workHome || selectorHit("home-icon") || selectorHit("home-route")) baseState = "home";
     else if (!selectorHit("shell-main") && !queryAll('main, [role="main"]').length) baseState = "settings";
     const missingL1 = SELECTOR_CONTRACT.selectors
       .filter((entry) => entry.tier === "L1" && entry.required &&
-        scopeMatches(entry.scope, baseState, overlay) && !selectorHit(entry.key))
+        scopeMatches(entry.scope, baseState, overlay) && !selectorHit(entry.key)
+        // Work supplies a complete semantic home route instead of the legacy
+        // icon + ancestor pair. Other required shell/readiness checks remain.
+        && !(workHome && (entry.key === "home-icon" || entry.key === "home-route")))
       .map((entry) => entry.key);
     return {
       state: overlay ? "overlay" : baseState,
@@ -974,6 +1078,7 @@
     if (partPass) {
       refreshParts();
       refreshPredicates();
+      refreshTakemiSurfaces();
     }
     if (scopePass) refreshScope();
   };
@@ -984,6 +1089,7 @@
     window[DISABLED_KEY] = true;
     const root = document.documentElement;
     for (const name of ROOT_ATTRS) root?.removeAttribute(name);
+    cleanupTakemiSurfaces();
     for (const attribute of [...(root?.attributes || [])]) {
       if (attribute.name.startsWith("data-dream-")) root.removeAttribute(attribute.name);
     }
@@ -1111,7 +1217,7 @@
     if (!rootObserver || !node) return;
     rootObserver.observe(node, {
       attributes: true,
-      attributeFilter: ["class", "data-theme", "data-appearance", "data-color-mode"],
+      attributeFilter: ["class", "data-theme", "data-appearance", "data-color-mode", "lang"],
     });
   };
   const observePartTree = (node) => {
@@ -1121,7 +1227,7 @@
       attributes: true, attributeOldValue: true,
       attributeFilter: [
         "class", "role", "data-testid", "data-app-shell-main-surface",
-        "data-app-shell-active-page", "data-codex-composer-root", "type",
+        "data-app-shell-active-page", "data-rail-home-surface", "data-codex-composer-root", "type",
         "data-mention-list-scroll-area",
       ],
     });
@@ -1152,7 +1258,7 @@
   if (navigationHandler && navigationApi) {
     navigationApi.addEventListener("navigate", navigationHandler);
   }
-  const analysisPromise = artAnalysis ? Promise.resolve(null) : analyzeArt();
+  const analysisPromise = artAnalysis || !p5rNeedsArtAnalysis() ? Promise.resolve(null) : analyzeArt();
   window[STATE_KEY].analysisTimer = analysisTimer;
   analysisPromise.then((analysis) => {
     const state = window[STATE_KEY];

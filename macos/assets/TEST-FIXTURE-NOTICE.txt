@@ -1,0 +1,1 @@
+portal-hero.png is a generated solid-color 2168x725 PNG retained solely for metadata/import regression tests. It is not a theme preset and contains no third-party artwork.

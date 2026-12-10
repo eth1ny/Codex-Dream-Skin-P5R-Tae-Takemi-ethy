@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 PACKAGE_ROOT="$ROOT/menubar-app"
 VERSION="$(/usr/bin/tr -d '[:space:]' < "$ROOT/VERSION")"
-OUTPUT_APP="$ROOT/release/Codex Dream Skin.app"
+OUTPUT_APP="$ROOT/release/Takemi Dream Skin.app"
 SKIP_TESTS="false"
 
 while [ "$#" -gt 0 ]; do
@@ -67,7 +67,7 @@ for arch in "${ARCHS[@]}"; do
   BINARIES+=("$TMP/CodexDreamSkinMenuBar-$arch")
 done
 
-APP="$TMP/Codex Dream Skin.app"
+APP="$TMP/Takemi Dream Skin.app"
 CONTENTS="$APP/Contents"
 MACOS_DIR="$CONTENTS/MacOS"
 RESOURCES="$CONTENTS/Resources"
@@ -123,19 +123,28 @@ for name in "${RUNTIME_SCRIPTS[@]}"; do
 done
 [ -d "$ROOT/assets" ] || { printf 'Engine directory missing: assets\n' >&2; exit 1; }
 /usr/bin/rsync -a "$ROOT/assets/" "$ENGINE/assets/"
-PUBLIC_PRESET="preset-gothic-void-crusade"
-PUBLIC_PRESET_SHA256="b76a7cbe2ff9d923846e931984d243a7ba1f25de8d190b5c6412c809c41aee42"
-PUBLIC_PRESET_THEME_SHA256="8316c6ad29e3b84806358ab4a730c7e063b261e379179b9608cf751c282d66a7"
+for asset in theme-preferences.mjs appearance-presets.json; do
+  [ -s "$ENGINE/assets/$asset" ] || { printf 'Engine asset missing: %s\n' "$asset" >&2; exit 1; }
+done
+PUBLIC_PRESET="preset-takemi-default"
+PUBLIC_PRESET_SHA256="a7478a9eab850e4e27ed9523a1e61f592079823b1cc1ab366135c0f5255a0a1f"
+PUBLIC_PRESET_THEME_SHA256="075a15e78f2d0a1c3037736fb24c8ff8d1a687579ec43078a910df1bab279357"
 [ -d "$ROOT/presets/$PUBLIC_PRESET" ] \
   || { printf 'Public release preset missing: %s\n' "$PUBLIC_PRESET" >&2; exit 1; }
 actual_public_preset_sha256="$(LC_ALL=C /usr/bin/shasum -a 256 \
-  "$ROOT/presets/$PUBLIC_PRESET/background.jpg" | /usr/bin/awk '{print $1}')"
+  "$ROOT/presets/$PUBLIC_PRESET/background.webp" | /usr/bin/awk '{print $1}')"
 [ "$actual_public_preset_sha256" = "$PUBLIC_PRESET_SHA256" ] \
   || { printf 'Reviewed public preset hash changed: %s\n' "$actual_public_preset_sha256" >&2; exit 1; }
 actual_public_preset_theme_sha256="$(LC_ALL=C /usr/bin/shasum -a 256 \
   "$ROOT/presets/$PUBLIC_PRESET/theme.json" | /usr/bin/awk '{print $1}')"
 [ "$actual_public_preset_theme_sha256" = "$PUBLIC_PRESET_THEME_SHA256" ] \
   || { printf 'Reviewed public preset metadata hash changed: %s\n' "$actual_public_preset_theme_sha256" >&2; exit 1; }
+[ -s "$ROOT/presets/$PUBLIC_PRESET/theme.css" ] \
+  || { printf 'Bundled Takemi Safe CSS is missing.\n' >&2; exit 1; }
+/usr/bin/cmp -s "$ROOT/assets/theme.json" "$ROOT/presets/$PUBLIC_PRESET/theme.json" \
+  && /usr/bin/cmp -s "$ROOT/assets/theme.css" "$ROOT/presets/$PUBLIC_PRESET/theme.css" \
+  && /usr/bin/cmp -s "$ROOT/assets/background.webp" "$ROOT/presets/$PUBLIC_PRESET/background.webp" \
+  || { printf 'Bundled Takemi preset and default assets differ.\n' >&2; exit 1; }
 /bin/mkdir -p "$ENGINE/presets/$PUBLIC_PRESET"
 /usr/bin/rsync -a "$ROOT/presets/$PUBLIC_PRESET/" "$ENGINE/presets/$PUBLIC_PRESET/"
 /bin/cp "$ROOT/VERSION" "$ENGINE/VERSION"

@@ -181,7 +181,7 @@ function Enter-DreamSkinOperationLock {
     [int]$TimeoutMilliseconds = 0
   )
   $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  $mutex = [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.Operation")
+  $mutex = [System.Threading.Mutex]::new($false, "Local\TakemiDreamSkin.$sid.Operation")
   $acquired = $false
   try {
     $acquired = $mutex.WaitOne($TimeoutMilliseconds)
@@ -191,9 +191,9 @@ function Enter-DreamSkinOperationLock {
   if (-not $acquired) {
     $mutex.Dispose()
     if ($TimeoutMilliseconds -eq 0) {
-      throw 'Another Codex Dream Skin install, start, restore, or verify operation is already running.'
+      throw 'Another Takemi Dream Skin install, start, restore, or verify operation is already running.'
     }
-    throw "Another Codex Dream Skin operation did not finish within $TimeoutMilliseconds ms."
+    throw "Another Takemi Dream Skin operation did not finish within $TimeoutMilliseconds ms."
   }
   return $mutex
 }
@@ -295,7 +295,7 @@ function Test-DreamSkinPathWithin {
 }
 
 function Get-DreamSkinRuntimeEnginePaths {
-  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'))
+  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'))
   $root = Join-Path ([System.IO.Path]::GetFullPath($StateRoot)) 'engine'
   $scripts = Join-Path $root 'scripts'
   return [pscustomobject]@{
@@ -313,7 +313,7 @@ function Get-DreamSkinRuntimeEnginePaths {
 
 function Test-DreamSkinTrayActive {
   $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  $mutex = [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.Tray")
+  $mutex = [System.Threading.Mutex]::new($false, "Local\TakemiDreamSkin.$sid.Tray")
   $acquired = $false
   try {
     try { $acquired = $mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] {
@@ -329,6 +329,19 @@ function Test-DreamSkinTrayActive {
     if ($acquired) { try { $mutex.ReleaseMutex() } catch {} }
     $mutex.Dispose()
   }
+}
+
+function Test-DreamSkinTrayCommandLine {
+  param([string]$CommandLine, [string]$ScriptPath)
+
+  if (-not $CommandLine -or $CommandLine -match '[\x00-\x08\x0a-\x1f]') { return $false }
+  $hostPattern = '(?:"(?:[^"\r\n]*[\\/])?(?:powershell|pwsh)\.exe"|(?:[^" \t\r\n]*[\\/])?(?:powershell|pwsh)\.exe)'
+  $prefixPattern = '\A[ \t]*' + $hostPattern + '[ \t]+-NoProfile[ \t]+-STA[ \t]+-WindowStyle[ \t]+Hidden[ \t]+-ExecutionPolicy[ \t]+RemoteSigned[ \t]+-File[ \t]+'
+  $target = [regex]::Match($CommandLine,
+    $prefixPattern + '(?:"(?<script>[^"\r\n]+)"|(?<script>[^" \t\r\n]+))(?=[ \t]|\z)',
+    [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::CultureInvariant)
+  return $target.Success -and [string]::Equals($target.Groups['script'].Value, $ScriptPath,
+    [System.StringComparison]::OrdinalIgnoreCase)
 }
 
 function Stop-DreamSkinTrayProcess {
@@ -350,7 +363,7 @@ function Stop-DreamSkinTrayProcess {
       if ($process.ProcessId -eq $PID -or -not $process.CommandLine) { continue }
       $matchesTray = $false
       foreach ($scriptPath in $normalized) {
-        if ($process.CommandLine.IndexOf($scriptPath, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+        if (Test-DreamSkinTrayCommandLine -CommandLine $process.CommandLine -ScriptPath $scriptPath) {
           $matchesTray = $true
           break
         }
@@ -377,14 +390,14 @@ function Stop-DreamSkinTrayProcess {
 }
 
 function Stop-DreamSkinThemeManagerProcess {
-  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'))
+  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'))
 
   $engine = Get-DreamSkinRuntimeEnginePaths -StateRoot $StateRoot
-  $manager = Join-Path $engine.Root 'assets\theme-manager\DreamSkin.ThemeManager.exe'
+  $manager = Join-Path $engine.Root 'assets\theme-manager\TakemiDreamSkin.ThemeManager.exe'
   # Never close by process name alone. Check the complete managed path before
   # sending WM_CLOSE; the manager's FormClosing handler flushes pending settings.
   Assert-DreamSkinNoReparseComponents -Path $manager
-  $processes = @(Get-Process -Name 'DreamSkin.ThemeManager' -ErrorAction SilentlyContinue)
+  $processes = @(Get-Process -Name 'TakemiDreamSkin.ThemeManager' -ErrorAction SilentlyContinue)
   try {
     foreach ($process in $processes) {
       if ($process.HasExited) { continue }
@@ -407,7 +420,7 @@ function Enter-DreamSkinThemeManagerMaintenance {
   # Hold the same single-instance mutex through replacement, so a shortcut
   # cannot reopen the old executable between the close and the atomic swap.
   $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  $mutex = [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.ThemeManager")
+  $mutex = [System.Threading.Mutex]::new($false, "Local\TakemiDreamSkin.$sid.ThemeManager")
   try {
     $acquired = $false
     try { $acquired = $mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $acquired = $true }
@@ -465,16 +478,18 @@ function Install-DreamSkinRuntimeEngine {
   $engine = Get-DreamSkinRuntimeEnginePaths -StateRoot $fullStateRoot
   $required = @(
     'VERSION',
-    'assets\dream-reference.jpg',
+    'assets\background.webp',
     'assets\dream-skin.css',
     'assets\renderer-inject.js',
     'assets\safe-css-policy.json',
     'assets\safe-css-validator.mjs',
     'assets\selectors.json',
     'assets\theme-package-validator.mjs',
+    'assets\theme-preferences.mjs',
+    'assets\appearance-presets.json',
     'assets\theme.json',
-    'presets\preset-gothic-void-crusade\background.jpg',
-    'presets\preset-gothic-void-crusade\theme.json',
+    'presets\preset-takemi-default\background.webp',
+    'presets\preset-takemi-default\theme.json',
     'scripts\apply-community-theme.ps1',
     'scripts\common-windows.ps1',
     'scripts\check-update.ps1',
@@ -487,7 +502,7 @@ function Install-DreamSkinRuntimeEngine {
     'scripts\start-dream-skin.ps1',
     'scripts\theme-windows.ps1',
     'scripts\tray-dream-skin.ps1',
-    'assets\theme-manager\DreamSkin.ThemeManager.exe',
+    'assets\theme-manager\TakemiDreamSkin.ThemeManager.exe',
     'scripts\validate-safe-css-file.mjs',
     'scripts\verify-dream-skin.ps1'
   )
@@ -691,20 +706,41 @@ function Invoke-DreamSkinNative {
   param(
     [Parameter(Mandatory = $true)][string]$FilePath,
     [string[]]$ArgumentList = @(),
-    [switch]$DiscardStderr
+    [switch]$DiscardStderr,
+    [switch]$SeparateStderr
   )
+  if ($DiscardStderr -and $SeparateStderr) {
+    throw 'Choose either discarded or separate native stderr.'
+  }
   $previousPreference = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'
+  # PowerShell 7 callers may opt into native exit-code errors. This wrapper
+  # reports the actual exit code instead, without changing the caller's policy.
+  $PSNativeCommandUseErrorActionPreference = $false
+  $stderrPath = $null
   try {
-    if ($DiscardStderr) {
+    if ($SeparateStderr) {
+      # JSON consumers must not mix harmless startup warnings into stdout.
+      # Keep stderr separately so failed validators retain their diagnostics.
+      $stderrPath = [System.IO.Path]::GetTempFileName()
+      $nativeOutput = @(& $FilePath @ArgumentList 2>$stderrPath)
+    } elseif ($DiscardStderr) {
       $nativeOutput = @(& $FilePath @ArgumentList 2>$null)
     } else {
       $nativeOutput = @(& $FilePath @ArgumentList 2>&1)
     }
     $exitCode = $LASTEXITCODE
     $output = @($nativeOutput | ForEach-Object { "$_" })
-    return [pscustomobject]@{ Output = $output; ExitCode = $exitCode }
+    $errorOutput = @()
+    if ($stderrPath) {
+      # PS 5.1 redirects as UTF-16 with a BOM; PS 7 uses UTF-8.
+      $reader = [System.IO.StreamReader]::new($stderrPath, [System.Text.Encoding]::UTF8, $true)
+      try { $errorText = $reader.ReadToEnd() } finally { $reader.Dispose() }
+      $errorOutput = @($errorText -split '\r?\n' | Where-Object { $_.Length -gt 0 })
+    }
+    return [pscustomobject]@{ Output = $output; ErrorOutput = $errorOutput; ExitCode = $exitCode }
   } finally {
+    if ($stderrPath) { Remove-Item -LiteralPath $stderrPath -Force -ErrorAction SilentlyContinue }
     $ErrorActionPreference = $previousPreference
   }
 }
@@ -895,12 +931,12 @@ function Get-DreamSkinCodexInstall {
 }
 
 function Initialize-DreamSkinPackageLauncher {
-  if ('CodexDreamSkin.PackageLauncher' -as [type]) { return }
+  if ('TakemiDreamSkin.PackageLauncher' -as [type]) { return }
   Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 
-namespace CodexDreamSkin {
+namespace TakemiDreamSkin {
   [Flags]
   internal enum ActivateOptions : uint {
     None = 0
@@ -954,7 +990,7 @@ function Start-DreamSkinCodex {
   }
   Initialize-DreamSkinPackageLauncher
   $argumentLine = ConvertTo-DreamSkinArgumentLine -Arguments $Arguments
-  $processId = [CodexDreamSkin.PackageLauncher]::Launch($appUserModelId, $argumentLine)
+  $processId = [TakemiDreamSkin.PackageLauncher]::Launch($appUserModelId, $argumentLine)
   if ($processId -le 0) { throw 'Windows did not return a Codex process ID after package activation.' }
   return $processId
 }
@@ -1353,6 +1389,12 @@ function Read-DreamSkinState {
       -not (Test-DreamSkinBrowserId -Value "$($state.browserId)")) {
       throw 'State browser ID is invalid.'
     }
+    if ($properties -contains 'injectorStartedAt' -and $state.injectorStartedAt -is [datetime]) {
+      if ($state.injectorStartedAt.Kind -eq [DateTimeKind]::Unspecified) {
+        throw 'State injector start time has no time zone.'
+      }
+      $state.injectorStartedAt = $state.injectorStartedAt.ToUniversalTime().ToString('o')
+    }
     return $state
   } catch {
     throw "Dream Skin state is unreadable; it was preserved for inspection: $Path"
@@ -1509,7 +1551,7 @@ function Stop-DreamSkinCodex {
 function Confirm-DreamSkinRestart {
   param([string]$Message)
   $shell = New-Object -ComObject WScript.Shell
-  return $shell.Popup($Message, 0, 'Codex Dream Skin', 52) -eq 6
+  return $shell.Popup($Message, 0, 'Takemi Dream Skin', 52) -eq 6
 }
 
 function Invoke-DreamSkinCodexWindowActivation {

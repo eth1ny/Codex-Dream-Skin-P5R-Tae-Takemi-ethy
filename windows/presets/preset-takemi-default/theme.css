@@ -1,0 +1,35 @@
+[data-ds-part="sidebar"] {
+  background-color: rgba(8, 8, 11, 0.66);
+  border-right-color: #e90019;
+  border-right-width: 2px;
+  border-right-style: solid;
+}
+[data-ds-part="header"] {
+  background-color: rgba(8, 8, 11, 0.64);
+  border-bottom-color: #e90019;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+[data-ds-part="message"] {
+  background-color: rgba(8, 8, 11, 0.56);
+  backdrop-filter: blur(12px);
+  border-left-color: #e90019;
+  border-left-width: 3px;
+  border-left-style: solid;
+  border-radius: 12px;
+}
+[data-ds-part="composer"] {
+  background-color: rgba(8, 8, 11, 0.60);
+  backdrop-filter: blur(12px);
+  border-color: #e90019;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 12px;
+}
+[data-ds-part="dialog"] {
+  background-color: rgba(8, 8, 11, 0.96);
+  border-color: #e90019;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 12px;
+}

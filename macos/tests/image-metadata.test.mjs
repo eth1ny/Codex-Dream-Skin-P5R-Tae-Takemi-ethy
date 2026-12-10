@@ -26,18 +26,18 @@ const malformedPng = Buffer.from(portal);
 malformedPng[0] = 0;
 assert.equal(readImageMetadata(malformedPng, ".png"), null);
 
-const gothic = await fs.readFile(path.join(
+const takemi = await fs.readFile(path.join(
   macosRoot,
   "presets",
-  "preset-gothic-void-crusade",
-  "background.jpg",
+  "preset-takemi-default",
+  "background.webp",
 ));
-assert.deepEqual(readImageMetadata(gothic, ".jpg"), {
-  width: 2560,
-  height: 1440,
-  ratio: 2560 / 1440,
-  wide: true,
-  aspect: "wide",
+assert.deepEqual(readImageMetadata(takemi, ".webp"), {
+  width: 1448,
+  height: 1086,
+  ratio: 1448 / 1086,
+  wide: false,
+  aspect: "landscape",
   taskMode: "ambient",
 });
 

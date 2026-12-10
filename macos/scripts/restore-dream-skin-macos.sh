@@ -3,7 +3,7 @@
 set -euo pipefail
 . "$(cd "$(dirname "$0")" && pwd -P)/common-macos.sh"
 
-PORT=9341
+PORT=9441
 PORT_EXPLICIT="false"
 RESTORE_BASE_THEME="false"
 RESTART_CODEX="false"
@@ -85,15 +85,15 @@ clear_operation_state
 /bin/rm -f "$OPERATION_ACK_PATH"
 if [ "$UNINSTALL" = "true" ]; then
   for launcher in \
-    "$HOME/Desktop/Codex Dream Skin.command" \
-    "$HOME/Desktop/Codex Dream Skin - Customize.command" \
-    "$HOME/Desktop/Codex Dream Skin - Verify.command" \
-    "$HOME/Desktop/Codex Dream Skin - Restore.command"; do
+    "$HOME/Desktop/Takemi Dream Skin.command" \
+    "$HOME/Desktop/Takemi Dream Skin - Customize.command" \
+    "$HOME/Desktop/Takemi Dream Skin - Verify.command" \
+    "$HOME/Desktop/Takemi Dream Skin - Restore.command"; do
     if [ -f "$launcher" ] && [ ! -L "$launcher" ] &&
-       /usr/bin/grep -F -q '# CodexDreamSkinStudio launcher' "$launcher"; then
+       /usr/bin/grep -F -q '# TakemiDreamSkin launcher' "$launcher"; then
       /bin/rm -f "$launcher"
     fi
   done
 fi
 
-printf 'ChatGPT Dream Skin was removed and the requested macOS restore actions completed successfully.\n'
+printf 'Takemi Dream Skin was removed and the requested macOS restore actions completed successfully.\n'

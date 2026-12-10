@@ -20,7 +20,7 @@ finish_switch() {
   release_theme_switch_lock
   if [ "$code" -ne 0 ] && [ -n "${OPERATION_TOKEN:-}" ]; then
     write_operation_state failed "$(dreamskin_text theme_switch_unconfirmed)" "$OPERATION_TOKEN" 2>/dev/null || true
-    finish_client_operation "${PORT:-9341}" error "$(dreamskin_text theme_switch_unconfirmed)" \
+    finish_client_operation "${PORT:-9441}" error "$(dreamskin_text theme_switch_unconfirmed)" \
       "$OPERATION_TOKEN" 1500 >/dev/null 2>&1 || true
   fi
 }
@@ -91,7 +91,7 @@ else
   esac
 fi
 
-PORT=9341
+PORT=9441
 if [ -f "$STATE_PATH" ]; then
   saved="$(state_field port 2>/dev/null || true)"
   [ -n "${saved:-}" ] && PORT="$saved"
@@ -175,13 +175,16 @@ if hot_reapply_theme "$PORT" 8000 "$OPERATION_TOKEN"; then
   progress "$(dreamskin_text verifying_rendered_theme)"
   "$NODE" "$INJECTOR" --verify --port "$PORT" --theme-dir "$THEME_DIR" --timeout-ms 10000 >/dev/null \
     || fail "Theme injection completed but the visible renderer did not verify the exact active theme."
+  finish_client_operation "$PORT" success "$(dreamskin_text skin_applied)" \
+    "$OPERATION_TOKEN" 1500 >/dev/null 2>&1 || true
   progress "$(dreamskin_text skin_applied): ${THEME_NAME}"
   exit 0
 fi
 
 # Cold path only when debug port is missing
 progress "$(dreamskin_text restarting_chatgpt_for_apply)"
-if "$SCRIPT_DIR/start-dream-skin-macos.sh" --port "$PORT" --restart-existing; then
+if "$SCRIPT_DIR/start-dream-skin-macos.sh" --port "$PORT" --restart-existing \
+  --operation-token "$OPERATION_TOKEN"; then
   progress "$(dreamskin_text skin_applied): ${THEME_NAME}"
   exit 0
 fi

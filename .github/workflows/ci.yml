@@ -127,6 +127,30 @@ jobs:
           test "$macos_injector" = "$expected"
           test "$windows_injector" = "$expected"
 
+      - name: Check generated runtime synchronization
+        run: node tools/sync-runtime-assets.mjs --check
+
+      - name: Check Takemi distribution contract
+        run: node tools/check-takemi-package.mjs
+
+      - name: Package clean theme ZIP
+        run: python3 tools/package-takemi-theme.py --output dist
+
+      - name: Upload clean theme package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: TakemiDreamSkin-theme
+          path: dist/TakemiDreamSkin-v3.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Check Takemi visual regression matrix
+        shell: bash
+        run: |
+          npm install --prefix .local-evidence/browser-deps --no-save --package-lock=false playwright@1.65.2
+          .local-evidence/browser-deps/node_modules/.bin/playwright install --with-deps chromium
+          TAKEMI_PLAYWRIGHT_MODULE="$PWD/.local-evidence/browser-deps/node_modules/playwright/index.mjs" node tools/takemi-browser.mjs
+
       - name: Check selector contract provenance
         shell: bash
         env:
@@ -179,7 +203,7 @@ jobs:
       - name: Set up .NET for native theme management
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Test native theme management
         shell: cmd
@@ -205,7 +229,7 @@ jobs:
         if: matrix.executable == 'powershell.exe'
         shell: pwsh
         run: |
-          $requiredVersion = '6.7.1'
+          $requiredVersion = '6.7.4'
           choco upgrade innosetup --version=$requiredVersion --allow-downgrade --no-progress --yes
           if ($LASTEXITCODE -ne 0) { throw "Could not install Inno Setup $requiredVersion." }
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
@@ -222,7 +246,7 @@ jobs:
             -OutputDirectory $output -IsccPath $env:ISCC_PATH
           if ($LASTEXITCODE -ne 0) { throw "Windows release builder failed with exit code $LASTEXITCODE." }
           $version = [System.IO.File]::ReadAllText((Resolve-Path .\windows\VERSION)).Trim()
-          $artifact = Join-Path $output "CodexDreamSkin-Setup-v$version.exe"
+          $artifact = Join-Path $output "TakemiDreamSkin-Setup-v$version.exe"
           if (-not (Test-Path -LiteralPath $artifact -PathType Leaf) -or
             (Get-Item -LiteralPath $artifact).Length -le 0) {
             throw 'Windows installer artifact is missing or empty.'
@@ -238,7 +262,7 @@ jobs:
         if: matrix.executable == 'powershell.exe'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: CodexDreamSkin-setup
+          name: TakemiDreamSkin-setup
           path: ${{ env.INSTALLER_PATH }}
           retention-days: 7
           if-no-files-found: error
@@ -274,6 +298,7 @@ jobs:
       - name: Upload DMG artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: CodexDreamSkin-dmg
+          name: TakemiDreamSkin-dmg
           path: macos/release/*.dmg
+          if-no-files-found: error
           retention-days: 7

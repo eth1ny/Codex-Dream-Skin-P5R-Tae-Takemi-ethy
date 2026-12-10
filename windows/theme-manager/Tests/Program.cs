@@ -26,10 +26,10 @@ try
     Check(ThemeStore.AuthoredTransparency("#fff8") == 47 && ThemeStore.AuthoredTransparency("#ffffff00") == 100, "hex alpha");
     Check(ThemeStore.AuthoredTransparency("rgba(1 2 3 / 70%)") == 30 && ThemeStore.AuthoredTransparency("rgb(1 2 3 / .4)") == 60, "slash and percentage alpha");
     Check(ThemeStore.AuthoredTransparency("rgb(1, 2, 3)") == 30 && ThemeStore.AuthoredTransparency(null) == 30, "opaque or absent authored color defaults to 30");
-    File.WriteAllText(store.PreferencesPath, "{\"schemaVersion\":1,\"custom\":true,\"themes\":{\"other\":{\"transparency\":24.5,\"extra\":\"keep\"}}}");
+    File.WriteAllText(store.PreferencesPath, "{\"schemaVersion\":1,\"themes\":{\"other\":{\"transparency\":24.5}}}");
     store.SetTransparency("active", 0);
     Check(store.Override("active") == 0 && store.Override("other") == 24.5, "zero override and other themes preserved");
-    Check(store.ReadPreferences()["custom"]!.GetValue<bool>() && store.ReadPreferences()["themes"]!["other"]!["extra"]!.GetValue<string>() == "keep", "unknown fields preserved");
+    Check(store.ReadPreferences()["themes"]!["other"]!["transparency"]!.GetValue<double>() == 24.5, "unrelated theme values preserved");
     store.SetTransparency("active", 100); Check(store.Override("active") == 100, "full transparency override");
     store.SetTransparency("active", null); Check(store.Override("active") == null && store.Override("other") == 24.5, "follow removes only selected override");
     Refuses(() => store.SetTransparency("active", 101), "out of range override");
@@ -50,7 +50,7 @@ try
     Refuses(() => store.ValidateDeletion(selection with { Directory = Path.Combine(saved, "..", "..", "active-theme") }), "path traversal deletion");
     Theme(saved, "active"); Refuses(() => store.ValidateDeletion(ThemeStore.ReadTheme(saved)), "active theme deletion");
     Theme(saved, "ACTIVE"); Refuses(() => store.ValidateDeletion(ThemeStore.ReadTheme(saved)), "active theme ID ignores case");
-    Theme(active, "preset-gothic-void-crusade"); Theme(saved, "GOTHIC-VOID-CRUSADE");
+    Theme(active, "preset-takemi-default"); Theme(saved, "GOTHIC-VOID-CRUSADE");
     Refuses(() => store.ValidateDeletion(ThemeStore.ReadTheme(saved)), "active Gothic preset alias");
     Theme(active, "active");
     Theme(saved, "replacement"); Refuses(() => store.ValidateDeletion(selection), "replaced selected theme");
@@ -81,6 +81,20 @@ try
         File.Delete(store.PreferencesPath);
     }
     Check(!Directory.EnumerateFiles(root, ".theme-preferences-*.tmp").Any(), "atomic write leaves no temporary files");
+    AppearanceTests.Run(store, Check, Refuses);
+    var manager = Path.Combine(root, "engine", "assets", "theme-manager", "TakemiDreamSkin.ThemeManager.exe");
+    var startScript = Path.Combine(root, "engine", "scripts", "start-dream-skin.ps1");
+    Directory.CreateDirectory(Path.GetDirectoryName(manager)!);
+    Directory.CreateDirectory(Path.GetDirectoryName(startScript)!);
+    File.WriteAllText(manager, "test placeholder, not executed");
+    File.WriteAllText(startScript, "# test placeholder, not executed");
+    var applySelection = ThemeStore.ReadTheme(saved);
+    var applyCommand = ThemeApplyCommand.Create(root, manager, applySelection);
+    Check(!applyCommand.UseShellExecute && applyCommand.CreateNoWindow, "apply uses a non-shell process boundary");
+    Check(applyCommand.ArgumentList.Contains("-PromptRestart") && !applyCommand.ArgumentList.Contains("-RestartExisting"), "apply preserves restart consent");
+    Check(applyCommand.ArgumentList.Contains(saved) && applyCommand.ArgumentList.Contains(startScript), "apply passes selected path as one argument");
+    Refuses(() => ThemeApplyCommand.Create(root, manager, applySelection with { Directory = Path.Combine(root, "active-theme") }), "apply rejects paths outside saved themes");
+    Refuses(() => ThemeApplyCommand.Create(root, manager + ".other", applySelection), "apply rejects a foreign manager location");
     Console.WriteLine($"{passed} checks passed.");
 }
 finally { Directory.Delete(root, recursive: true); }

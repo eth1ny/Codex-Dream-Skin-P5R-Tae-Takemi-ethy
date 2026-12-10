@@ -9,7 +9,7 @@ VERSION="$(/usr/bin/tr -d '[:space:]' < "$ROOT/VERSION")"
 OUTPUT="${1:-$HOME/Desktop/Codex 主题编辑器.zip}"
 TMP="$(/usr/bin/mktemp -d /tmp/codex-dream-client.XXXXXX)"
 CLIENT_ROOT="$TMP/Codex 主题编辑器"
-ENGINE="$CLIENT_ROOT/.codex-dream-skin-studio"
+ENGINE="$CLIENT_ROOT/.takemi-dream-skin"
 trap '/bin/rm -rf "$TMP"' EXIT
 
 "$ROOT/tests/run-tests.sh"
@@ -30,7 +30,7 @@ if [ -f "$STANDALONE_README" ]; then
   temporary="${STANDALONE_README}.standalone"
   /usr/bin/sed \
     -e 's#\.\./docs/#docs/#g' \
-    -e 's#\.\./windows/#https://github.com/Fei-Away/Codex-Dream-Skin/tree/main/windows/#g' \
+    -e 's#\.\./windows/#https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/tree/main/windows/#g' \
     "$STANDALONE_README" > "$temporary"
   /bin/mv "$temporary" "$STANDALONE_README"
 fi
@@ -45,7 +45,7 @@ fi
   '#!/bin/bash' \
   'set -euo pipefail' \
   'ROOT="$(cd "$(dirname "$0")" && pwd -P)"' \
-  'exec "$ROOT/.codex-dream-skin-studio/scripts/install-dream-skin-macos.sh"' \
+  'exec "$ROOT/.takemi-dream-skin/scripts/install-dream-skin-macos.sh"' \
   > "$CLIENT_ROOT/安装 Codex 主题编辑器.command"
 
 /usr/bin/printf '%s\n' \
@@ -55,7 +55,7 @@ fi
   '' \
   '手动方式：双击“安装 Codex 主题编辑器.command”。安装完成后，桌面会出现启动、定制、验证和恢复四个入口。' \
   '' \
-  '不要只复制图片或 CSS。隐藏目录 .codex-dream-skin-studio 是完整运行引擎，请勿删除。' \
+  '不要只复制图片或 CSS。隐藏目录 .takemi-dream-skin 是完整运行引擎，请勿删除。' \
   > "$CLIENT_ROOT/使用说明.txt"
 
 /bin/cp "$ROOT/CLIENT_DEPLOY_PROMPT.md" "$CLIENT_ROOT/给 Codex 的部署提示词.md"

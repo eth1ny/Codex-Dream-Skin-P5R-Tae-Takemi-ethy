@@ -7,10 +7,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $engineRoot = Split-Path -Parent $PSScriptRoot
 $versionPath = Join-Path $engineRoot 'VERSION'
-$repository = 'Fei-Away/Codex-Dream-Skin'
+$repository = 'eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy'
 $releasePage = "https://github.com/$repository/releases/latest"
 . (Join-Path $PSScriptRoot 'localization-windows.ps1')
-$stateRoot = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'
+$stateRoot = Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'
 $language = Resolve-DreamSkinLanguage -StateRoot $stateRoot
 
 function Get-DreamSkinUpdateText {
@@ -65,7 +65,7 @@ try {
   }
   $currentText = ([System.IO.File]::ReadAllText($versionPath)).Trim()
   $current = ConvertTo-DreamSkinVersion -Value $currentText
-  $headers = @{ Accept = 'application/vnd.github+json'; 'User-Agent' = 'CodexDreamSkin' }
+  $headers = @{ Accept = 'application/vnd.github+json'; 'User-Agent' = 'TakemiDreamSkin' }
   $previousProtocol = [Net.ServicePointManager]::SecurityProtocol
   try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

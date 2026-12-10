@@ -38,7 +38,7 @@ record_pause_error() {
     fi
   fi
   write_operation_state failed "$(dreamskin_text pause_failed)" "${OPERATION_TOKEN:-}" 2>/dev/null || true
-  finish_client_operation "${PORT:-9341}" error "$(dreamskin_text pause_failed)" \
+  finish_client_operation "${PORT:-9441}" error "$(dreamskin_text pause_failed)" \
     "$OPERATION_TOKEN" 1500 >/dev/null 2>&1 || true
   if [ "$expect_recovery" = "true" ] \
     && wait_for_operation_ack "$OPERATION_TOKEN" "$recovery_pid" full 240 \
@@ -80,7 +80,7 @@ wait_for_operation_ack() {
   return 1
 }
 
-PORT=9341
+PORT=9441
 PORT_EXPLICIT="false"
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -193,10 +193,10 @@ write_operation_state paused "$(dreamskin_text skin_paused)" "$OPERATION_TOKEN" 
 trap - EXIT
 
 if [ "$REMOVED" = "true" ]; then
-  printf 'ChatGPT Dream Skin paused (skin removed; control connection %s). Port %s may still be in debug mode.\n' \
+  printf 'Takemi Dream Skin paused (skin removed; control connection %s). Port %s may still be in debug mode.\n' \
     "$([ "$KEEP_CONTROL_WATCHER" = "true" ] && printf retained || printf unavailable)" "$PORT"
 elif codex_is_running; then
-  printf 'ChatGPT Dream Skin paused (injector stopped). Live remove skipped: CDP on port %s not verified.\n' "$PORT"
+  printf 'Takemi Dream Skin paused (injector stopped). Live remove skipped: CDP on port %s not verified.\n' "$PORT"
 else
-  printf 'ChatGPT Dream Skin paused (ChatGPT is not running).\n'
+  printf 'Takemi Dream Skin paused (ChatGPT is not running).\n'
 fi

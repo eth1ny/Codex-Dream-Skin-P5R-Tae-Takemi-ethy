@@ -5,7 +5,7 @@ public enum DreamSkinLanguage: String, CaseIterable, Codable, Sendable {
   case english
   case chinese
 
-  public static let defaultsKey = "dreamskin.language"
+  public static let defaultsKey = "takemi.language"
 
   public var displayName: String {
     switch self {
@@ -290,7 +290,7 @@ public struct DreamSkinCopy: Sendable {
     case .upToDateTitle: return chinese ? "已是最新版本" : "You are up to date"
     case .upToDateMessage: return chinese ? "当前安装的是 %@。" : "You are running %@."
     case .loginApprovalTitle: return chinese ? "需要系统确认" : "System confirmation required"
-    case .loginApprovalMessage: return chinese ? "请在“系统设置 → 通用 → 登录项”中允许 Codex Dream Skin。" : "Allow Codex Dream Skin in System Settings → General → Login Items."
+    case .loginApprovalMessage: return chinese ? "请在“系统设置 → 通用 → 登录项”中允许 Takemi Dream Skin。" : "Allow Takemi Dream Skin in System Settings → General → Login Items."
     case .loginStartFailedTitle: return chinese ? "无法修改登录启动" : "Could not change launch-at-login"
     case .loginStartFailedMessage: return chinese ? "请先把 App 拖到“应用程序”文件夹，再重试。\n\n%@" : "Move the app to the Applications folder and try again.\n\n%@"
     case .restoreConfirmTitle: return chinese ? "恢复原状并卸载 Dream Skin？" : "Restore the original appearance and uninstall Dream Skin?"
@@ -301,7 +301,7 @@ public struct DreamSkinCopy: Sendable {
     case .restoreCleanupFailedTitle: return chinese ? "恢复完成，但清理失败" : "Restored, but cleanup failed"
     case .restoreCleanupFailedMessage: return chinese ? "ChatGPT 已恢复，部分安装文件未能删除：\n\n%@" : "ChatGPT was restored, but some installation files could not be removed:\n\n%@"
     case .restoreDoneTitle: return chinese ? "恢复完成" : "Restore complete"
-    case .restoreDoneMessage: return chinese ? "本地引擎和登录启动已移除。最后请把“Codex Dream Skin.app”移到废纸篓。" : "The local engine and launch-at-login entry were removed. Move “Codex Dream Skin.app” to the Trash to finish."
+    case .restoreDoneMessage: return chinese ? "本地引擎和登录启动已移除。最后请把“Takemi Dream Skin.app”移到废纸篓。" : "The local engine and launch-at-login entry were removed. Move “Takemi Dream Skin.app” to the Trash to finish."
     case .installCorruptTitle: return chinese ? "安装资源损坏" : "Installation resources are damaged"
     case .installVersionInvalid: return chinese ? "App 内的版本信息无效，请重新下载。" : "The version information inside the app is invalid. Download the app again."
     case .installedNewerTitle: return chinese ? "已安装更新版本" : "A newer engine is already installed"

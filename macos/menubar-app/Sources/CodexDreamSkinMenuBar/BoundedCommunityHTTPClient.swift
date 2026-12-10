@@ -42,7 +42,7 @@ final class BoundedCommunityHTTPClient: NSObject, URLSessionDataDelegate, @unche
       "User-Agent": userAgent
     ]
     let queue = OperationQueue()
-    queue.name = "cc.dreamskin.community-http"
+    queue.name = "com.ethy.takemi-dream-skin.community-http"
     queue.maxConcurrentOperationCount = 1
     return URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
   }()

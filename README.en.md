@@ -1,174 +1,140 @@
-# Codex Dream Skin · Persona 5 Royal (P5R) · Tae Takemi Theme
+# Takemi Dream Skin · P5R Tae Takemi Theme
 
-[简体中文](./README.md)
+[简体中文](README.md)
 
-**An immersive Persona 5 Royal / Tae Takemi-inspired theme for Codex.**  
-P5R red, white, and black visuals · Native control restyling · Static low-overhead design · Chinese and English title support
-<img width="1726" height="1261" alt="002" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
+A Persona 5 Royal / Tae Takemi theme for Codex Desktop, with red, white, and black styling, character artwork, glass message surfaces, and restyled native controls.
 
-[P5R · Tae Takemi Theme Background](./p5r-tae-takemi-ethy-theme/background.webp)
+<img width="1726" alt="P5R Tae Takemi theme reference" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
 
-> Current theme version: `v1.3.7`. The full Windows and macOS runtime patches currently support **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25**.
+> **Current release: v1.5.26. Full-theme compatibility baseline: Codex Dream Skin 1.5.26.**
+> v3 identifies this theme delivery batch. The release and bundled engine both use version 1.5.26 so the application's update checks remain consistent.
+> All three options require Codex Desktop to be installed first.
 
-After upgrading Dream Skin, rerun the theme installer to restore the full appearance.
+[Download v1.5.26](https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/tag/v1.5.26) · [Release notes](docs/releases/v1.5.26-en.md) · [Upstream project](https://github.com/Fei-Away/Codex-Dream-Skin)
 
-This project is an independently maintained fork based on [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin), focused on the Persona 5 Royal / Tae Takemi visual style, interface readability hierarchy, low-overhead static presentation, and theme localization.
+## Which download should I choose?
 
-The v1.3.7 release files are located directly in the repository root, including the base theme, full visual override styles, and the one-click Windows installer.
+The three downloads provide the same Tae Takemi theme. The difference is whether you use an existing theme manager or the standalone application.
 
-## Features
+| Download | Platform | Best suited to | Original Dream Skin required? |
+| --- | --- | --- | --- |
+| **TakemiDreamSkin-v3.zip** | Windows / macOS | Existing manager users who switch between themes and want to continue following upstream updates themselves | **Yes, version 1.5.26** |
+| **TakemiDreamSkin-Setup-v1.5.26.exe** | Windows x64 | Users who want the Tae Takemi theme in a standalone installation with less manual adaptation | No; includes an independent manager and engine |
+| **TakemiDreamSkin-v1.5.26.dmg** | macOS 13 or later | Mac users who want to install the theme as a normal application | No; includes an independent manager and engine |
 
-- Redesigns the visual presentation of the Codex Desktop home page, sidebar, composer, chat content, reasoning / thinking sections, and tool details around **Persona 5 Royal / Tae Takemi**.
-- Uses a P5R-inspired red, white, and black visual hierarchy while preserving Codex's native controls and interaction logic.
-- Adds dark reading overlays to Chat, Codex content, Reasoning / Thinking, and expanded tool details to improve text readability over complex backgrounds.
-- Uses one P5R Floating Surface for tooltips, history hover cards, and Radix menus. Selectors rely on semantic attributes rather than localized UI text.
-- Uses a single dark terminal reading layer that preserves ANSI colors and native xterm behavior without stacking near-black backgrounds.
-- Sidebar decoration is implemented primarily with CSS and follows the native sidebar's expanded / collapsed state.
-- The current release uses a **static low-overhead design**. Animated character overlays, HUD animations, automatic message flashing, and other extra animated resources from earlier experiments have been removed.
-- Theme titles refresh when the runtime `lang` value changes after switching languages. Other native Codex text continues to be handled by Codex's own localization system.
+**Already use Dream Skin and want to keep choosing between themes? Choose the ZIP. Prefer a standalone installation for this theme? Choose the EXE on Windows or the DMG on Mac.**
 
-## Installation
+GitHub's automatically generated `Source code (zip/tar.gz)` downloads are developer sources, not the theme installer ZIP above. Download the corresponding file from the release's Assets.
 
-### Windows: One-click full theme installation
+## Option 1: ZIP with the original theme manager
 
-The full theme currently supports **Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25**.
+### When to use it
 
-1. Install and launch Codex Dream Skin from [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin).
-2. Confirm that both Codex Desktop and Dream Skin open normally.
-3. Download this repository as a ZIP and extract it anywhere.
-4. **Double-click `Install-Takemi-Theme.bat` in the repository root.**
-5. After installation completes, open **Saved Themes** from the Dream Skin tray menu and select **P5R · Tae Takemi · ethy**.
-6. Restart or refresh Codex.
+Keep the original Codex Dream Skin theme library and workflow, adding Tae Takemi as another theme. This package contains the artwork, required compatibility files, and install/restore entry points. It does not contain a standalone manager, tests, or build caches.
 
-The batch file calls `apply-takemi-runtime.ps1` from the same directory. The script automatically checks the Dream Skin runtime version. The installer validates the runtime structure and syntax rather than rejecting a particular version; unsupported structure fails safely.
+Some full-theme effects require rendering capabilities not yet exposed by the original manager. The package therefore saves the base theme and installs two matching renderer files for **1.5.26**; it is more than a wallpaper-only skin.
 
-During installation, the following local Dream Skin runtime location is modified:
+### Windows installation
 
-```text
-%LOCALAPPDATA%\CodexDreamSkin\engine
-```
+1. Install and open the original **Codex Dream Skin 1.5.26**.
+2. Download `TakemiDreamSkin-v3.zip` and extract the entire archive.
+3. Double-click `Windows/Install-Theme.bat` and check the completion message.
+4. In the original manager's **Saved Themes**, select **P5R · Tae Takemi · v3** and click **Apply**.
+5. If prompted to restart Codex, follow the prompt.
 
-The theme is also copied into Dream Skin's local theme directory.
+### Mac installation
 
-Before the runtime is modified for the first time, the installer automatically creates:
+1. Install the original **Codex Dream Skin 1.5.26** and fully extract the same ZIP.
+2. Open `Mac/Install-Theme.command`.
+3. In the original manager's saved themes, select **P5R · Tae Takemi · v3**, apply it, and follow any restart prompt.
+4. If double-clicking reports a permission error after transferring the files, type `bash ` in Terminal, including the trailing space, drag the file into Terminal, and press Return.
 
-```text
-%LOCALAPPDATA%\CodexDreamSkin\backups\p5r-tae-takemi-ethy\<runtime-version>\
-```
+The Windows entry point uses the original Dream Skin's bundled Node. On Mac, the installer looks for Node on PATH and then for Codex's bundled Node. If neither is available, Node.js 22 or later is required. Normal use does not require Xcode.
 
-This directory stores the original runtime files.
+### Updates, restoration, and important details
 
-> After Dream Skin is updated to a newer version, bypassing the version check is not recommended. Revalidate the runtime structure, DOM selectors, and visual overrides before declaring support for the new version.
+- **Extract the package and run its installer first. Do not drag the entire ZIP into the manager's theme import dialog.** It includes compatibility installer files and is not the three-file theme ZIP accepted by the restricted importer.
+- Installation does not switch your current theme. You must explicitly select and apply it in the manager.
+- The installer backs up the original two renderer files before replacing them. Reinstalling does not overwrite the initial backup.
+- An update to the original manager may replace these compatibility files. **This installer has only been verified for, and permits, 1.5.26.** It stops on unknown versions instead of overwriting them blindly.
+- To remove the compatibility patch, run `Windows/Restore-Compatibility.bat` or `Mac/Restore-Compatibility.command`. If another update has changed the files, restoration refuses to overwrite them; reinstall the appropriate manager version instead.
+- Restoring compatibility files and switching themes are separate actions. To return to the native appearance, also restore or pause the theme in the manager.
 
-### macOS: One-click full theme installation
+## Option 2: Standalone Windows EXE
 
-Install and launch Codex Dream Skin 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25 first, then double-click the following file inside the repository's `macos` folder:
+### When to use it
 
-```text
-Install-Takemi-Theme.command
-```
+Use the Tae Takemi theme without first installing the original manager or manually reapplying compatibility changes after each upstream manager update.
 
-### 🍎 macOS Installation Troubleshooting
+The installer includes an independent **Takemi Dream Skin** manager, a fixed engine version, and the required runtime. No separate Node or .NET installation is needed. Supports Windows 10 / 11 x64; Codex Desktop must still be installed.
 
-If double-clicking `Install-Takemi-Theme.command` shows **“You do not have appropriate access privileges”** or `Permission denied`, follow these steps.
+### Installation and use
 
-**Step 1: Give the installer permission to run**
+1. Download and run `TakemiDreamSkin-Setup-v1.5.26.exe`.
+2. Complete the installation wizard and open **Takemi Dream Skin**.
+3. Select the default Tae Takemi theme and click **Apply**. Follow a restart prompt if one appears.
+4. Use Takemi Dream Skin to manage, pause, or restore the theme afterward.
 
-1. Open the built-in **Terminal** app on your Mac.
+It uses separate application and configuration directories and does not replace the original manager. The default installation directory is `%LOCALAPPDATA%/Programs/TakemiDreamSkin`; state is stored under `%LOCALAPPDATA%/TakemiDreamSkin`.
 
-2. Copy and paste the following command into Terminal:
+You can keep the original manager installed. Before switching between managers, pause/restore the theme in the current manager and quit it, so the two managers do not apply over each other.
 
-   `chmod +x`
+## Option 3: Standalone Mac DMG
 
-3. Press the **Space bar** once after the command.
+### When to use it
 
-4. In Finder, locate `Install-Takemi-Theme.command`, then **drag the file into the Terminal window**.
+The Mac counterpart to the Windows EXE: a standalone Tae Takemi application that does not require the original Dream Skin manager.
 
-5. Press **Enter / Return**.
+### Installation and use
 
-If Terminal shows no output or error, that is normal and means the permission was set successfully.
+1. Download and open `TakemiDreamSkin-v1.5.26.dmg`.
+2. Drag **Takemi Dream Skin.app** into **Applications**.
+3. Open it from Applications, select the Tae Takemi theme in the menu-bar manager, and apply it.
+4. Start or restart Codex when prompted.
 
-**Step 2: Start the installer**
+The DMG contains a standalone macOS 13+ application. Installing and using it does not require Xcode or compiling the project yourself. Configuration is stored under `~/Library/Application Support/TakemiDreamSkin`; the engine is installed at `~/.codex/takemi-dream-skin`, separately from the original manager.
 
-Return to Finder and **double-click `Install-Takemi-Theme.command`** to launch the theme installer.
+This project does not promise Apple Developer ID notarization. If macOS blocks the app, first verify its source and SHA-256, then use macOS's normal opening procedure for an application whose source you have confirmed; do not disable system security protections. As on Windows, do not let the original and standalone managers apply themes at the same time.
 
-If you prefer to launch it directly from Terminal, drag the file into Terminal again and press Enter / Return.
+## What changed in v3?
 
-✅ **You normally only need to set this permission once. After that, you should be able to launch it by double-clicking without repeating these steps.**
+- **Three delivery options**: a focused ZIP for the original manager, plus a standalone Windows EXE and Mac DMG.
+- **Chat and Dot**: consistent glass reading surfaces, removing mismatched inner/outer backgrounds and duplicate paint while preserving native buttons, cards, and input interactions.
+- **Home and Work pages**: fixes for Chat/Work switch width, centering within the conversation area, and top-edge crowding; refined Work headings, composer borders, and suggestions.
+- **Settings**: consistent card styling and text readability, including profile, app snapshots, and code-review pages.
+- **Sidebar and new tabs**: red decoration retained for project folders and removed from ordinary conversation rows; updated new-tab search and feature cards.
+- **Windows icon**: a separate P5R character icon derived from the background artwork.
+- **Maintenance**: shared rendering sources across both platforms, layout regression tests, and compatibility install/restore checks. The standalone edition pins its engine to reduce interference from original-manager upgrades.
 
-*Note: Only run installer files downloaded from sources you trust. If macOS shows a developer security verification warning, follow the separate security instructions provided by macOS.*
+## Compatibility and updates
 
-The installer automatically backs up the runtime, installs the theme, applies it immediately, and verifies the result.
-
-Terminal installation:
-
-```bash
-./macos/apply-takemi-runtime-macos.sh --screenshot ./macos/local-evidence/takemi.png
-```
-
-Check compatibility without writing any changes:
-
-```bash
-./macos/apply-takemi-runtime-macos.sh --dry-run
-```
-
-Restore the original Dream Skin runtime while keeping the base Tae Takemi theme:
-
-```bash
-./macos/restore-takemi-runtime-macos.sh
-```
-
-## Current Compatibility
-
-| Item | Status |
+| Item | Current scope |
 | --- | --- |
-| Theme version | `v1.3.7` |
-| Windows full runtime theme | ✅ Verified with Dream Skin `1.5.20 / 1.5.21 / 1.5.22 / 1.5.25` |
-| Windows base theme ZIP | ✅ |
-| macOS base theme ZIP | ✅ |
-| macOS full runtime theme | ✅ Complete |
+| This repository's release | **v1.5.26** |
+| Upstream engine baseline | **Codex Dream Skin 1.5.26** |
+| Full ZIP adaptation | Original Dream Skin **1.5.26**, Windows / macOS |
+| Standalone Windows edition | Windows 10 / 11 x64; bundled 1.5.26 engine |
+| Standalone Mac edition | macOS 13+; bundled 1.5.26 engine |
+| Live Codex checks | Windows baseline 26.1201.5006.0; an earlier Mac candidate was confirmed by the user. The final DMG is rebuilt from release sources and checked before publication. |
 
-## Updates and Recovery
+The standalone edition reduces the risk of an original-manager update replacing theme enhancements. **It does not guarantee permanent compatibility with every future Codex interface redesign.** If a Codex update causes layout or application problems, pause the theme and use a verified update from this project.
 
-- Keep a copy of the current working version before updating the theme.
-- On its first run, `apply-takemi-runtime.ps1` stores the original Dream Skin runtime under the Dream Skin state directory. Generated runtime backups are not stored or maintained in the repository.
-- After a major Dream Skin update, re-adapt and verify the theme patch instead of reusing an older runtime patch unchanged.
-- If the full runtime theme encounters compatibility issues, restore or reinstall the original Dream Skin first, then use the base theme ZIP if needed.
+The 1.5.20 / 1.5.21 / 1.5.22 / 1.5.25 versions listed in earlier READMEs are historical compatibility information, not supported targets for this v3 installer. Older releases remain available in Releases; choose a v3 installation method using this page.
 
-## Technical Notes and Security
+## Verify downloads
 
-- This theme does not modify the official Codex Desktop binaries.
-- It does not modify the official app signature, `WindowsApps` permissions, or `app.asar`.
-- The full Windows setup modifies Dream Skin's local runtime copy under `%LOCALAPPDATA%\CodexDreamSkin`.
-- The runtime patch saves backups of the original files before making changes.
-- Dream Skin communicates with the Codex renderer through local loopback CDP. A loopback address should not be treated as equivalent to authentication.
-- For the complete security boundary covering CDP, theme ZIPs, Safe CSS, file validation, and the local runtime, see the upstream [`SECURITY.md`](./SECURITY.md).
+The release provides `SHA256SUMS.txt` for the three download files:
 
-## Development and Maintenance
+- Windows PowerShell: `Get-FileHash .\DOWNLOADED_FILE -Algorithm SHA256`
+- macOS Terminal: `shasum -a 256 DOWNLOADED_FILE`
 
-The theme currently consists of three main parts:
+Compare the result with the corresponding line in the checksum file. After extracting the ZIP, `FILE-HASHES.json` also records checksums for the files inside it.
 
-### Base Theme
+## Sources and acknowledgments
 
-[`p5r-tae-takemi-ethy-theme/`](./p5r-tae-takemi-ethy-theme/)
+- `runtime/`: shared renderer and stylesheet sources.
+- `windows/`, `macos/`: standalone applications and native build tools.
+- `theme-package/`: theme assets, compatibility files, and install/restore entry points for the focused ZIP.
+- `docs/releases/`: Chinese and English release notes.
 
-### Full P5R Visual Override
-
-[`takemi-runtime-override.css`](./takemi-runtime-override.css)
-
-### Windows Runtime Patch
-
-[`apply-takemi-runtime.ps1`](./apply-takemi-runtime.ps1)
-
-`takemi-runtime-override.css` and `p5r-tae-takemi-ethy-theme/` are the single cross-platform visual sources for Windows and macOS. `macos/` only contains platform installers, restore logic, and renderer hooks; it no longer carries duplicate CSS, theme assets, or runtime backups. Floating UI is located through renderer selector contracts and shared CSS surface primitives, so a future Codex DOM change should be handled by updating the affected contract instead of adding page- or language-specific patches.
-
-## License and Disclaimer
-
-- This project is based on [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin) and retains the original project's MIT license and author attribution.
-- This is not an official OpenAI product. Codex and related rights belong to their respective rights holders.
-- Persona 5 Royal, Tae Takemi, and all related character names, likenesses, assets, and trademarks belong to their respective rights holders.
-- This theme is an unofficial fan creation. This repository does not grant commercial usage rights for any related character assets.
-
-## Acknowledgements
-
-- Original project: [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin)
+Maintained using the open-source implementation of [Fei-Away/Codex-Dream-Skin](https://github.com/Fei-Away/Codex-Dream-Skin), retaining its license and notices. Rights to P5R / Tae Takemi characters and works belong to their respective owners. This is a community theme and is not officially affiliated with Atlus, SEGA, or OpenAI.

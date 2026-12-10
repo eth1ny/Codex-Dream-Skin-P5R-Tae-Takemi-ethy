@@ -27,7 +27,7 @@ TEST_HOME="$TMP/home"
 FAKE_APP="$TMP/FakeChatGPT.app"
 FAKE_EXE="$FAKE_APP/Contents/MacOS/ChatGPT"
 FAKE_PLIST="$FAKE_APP/Contents/Info.plist"
-LIVE_ENGINE="$TEST_HOME/.codex/codex-dream-skin-studio"
+LIVE_ENGINE="$TEST_HOME/.codex/takemi-dream-skin"
 OUTPUT="$TMP/install-output.txt"
 
 /bin/mkdir -p "$FAKE_APP/Contents/MacOS" "$TEST_HOME/.codex" "$LIVE_ENGINE"
@@ -64,9 +64,9 @@ fi
 [ -f "$LIVE_ENGINE/old-engine-marker" ]
 [ ! -f "$LIVE_ENGINE/VERSION" ]
 [ -z "$(/usr/bin/find "$TEST_HOME/.codex" -maxdepth 1 \
-  \( -name 'codex-dream-skin-studio.installing.*' \
-  -o -name 'codex-dream-skin-studio.previous.*' \
-  -o -name 'codex-dream-skin-studio.broken.*' \) -print -quit)" ]
+  \( -name 'takemi-dream-skin.installing.*' \
+  -o -name 'takemi-dream-skin.previous.*' \
+  -o -name 'takemi-dream-skin.broken.*' \) -print -quit)" ]
 
 # A process whose command and executable both match the discovered app must be
 # rejected before deploy_project can move or copy any engine bytes.
@@ -92,8 +92,8 @@ stop_dummy
 [ -f "$LIVE_ENGINE/old-engine-marker" ]
 [ ! -f "$LIVE_ENGINE/VERSION" ]
 [ -z "$(/usr/bin/find "$TEST_HOME/.codex" -maxdepth 1 \
-  \( -name 'codex-dream-skin-studio.installing.*' \
-  -o -name 'codex-dream-skin-studio.previous.*' \
-  -o -name 'codex-dream-skin-studio.broken.*' \) -print -quit)" ]
+  \( -name 'takemi-dream-skin.installing.*' \
+  -o -name 'takemi-dream-skin.previous.*' \
+  -o -name 'takemi-dream-skin.broken.*' \) -print -quit)" ]
 
 printf 'PASS: macOS outer installer discovers the app before guarding and rolls back failed deployment.\n'

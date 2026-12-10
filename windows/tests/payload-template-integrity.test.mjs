@@ -46,6 +46,7 @@ const PLACEHOLDERS = [
   "__DREAM_SKIN_ART_JSON__",
   "__DREAM_SKIN_THEME_JSON__",
   "__DREAM_SKIN_VERSION_JSON__",
+  "__DREAM_SKIN_APPEARANCE_PRESETS_JSON__",
   "__DREAM_SKIN_STYLE_REVISION_JSON__",
   "__DREAM_SKIN_PAYLOAD_REVISION_JSON__",
 ];
@@ -54,15 +55,15 @@ async function buildWith(themeFields) {
   const themeDir = await fs.mkdtemp(path.join(os.tmpdir(), "dream-skin-payload-"));
   try {
     await fs.copyFile(
-      path.join(assetsDir, "dream-reference.jpg"),
-      path.join(themeDir, "dream-reference.jpg"),
+      path.join(assetsDir, "background.webp"),
+      path.join(themeDir, "background.webp"),
     );
     await fs.writeFile(
       path.join(themeDir, "theme.json"),
       JSON.stringify({
         schemaVersion: 1,
         id: "payload-integrity-fixture",
-        image: "dream-reference.jpg",
+        image: "background.webp",
         appearance: "auto",
         ...themeFields,
       }),
@@ -182,14 +183,14 @@ test("Windows payload uses the same compiled Safe CSS cascade as macOS", async (
   const themeDir = await fs.mkdtemp(path.join(os.tmpdir(), "dream-skin-safe-css-payload-"));
   try {
     await fs.copyFile(
-      path.join(assetsDir, "dream-reference.jpg"),
-      path.join(themeDir, "dream-reference.jpg"),
+      path.join(assetsDir, "background.webp"),
+      path.join(themeDir, "background.webp"),
     );
     await fs.writeFile(path.join(themeDir, "theme.json"), JSON.stringify({
       schemaVersion: 1,
       id: "safe-css-cascade-fixture",
       name: "Safe CSS cascade",
-      image: "dream-reference.jpg",
+      image: "background.webp",
       appearance: "auto",
     }), "utf8");
     const source = `[data-ds-part="sidebar"] { background-color: #123456; }
@@ -199,7 +200,7 @@ test("Windows payload uses the same compiled Safe CSS cascade as macOS", async (
     const loaded = await loadPayload(themeDir);
     const captured = extractPayloadArguments(loaded.payload);
     assert.equal(loaded.safeCssStatus, "validated");
-    assert.match(captured.cssText, /@layer dreamskin-accessibility, dreamskin-community;/);
+    assert.match(captured.cssText, /@layer dreamskin-accessibility, dreamskin-appearance, dreamskin-takemi, dreamskin-community;/);
     assert.match(captured.cssText, /@layer dreamskin-community\s*\{/);
     assert.ok(captured.cssText.includes("background-color: #123456 !important;"));
     assert.ok(captured.cssText.includes("background-image: none !important;"));
@@ -221,6 +222,7 @@ test("the payload build refuses to emit a corrupted script", async () => {
     .replace("__DREAM_SKIN_CSS_JSON__", () => '""')
     .replace("__DREAM_SKIN_ART_JSON__", () => '""')
     .replace("__DREAM_SKIN_VERSION_JSON__", () => '"0"')
+    .replace("__DREAM_SKIN_APPEARANCE_PRESETS_JSON__", () => '{}')
     .replace("__DREAM_SKIN_STYLE_REVISION_JSON__", () => '"0"')
     .replace("__DREAM_SKIN_PAYLOAD_REVISION_JSON__", () => '"0"');
 

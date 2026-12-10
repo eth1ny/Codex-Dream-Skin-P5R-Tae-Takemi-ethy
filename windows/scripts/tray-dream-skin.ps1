@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([int]$Port = 9335, [switch]$ShowWindow)
+param([int]$Port = 9435, [switch]$ShowWindow)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
@@ -11,18 +11,18 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 
 Assert-DreamSkinPort -Port $Port
 $SkillRoot = Split-Path -Parent $PSScriptRoot
-$StateRoot = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'
+$StateRoot = Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'
 $paths = $null
 $powershell = (Get-Command powershell.exe -ErrorAction Stop).Source
 $startScript = Join-Path $PSScriptRoot 'start-dream-skin.ps1'
 $restoreScript = Join-Path $PSScriptRoot 'restore-dream-skin.ps1'
 $checkUpdateScript = Join-Path $PSScriptRoot 'check-update.ps1'
-$startupShortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'Codex Dream Skin.lnk'
+$startupShortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'Takemi Dream Skin.lnk'
 
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$mutex = [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.Tray")
+$mutex = [System.Threading.Mutex]::new($false, "Local\TakemiDreamSkin.$sid.Tray")
 $showEvent = [System.Threading.EventWaitHandle]::new($false,
-  [System.Threading.EventResetMode]::AutoReset, "Local\CodexDreamSkin.$sid.ShowWindow")
+  [System.Threading.EventResetMode]::AutoReset, "Local\TakemiDreamSkin.$sid.ShowWindow")
 $acquired = $false
 $notify = $null
 $trayIcon = $null
@@ -48,7 +48,7 @@ try {
   } else {
     $notify.Icon = [System.Drawing.SystemIcons]::Application
   }
-  $notify.Text = 'Codex Dream Skin'
+  $notify.Text = 'Takemi Dream Skin'
   $notify.Visible = $true
   $menu = [System.Windows.Forms.ContextMenuStrip]::new()
   $notify.ContextMenuStrip = $menu
@@ -57,7 +57,7 @@ try {
     param([string]$Message)
     [void][System.Windows.Forms.MessageBox]::Show(
       $Message,
-      'Codex Dream Skin',
+      'Takemi Dream Skin',
       [System.Windows.Forms.MessageBoxButtons]::OK,
       [System.Windows.Forms.MessageBoxIcon]::Error
     )
@@ -119,7 +119,7 @@ try {
     }
     Set-DreamSkinTrayApplyStatus -Message $message -Success $success
     $icon = if ($success) { [System.Windows.Forms.ToolTipIcon]::Info } else { [System.Windows.Forms.ToolTipIcon]::Warning }
-    $notify.ShowBalloonTip(3500, 'Codex Dream Skin', $message, $icon)
+    $notify.ShowBalloonTip(3500, 'Takemi Dream Skin', $message, $icon)
   }
 
   function Start-DreamSkinVerifiedTrayApply {
@@ -243,7 +243,7 @@ try {
     $shortcut.TargetPath = $powershell
     $shortcut.Arguments = "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File `"$PSScriptRoot\tray-dream-skin.ps1`""
     $shortcut.WorkingDirectory = $SkillRoot
-    $shortcut.Description = 'Start Codex Dream Skin in the notification area'
+    $shortcut.Description = 'Start Takemi Dream Skin in the notification area'
     $shortcut.Save()
   }
 
@@ -295,7 +295,7 @@ try {
           [System.Windows.Forms.ToolTipIcon]::Warning
         }
         $removalMessage = $removal.Message
-        $notify.ShowBalloonTip(2800, 'Codex Dream Skin', $removalMessage, $icon)
+        $notify.ShowBalloonTip(2800, 'Takemi Dream Skin', $removalMessage, $icon)
         if (-not $removal.Removed -and $removal.Attempted) {
           Show-DreamSkinTrayError -Message $removalMessage
         }
@@ -313,7 +313,7 @@ try {
               -StateRoot $StateRoot
             Set-DreamSkinPaused -Paused $false -StateRoot $StateRoot | Out-Null
           }
-          $notify.ShowBalloonTip(1800, 'Codex Dream Skin', (Get-DreamSkinTrayText -Key 'BackgroundUpdated'), [System.Windows.Forms.ToolTipIcon]::Info)
+          $notify.ShowBalloonTip(1800, 'Takemi Dream Skin', (Get-DreamSkinTrayText -Key 'BackgroundUpdated'), [System.Windows.Forms.ToolTipIcon]::Info)
         }
       } finally {
         $dialog.Dispose()
@@ -353,7 +353,7 @@ try {
           } else {
             [System.Windows.Forms.ToolTipIcon]::Info
           }
-          $notify.ShowBalloonTip(4200, 'Codex Dream Skin', $message, $messageIcon)
+          $notify.ShowBalloonTip(4200, 'Takemi Dream Skin', $message, $messageIcon)
         }
       } finally {
         $dialog.Dispose()
@@ -371,7 +371,7 @@ try {
         }
         $notify.ShowBalloonTip(
           1800,
-          'Codex Dream Skin',
+          'Takemi Dream Skin',
           (Get-DreamSkinTrayText -Key 'Saved' -FormatArguments @($saved.Theme.name)),
           [System.Windows.Forms.ToolTipIcon]::Info
         )
@@ -444,10 +444,10 @@ try {
 
   $menu.add_Opening({ Rebuild-DreamSkinTrayMenu })
   function Start-DreamSkinThemeManager {
-    $manager = Join-Path $SkillRoot 'assets\theme-manager\DreamSkin.ThemeManager.exe'
+    $manager = Join-Path $SkillRoot 'assets\theme-manager\TakemiDreamSkin.ThemeManager.exe'
     Assert-DreamSkinRuntimeTree -Path (Split-Path -Parent $manager)
     if (-not (Test-Path -LiteralPath $manager -PathType Leaf)) {
-      throw 'The native theme manager is missing. Reinstall Codex Dream Skin.'
+      throw 'The native theme manager is missing. Reinstall Takemi Dream Skin.'
     }
     $previousLanguage = $env:DREAMSKIN_LANG
     try {

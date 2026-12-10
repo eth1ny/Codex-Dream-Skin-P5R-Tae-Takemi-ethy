@@ -82,7 +82,7 @@ fi
 /usr/bin/grep -F -q '<key>LSUIElement</key>' "$ROOT/menubar-app/Resources/Info.plist.template"
 /usr/bin/grep -F -q '<key>LSMinimumSystemVersion</key>' "$ROOT/menubar-app/Resources/Info.plist.template"
 /usr/bin/grep -F -q '<key>CFBundleURLSchemes</key>' "$ROOT/menubar-app/Resources/Info.plist.template"
-/usr/bin/grep -F -q '<string>dreamskin</string>' "$ROOT/menubar-app/Resources/Info.plist.template"
+/usr/bin/grep -F -q '<string>takemidreamskin</string>' "$ROOT/menubar-app/Resources/Info.plist.template"
 /usr/bin/grep -F -q '"assets/selectors.json"' \
   "$ROOT/menubar-app/Sources/CodexDreamSkinMenuBar/AppDelegate.swift"
 /usr/bin/grep -F -q 'CommunityRecovery.preserveRollbackSnapshot' \
@@ -100,9 +100,9 @@ UPDATE_JSON="$({
 })"
 "$NODE" -e '
   const value = JSON.parse(process.argv[1]);
-  if (value.currentVersion !== "v1.5.20" || value.latestVersion !== "v9.8.7") process.exit(1);
+  if (value.currentVersion !== "v1.5.26" || value.latestVersion !== "v9.8.7") process.exit(1);
   if (!value.updateAvailable) process.exit(1);
-  if (value.releaseUrl !== "https://github.com/Fei-Away/Codex-Dream-Skin/releases/latest") process.exit(1);
+  if (value.releaseUrl !== "https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/latest") process.exit(1);
 ' "$UPDATE_JSON"
 UPDATE_REDIRECT_JSON="$({
   CODEX_DREAM_SKIN_TEST_REDIRECT_HEADERS_FILE="$ROOT/tests/fixtures/latest-release.headers" \
@@ -110,9 +110,9 @@ UPDATE_REDIRECT_JSON="$({
 })"
 "$NODE" -e '
   const value = JSON.parse(process.argv[1]);
-  if (value.currentVersion !== "v1.5.20" || value.latestVersion !== "v9.8.7") process.exit(1);
+  if (value.currentVersion !== "v1.5.26" || value.latestVersion !== "v9.8.7") process.exit(1);
   if (!value.updateAvailable) process.exit(1);
-  if (value.releaseUrl !== "https://github.com/Fei-Away/Codex-Dream-Skin/releases/latest") process.exit(1);
+  if (value.releaseUrl !== "https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/releases/latest") process.exit(1);
 ' "$UPDATE_REDIRECT_JSON"
 "$NODE" --test "$ROOT/tests/update-fallback.test.mjs"
 if /usr/bin/grep -R -n -E --exclude-dir='.build' \
@@ -160,7 +160,7 @@ if /usr/bin/grep -F -q \
   printf 'The menu bar must not attribute every engine-install failure to ChatGPT still running.\n' >&2
   exit 1
 fi
-if ! /usr/bin/grep -F -q '# CodexDreamSkinStudio launcher' \
+if ! /usr/bin/grep -F -q '# TakemiDreamSkin launcher' \
    "$ROOT/scripts/restore-dream-skin-macos.sh"; then
   printf 'macOS uninstall must remove only launchers owned by Dream Skin.\n' >&2
   exit 1
@@ -184,9 +184,11 @@ if ! /usr/bin/cmp -s "$ROOT/assets/renderer-inject.js" "$PROJECT_ROOT/windows/as
   printf 'macOS and Windows runtime assets are not byte-identical.\n' >&2
   exit 1
 fi
+# The owned Takemi module measures its native header control; keep the
+# geometry-free contract on the shared core rather than its compiled bundle.
 if /usr/bin/grep -E -q 'getBoundingClientRect|ResizeObserver|classList\.(add|remove|toggle)|syncRouteState|samplingNativeShell' \
-    "$ROOT/assets/renderer-inject.js"; then
-  printf 'Unified renderer still contains retired layout/class behavior.\n' >&2
+    "$PROJECT_ROOT/runtime/renderer-inject.js"; then
+  printf 'Unified renderer core still contains retired layout/class behavior.\n' >&2
   exit 1
 fi
 if /usr/bin/grep -E -q 'home-suggestion-list-item|\.dream-skin-home|\.dream-home|\.dream-task|codex-dream-skin-chrome' \
@@ -203,6 +205,7 @@ fi
 "$NODE" "$ROOT/tests/image-metadata.test.mjs"
 "$NODE" "$ROOT/tests/injector-bootstrap.test.mjs"
 "$NODE" "$ROOT/tests/window-readiness.test.mjs"
+"$NODE" "$ROOT/tests/operation-state-watch.test.mjs"
 "$NODE" "$ROOT/tests/renderer-inject.test.mjs"
 "$NODE" "$ROOT/tests/safe-css-validator.test.mjs"
 "$NODE" "$ROOT/tests/theme-stage.test.mjs"
@@ -218,6 +221,7 @@ fi
 "$ROOT/tests/community-apply-transaction.test.sh"
 "$ROOT/tests/theme-zip-extract.test.sh"
 "$ROOT/tests/installer-preflight.test.sh"
+"$ROOT/tests/installer-launch-failure.test.sh"
 "$NODE" "$ROOT/tests/theme-config.test.mjs"
 
 # check-image-dimensions rejects decompression bombs before sips can rasterize them.
@@ -263,7 +267,7 @@ for preset in "$ROOT"/presets/preset-*/; do
 done
 
 TMP="$(/usr/bin/mktemp -d /tmp/codex-dream-skin-tests.XXXXXX)"
-TEST_INJECTOR_JOB_LABEL="com.openai.codex-dream-skin-studio.tests.$$"
+TEST_INJECTOR_JOB_LABEL="com.ethy.takemi-dream-skin.tests.$$"
 DUMMY_PID=""
 STATUS_PID=""
 WATCH_PID=""
@@ -311,7 +315,7 @@ STANDALONE_DOCS="$TMP/standalone-source-docs"
   "$STANDALONE_ROOT/docs/reference-background-prompt-guide.md"
 /usr/bin/grep -F -q 'assets/portal-hero.png' \
   "$STANDALONE_ROOT/docs/reference-background-prompt-guide.md"
-/usr/bin/grep -F -q 'https://github.com/Fei-Away/Codex-Dream-Skin/blob/main/windows/assets/theme.json' \
+/usr/bin/grep -F -q 'https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/blob/main/windows/assets/theme.json' \
   "$STANDALONE_ROOT/docs/reference-background-prompt-guide.md"
 [ -f "$STANDALONE_ROOT/docs/images/hero-banner-red-white.png" ]
 [ ! -e "$STANDALONE_ROOT/docs/images/presets/arina-hashimoto-source.png" ]
@@ -333,7 +337,7 @@ STANDALONE_REPACK="$TMP/standalone-repack"
 "$STANDALONE_SOURCE/scripts/prepare-standalone-docs.sh" "$STANDALONE_REPACK"
 REPACK_GUIDE="$STANDALONE_REPACK/docs/reference-background-prompt-guide.md"
 /usr/bin/grep -F -q \
-  'https://github.com/Fei-Away/Codex-Dream-Skin/blob/main/windows/assets/theme.json' \
+  'https://github.com/eth1ny/Codex-Dream-Skin-P5R-Tae-Takemi-ethy/blob/main/windows/assets/theme.json' \
   "$REPACK_GUIDE"
 if /usr/bin/grep -E -q 'tree/main/windows/assets|blob/main/https://' "$REPACK_GUIDE"; then
   printf 'Standalone prompt URL rewriting is not idempotent.\n' >&2
@@ -358,7 +362,7 @@ if /usr/bin/printf '%s\n' "$UNSAFE_MENU_OUTPUT" | /usr/bin/grep -F -q 'bash='; t
 fi
 
 MENU_HOME="$TMP/menu-home"
-MENU_IMAGES="$MENU_HOME/Library/Application Support/CodexDreamSkinStudio/images"
+MENU_IMAGES="$MENU_HOME/Library/Application Support/TakemiDreamSkin/images"
 /bin/mkdir -p "$MENU_IMAGES"
 : > "$MENU_IMAGES/safe-image.png"
 : > "$MENU_IMAGES/"$'bad\timage.png'
@@ -374,7 +378,7 @@ if /usr/bin/printf '%s\n' "$MENU_IMAGE_OUTPUT" | /usr/bin/grep -F -q 'bad'; then
 fi
 
 # seed_bundled_presets is idempotent and must never touch user custom-* packs.
-/usr/bin/env HOME="$TMP/seed-home" /bin/bash -c '
+/usr/bin/env HOME="$TMP/seed-home" NODE="$NODE" /bin/bash -c '
   . "$1/scripts/common-macos.sh"
   ensure_state_root
   themes="$STATE_ROOT/themes"
@@ -387,19 +391,20 @@ fi
   done
   seed_bundled_presets
   seed_bundled_presets
-  [ -f "$themes/preset-gothic-void-crusade/theme.json" ] || exit 1
-  [ -f "$themes/preset-gothic-void-crusade/background.jpg" ] || exit 1
-  [ -f "$themes/preset-arina-hashimoto/theme.json" ] || exit 1
-  [ -f "$themes/preset-arina-hashimoto/background.jpg" ] || exit 1
+  [ -f "$themes/preset-takemi-default/theme.json" ] || exit 1
+  [ -s "$themes/preset-takemi-default/background.webp" ] || exit 1
+  [ -s "$themes/preset-takemi-default/theme.css" ] || exit 1
+  [ ! -e "$themes/preset-arina-hashimoto" ] || exit 1
+  [ ! -e "$themes/preset-gothic-void-crusade" ] || exit 1
   [ -f "$themes/custom-keepme/theme.json" ] || exit 1
   for id in $retired; do [ ! -e "$themes/$id" ] || exit 1; done
   seeded="$(/usr/bin/find "$themes" -maxdepth 1 -type d -name "preset-*" | /usr/bin/wc -l | /usr/bin/tr -d " ")"
-  [ "$seeded" -eq 2 ] || exit 1
+  [ "$seeded" -eq 1 ] || exit 1
 ' _ "$ROOT"
 
 run_signed_runtime_switch_test() {
   local switch_home="$TMP/switch-home"
-  local switch_state="$switch_home/Library/Application Support/CodexDreamSkinStudio"
+  local switch_state="$switch_home/Library/Application Support/TakemiDreamSkin"
   /bin/mkdir -p "$switch_state/themes/preset-switch-fixture" "$switch_state/theme"
   /bin/cp "$ROOT/assets/portal-hero.png" "$switch_state/themes/preset-switch-fixture/background.png"
   /usr/bin/printf '%s\n' \
@@ -536,7 +541,7 @@ else
 fi
 
 RUNTIME_HOME="$TMP/runtime-home"
-RUNTIME_STATE_ROOT="$RUNTIME_HOME/Library/Application Support/CodexDreamSkinStudio"
+RUNTIME_STATE_ROOT="$RUNTIME_HOME/Library/Application Support/TakemiDreamSkin"
 RUNTIME_STATE="$RUNTIME_STATE_ROOT/state.json"
 STATE_EVAL_MARKER="$TMP/state-eval-marker"
 UNTRUSTED_NODE_MARKER="$TMP/untrusted-node-executed"
@@ -606,7 +611,7 @@ run_signed_runtime_state_tests() {
 # A reused live PID must never be killed or treated as a successfully stopped
 # injector when its command identity does not match the recorded watcher.
 STOP_HOME="$TMP/stop-home"
-STOP_STATE_ROOT="$STOP_HOME/Library/Application Support/CodexDreamSkinStudio"
+STOP_STATE_ROOT="$STOP_HOME/Library/Application Support/TakemiDreamSkin"
 /bin/mkdir -p "$STOP_STATE_ROOT"
 "$NODE" -e 'process.on("SIGTERM", () => process.exit(0)); setTimeout(() => {}, 600000);' &
 DUMMY_PID="$!"
@@ -614,7 +619,7 @@ DUMMY_PID="$!"
   const fs = require("node:fs");
   const [file, pid, node, injector] = process.argv.slice(1);
   fs.writeFileSync(file, `${JSON.stringify({
-    port: 9341,
+    port: 9441,
     injectorPid: Number(pid),
     injectorStartedAt: "not-the-real-start-time",
     nodePath: node,
@@ -633,7 +638,7 @@ DUMMY_PID="$!"
 "$NODE" -e '
   const fs = require("node:fs");
   const [file, pid] = process.argv.slice(1);
-  fs.writeFileSync(file, `${JSON.stringify({ port: 9341, injectorPid: Number(pid) })}\n`);
+  fs.writeFileSync(file, `${JSON.stringify({ port: 9441, injectorPid: Number(pid) })}\n`);
 ' "$STOP_STATE_ROOT/state.json" "$DUMMY_PID"
 /usr/bin/env HOME="$STOP_HOME" NODE="$NODE" /bin/bash -c '
   . "$1/scripts/common-macos.sh"
@@ -648,7 +653,7 @@ DUMMY_PID="$!"
   const fs = require("node:fs");
   const [file, pid, node, injector] = process.argv.slice(1);
   fs.writeFileSync(file, `${JSON.stringify({
-    port: 9341,
+    port: 9441,
     injectorPid: Number(pid),
     injectorStartedAt: "not-the-real-start-time",
     nodePath: node,
@@ -670,7 +675,7 @@ DUMMY_PID=""
 # SwiftBar status must not call a live, reused PID "active" merely because
 # kill -0 succeeds.  A watcher state needs matching command/path/start data.
 STATUS_HOME="$TMP/status-home"
-STATUS_STATE_ROOT="$STATUS_HOME/Library/Application Support/CodexDreamSkinStudio"
+STATUS_STATE_ROOT="$STATUS_HOME/Library/Application Support/TakemiDreamSkin"
 /bin/mkdir -p "$STATUS_STATE_ROOT"
 "$NODE" -e 'process.on("SIGTERM", () => process.exit(0)); setTimeout(() => {}, 600000);' &
 STATUS_PID="$!"
@@ -680,7 +685,7 @@ STATUS_PID="$!"
   fs.writeFileSync(file, `${JSON.stringify({
     schemaVersion: 4,
     session: "active",
-    port: 9341,
+    port: 9441,
     injectorPid: Number(pid),
     injectorStartedAt: "not-the-real-start-time",
     injectorPath: "/tmp/not-the-dream-skin-injector.mjs",
@@ -696,12 +701,12 @@ STATUS_JSON="$(/usr/bin/env HOME="$STATUS_HOME" "$ROOT/scripts/status-dream-skin
 wait "$STATUS_PID" 2>/dev/null || true
 STATUS_PID=""
 
-# A near-prefix port (93410) must not satisfy the saved 9341 identity.  Use a
+# A near-prefix port (94410) must not satisfy the saved 9441 identity.  Use a
 # real bundled Node process so command/path/start checks pass and only the
 # token boundary distinguishes this case.
 STATUS_FAKE_INJECTOR="$TMP/status-fake-injector.mjs"
 /usr/bin/printf 'setTimeout(() => {}, 600000);\n' > "$STATUS_FAKE_INJECTOR"
-"$NODE" "$STATUS_FAKE_INJECTOR" --watch --port 93410 --theme-dir "$TMP" &
+"$NODE" "$STATUS_FAKE_INJECTOR" --watch --port 94410 --theme-dir "$TMP" &
 STATUS_PID="$!"
 /bin/sleep 0.08
 STATUS_START="$(LC_ALL=C /bin/ps -p "$STATUS_PID" -o lstart= 2>/dev/null | /usr/bin/awk '{$1=$1; print}')"
@@ -711,7 +716,7 @@ STATUS_START="$(LC_ALL=C /bin/ps -p "$STATUS_PID" -o lstart= 2>/dev/null | /usr/
   fs.writeFileSync(file, `${JSON.stringify({
     schemaVersion: 4,
     session: "active",
-    port: 9341,
+    port: 9441,
     injectorPid: Number(pid),
     injectorStartedAt: startedAt,
     injectorPath: injector,
@@ -727,10 +732,10 @@ STATUS_JSON="$(/usr/bin/env HOME="$STATUS_HOME" "$ROOT/scripts/status-dream-skin
 wait "$STATUS_PID" 2>/dev/null || true
 STATUS_PID=""
 
-# The common stop path must reject a watcher on 19341 when state claims 1934.
+# The common stop path must reject a watcher on 19441 when state claims 1934.
 # Use the inert fixture: a real injector could reach a working client on that
 # loopback port even with an isolated HOME.
-"$NODE" "$STATUS_FAKE_INJECTOR" --watch --port 19341 --theme-dir "$TMP" \
+"$NODE" "$STATUS_FAKE_INJECTOR" --watch --port 19441 --theme-dir "$TMP" \
   >"$TMP/near-prefix-injector.out" 2>&1 &
 WATCH_PID="$!"
 /bin/sleep 0.2
@@ -738,7 +743,7 @@ WATCH_START="$(LC_ALL=C /bin/ps -p "$WATCH_PID" -o lstart= 2>/dev/null | /usr/bi
 [ -n "$WATCH_START" ] || { printf 'Could not record near-prefix watcher start time.\n' >&2; exit 1; }
 /usr/bin/env HOME="$STOP_HOME" NODE="$NODE" /bin/bash -c '
   . "$1/scripts/common-macos.sh"
-  recorded_injector_process_matches "$2" "$3" "$NODE" "$4" 19341
+  recorded_injector_process_matches "$2" "$3" "$NODE" "$4" 19441
 ' _ "$ROOT" "$WATCH_PID" "$WATCH_START" "$STATUS_FAKE_INJECTOR"
 "$NODE" -e '
   const fs = require("node:fs");
@@ -1162,10 +1167,39 @@ assert_theme_config_install_rejected duplicate-desktop "$DUPLICATE_DESKTOP_CONFI
   "$TMP/config-duplicate-desktop-backup.json"
 
 MULTILINE_CONFIG="$TMP/config-multiline.toml"
-/usr/bin/printf '%s\n' 'note = """value' 'continued"""' '[desktop]' 'keep = true' \
-  > "$MULTILINE_CONFIG"
-assert_theme_config_install_rejected multiline "$MULTILINE_CONFIG" \
-  "$TMP/config-multiline-backup.json"
+MULTILINE_BACKUP="$TMP/config-multiline-backup.json"
+/bin/cat > "$MULTILINE_CONFIG" <<'TOML'
+note = """value
+[desktop]
+continued"""
+[desktop]
+appearanceTheme = "system"
+notes = '''retained
+appearanceTheme = "fake"
+'''
+[mcp_servers.example]
+args = ["""arg
+continued""", '''literal
+continued''']
+TOML
+/bin/cp "$MULTILINE_CONFIG" "$TMP/original-multiline.toml"
+"$NODE" "$ROOT/scripts/theme-config.mjs" install "$MULTILINE_CONFIG" "$MULTILINE_BACKUP" dark >/dev/null
+"$NODE" -e '
+  const fs = require("node:fs");
+  const original = fs.readFileSync(process.argv[1], "utf8");
+  const expected = original.replace(`appearanceTheme = "system"`, `appearanceTheme = "dark"`);
+  if (fs.readFileSync(process.argv[2], "utf8") !== expected) process.exit(1);
+' "$TMP/original-multiline.toml" "$MULTILINE_CONFIG"
+"$NODE" "$ROOT/scripts/theme-config.mjs" restore "$MULTILINE_CONFIG" "$MULTILINE_BACKUP" >/dev/null
+/usr/bin/cmp -s "$MULTILINE_CONFIG" "$TMP/original-multiline.toml"
+[ ! -e "$MULTILINE_BACKUP" ]
+[ ! -e "$MULTILINE_CONFIG.dream-skin.lock" ]
+
+UNTERMINATED_MULTILINE_CONFIG="$TMP/config-unterminated-multiline.toml"
+/usr/bin/printf '%s\n' 'note = """value' 'continued' '[desktop]' 'keep = true' \
+  > "$UNTERMINATED_MULTILINE_CONFIG"
+assert_theme_config_install_rejected unterminated-multiline "$UNTERMINATED_MULTILINE_CONFIG" \
+  "$TMP/config-unterminated-multiline-backup.json"
 
 CRLF_CONFIG="$TMP/config-crlf.toml"
 CRLF_BACKUP="$TMP/config-crlf-backup.json"
@@ -1176,7 +1210,7 @@ CRLF_BACKUP="$TMP/config-crlf-backup.json"
 "$NODE" "$ROOT/scripts/theme-config.mjs" restore "$CRLF_CONFIG" "$CRLF_BACKUP" >/dev/null
 /usr/bin/cmp -s "$CRLF_CONFIG" "$TMP/original-crlf.toml"
 
-/usr/bin/env -u HOME /bin/bash -c '. "$1/scripts/common-macos.sh"; [ -n "$HOME" ] && [ "$SKIN_VERSION" = "1.5.20" ]' _ "$ROOT"
+/usr/bin/env -u HOME /bin/bash -c '. "$1/scripts/common-macos.sh"; [ -n "$HOME" ] && [ "$SKIN_VERSION" = "1.5.26" ]' _ "$ROOT"
 if [ "${CODEX_DREAM_SKIN_SKIP_DOCTOR:-0}" = "1" ]; then
   printf 'SKIP: Doctor requires an installed, signed Codex app.\n'
   DOCTOR_RESULT="skipped"

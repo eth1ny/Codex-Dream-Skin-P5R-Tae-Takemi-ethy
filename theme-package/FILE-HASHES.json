@@ -1,0 +1,16 @@
+{
+  "README.md": "94fdc561add4333c9b4e9dcefd9a42b4172d15a26764cc1983c82767f510fa3a",
+  "src/paths.mjs": "51202fe65d9715d269e86cf12cc75def4b73756ed56092346aa0c8c7abe39d60",
+  "src/theme-store.mjs": "3a7eec4012c4fb74dcbeca08cd0a895014bac1793ea9454d826c212070dad976",
+  "tools/install-compatible-theme.mjs": "11a9e5103b5995d93f1572d61b66a806a94e77d69c60a95aef2dfefffc88d558",
+  "LICENSE.txt": "0e8f0b5cc9f0d8103079fa6e4caf6955ba85ef7e2a7da8683e755df361382e4c",
+  "theme/theme.json": "1c7144d54a67232b9d1a449894e36d635fc2bd5eeefaba86ff6a956ac212102a",
+  "theme/theme.css": "d3099f7b784075c269b6515ea1d336938497b34e02025090921d225d11cb7866",
+  "theme/background.webp": "a7478a9eab850e4e27ed9523a1e61f592079823b1cc1ab366135c0f5255a0a1f",
+  "compat/renderer-inject.js": "fdd21842515f820ae150a1975f5595bd18f800e034efa908518af1af0a74d5fb",
+  "compat/dream-skin.css": "09c1d963eacf738f174ba9a912d7a32968ce5cb0baa5663d56df24a410701557",
+  "Windows/Install-Theme.bat": "0e4821f1e6812e42f267d47f2728484d89084875bb238e5208169c4d6a89e9b2",
+  "Windows/Restore-Compatibility.bat": "499a701322a97761f70eaf7243cad37402bd611ed51b1dd99134c8460a599035",
+  "Mac/Install-Theme.command": "8d8d54260f5f273a1dd023bb919dea57e81fcb776eda50acb1d05a10378871bd",
+  "Mac/Restore-Compatibility.command": "19f9435f1d1120dd026a5611cae3c7ce42df3d1fe1ea39bbcc18d94300348928"
+}

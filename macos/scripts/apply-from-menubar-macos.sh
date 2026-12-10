@@ -7,7 +7,7 @@ export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:${PATH:-}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 . "$SCRIPT_DIR/localization-macos.sh"
-STATE_ROOT="${HOME}/Library/Application Support/CodexDreamSkinStudio"
+STATE_ROOT="${HOME}/Library/Application Support/TakemiDreamSkin"
 LOG_OUT="${STATE_ROOT}/menubar-apply.log"
 
 /bin/mkdir -p "$STATE_ROOT" 2>/dev/null
@@ -22,7 +22,7 @@ progress() {
 notify_progress() {
   /usr/bin/osascript - "$*" >/dev/null 2>&1 <<'APPLESCRIPT' &
 on run argv
-  display notification (item 1 of argv) with title "ChatGPT Dream Skin"
+  display notification (item 1 of argv) with title "Takemi Dream Skin"
 end run
 APPLESCRIPT
 }
@@ -30,7 +30,7 @@ APPLESCRIPT
 alert() {
   /usr/bin/osascript - "$1" >/dev/null 2>&1 <<'APPLESCRIPT' || true
 on run argv
-  display alert "ChatGPT Dream Skin" message (item 1 of argv)
+  display alert "Takemi Dream Skin" message (item 1 of argv)
 end run
 APPLESCRIPT
 }
@@ -44,7 +44,7 @@ on run argv
   set promptText to item 1 of argv
   set okLabel to item 2 of argv
   set cancelLabel to item 3 of argv
-  display dialog promptText buttons {cancelLabel, okLabel} default button okLabel cancel button cancelLabel with title "ChatGPT Dream Skin"
+  display dialog promptText buttons {cancelLabel, okLabel} default button okLabel cancel button cancelLabel with title "Takemi Dream Skin"
 end run
 APPLESCRIPT
 }
@@ -61,16 +61,16 @@ progress "$(dreamskin_text click_received)"
 set +e
 
 CHEAP_RUNNING="false"
-/usr/bin/pgrep -x ChatGPT >/dev/null 2>&1 && CHEAP_RUNNING="true"
 SESSION="off"
 THEME_NAME=""
-PORT="9341"
+PORT="9441"
 if [ -x "$SCRIPT_DIR/status-dream-skin-macos.sh" ]; then
   while IFS= read -r line; do
     case "$line" in
       session=*) SESSION="${line#session=}" ;;
       theme=*) THEME_NAME="${line#theme=}" ;;
       port=*) PORT="${line#port=}" ;;
+      codex=*) CHEAP_RUNNING="${line#codex=}" ;;
     esac
   done < <("$SCRIPT_DIR/status-dream-skin-macos.sh" 2>/dev/null)
 fi

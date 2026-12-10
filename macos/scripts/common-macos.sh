@@ -5,7 +5,7 @@ set -euo pipefail
 if [ -z "${HOME:-}" ]; then
   CURRENT_USER="$(/usr/bin/id -un)"
   HOME="$(/usr/bin/dscl . -read "/Users/$CURRENT_USER" NFSHomeDirectory 2>/dev/null | /usr/bin/awk '{print $2}')"
-  [ -n "$HOME" ] || { printf 'ChatGPT Dream Skin: could not resolve the current macOS home directory.\n' >&2; exit 1; }
+  [ -n "$HOME" ] || { printf 'Takemi Dream Skin: could not resolve the current macOS home directory.\n' >&2; exit 1; }
   export HOME
 fi
 
@@ -13,8 +13,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 . "$SCRIPT_DIR/localization-macos.sh"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
 INJECTOR="$SCRIPT_DIR/injector.mjs"
-INSTALL_ROOT="$HOME/.codex/codex-dream-skin-studio"
-STATE_ROOT="$HOME/Library/Application Support/CodexDreamSkinStudio"
+INSTALL_ROOT="$HOME/.codex/takemi-dream-skin"
+STATE_ROOT="$HOME/Library/Application Support/TakemiDreamSkin"
 STATE_PATH="$STATE_ROOT/state.json"
 OPERATION_STATE_PATH="$STATE_ROOT/operation-state.plist"
 OPERATION_ACK_PATH="$STATE_ROOT/operation-control-ack.json"
@@ -26,11 +26,11 @@ INJECTOR_ERROR_LOG="$STATE_ROOT/injector-error.log"
 APP_LOG="$STATE_ROOT/codex-launch.log"
 APP_ERROR_LOG="$STATE_ROOT/codex-launch-error.log"
 START_ERROR_LOG="$STATE_ROOT/start-error.log"
-CODEX_APP_JOB_LABEL="com.openai.codex-dream-skin-studio.app"
-INJECTOR_JOB_LABEL="com.openai.codex-dream-skin-studio.injector"
+CODEX_APP_JOB_LABEL="com.ethy.takemi-dream-skin.app"
+INJECTOR_JOB_LABEL="com.ethy.takemi-dream-skin.injector"
 EXPECTED_CODEX_TEAM_ID="2DC432GLL2"
 EXPECTED_CODEX_REQUIREMENT="anchor apple generic and certificate leaf[subject.OU] = \"$EXPECTED_CODEX_TEAM_ID\""
-SKIN_VERSION="1.5.20"
+SKIN_VERSION="1.5.26"
 DREAM_SKIN_VALIDATED_RUNTIME_PID=""
 DREAM_SKIN_VALIDATED_RUNTIME_BUNDLE=""
 DREAM_SKIN_VALIDATED_RUNTIME_EXE=""
@@ -42,7 +42,7 @@ fail() {
     /bin/mkdir -p "$STATE_ROOT" 2>/dev/null || true
     printf '%s %s\n' "$(/bin/date -u '+%Y-%m-%dT%H:%M:%SZ')" "$message" >> "$START_ERROR_LOG" 2>/dev/null || true
   fi
-  printf 'ChatGPT Dream Skin: %s\n' "$message" >&2
+  printf 'Takemi Dream Skin: %s\n' "$message" >&2
   exit 1
 }
 
@@ -50,7 +50,7 @@ notify_user() {
   local message="$*"
   /usr/bin/osascript - "$message" <<'APPLESCRIPT' >/dev/null 2>&1 || true
 on run argv
-  display notification (item 1 of argv) with title "ChatGPT Dream Skin"
+  display notification (item 1 of argv) with title "Takemi Dream Skin"
 end run
 APPLESCRIPT
 }
@@ -59,7 +59,7 @@ alert_user() {
   local message="$*"
   /usr/bin/osascript - "$message" <<'APPLESCRIPT' >/dev/null 2>&1 || true
 on run argv
-  display alert "ChatGPT Dream Skin" message (item 1 of argv)
+  display alert "Takemi Dream Skin" message (item 1 of argv)
 end run
 APPLESCRIPT
 }
@@ -219,10 +219,16 @@ seed_bundled_presets() {
     /bin/rm -rf "$themes_root/$retired"
   done
   local src id dest entry
-  for src in "$presets_root"/preset-*/; do
+  for src in "$presets_root"/preset-takemi-default/; do
     [ -d "$src" ] || continue
     [ -f "${src}theme.json" ] || continue
     id="$(/usr/bin/basename "$src")"
+    if [ "$id" = "preset-takemi-default" ]; then
+      [ -s "${src}theme.css" ] && [ -s "${src}background.webp" ] \
+        || fail "The bundled Takemi preset is incomplete."
+      "$NODE" "$SCRIPT_DIR/validate-safe-css-file.mjs" "${src}theme.css" >/dev/null \
+        || fail "The bundled Takemi preset Safe CSS is invalid."
+    fi
     dest="$themes_root/$id"
     /bin/rm -rf "$dest"
     /bin/mkdir -p "$dest"
@@ -399,7 +405,7 @@ recorded_injector_process_matches() {
   node_lower="$(printf '%s' "$expected_node" | /usr/bin/tr '[:upper:]' '[:lower:]')"
   case "$command_lower" in "$node_lower "*) ;; *) return 1 ;; esac
   # The watcher launch shape is deliberately matched as tokens.  In
-  # particular, `--port 93410` must never satisfy a saved `9341` identity.
+  # particular, `--port 94410` must never satisfy a saved `9441` identity.
   case "$command_lower" in
     *"$injector_lower --watch --port $expected_port --theme-dir "*) ;;
     *) return 1 ;;
@@ -824,7 +830,7 @@ ensure_node_runtime() {
 # Fast path when CDP is already open: restart injector + one-shot inject.
 # Returns 0 on success, 1 if CDP is not ready (caller should full-start).
 hot_reapply_theme() {
-  local port="${1:-9341}"
+  local port="${1:-9441}"
   local timeout_ms="${2:-8000}"
   local operation_token="${3:-}"
   local operation_args=()

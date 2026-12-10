@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-  [int]$Port = 9335,
+  [int]$Port = 9435,
   [switch]$Uninstall,
   [switch]$RestoreBaseTheme,
   [switch]$RecoverConfigBackup,
@@ -22,7 +22,7 @@ try {
   }
   Assert-DreamSkinPort -Port $Port
 
-  $StateRoot = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'
+  $StateRoot = Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'
   $language = Resolve-DreamSkinLanguage -StateRoot $StateRoot
   $themePaths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $themePaths.Root -Root $themePaths.Root
@@ -143,11 +143,11 @@ try {
       $desktop = [Environment]::GetFolderPath('Desktop')
       $startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
       @(
-        (Join-Path $desktop 'Codex Dream Skin.lnk'),
-        (Join-Path $desktop 'Codex Dream Skin - Restore.lnk'),
-        (Join-Path $desktop 'Codex Dream Skin - Tray.lnk'),
-        (Join-Path $startMenu 'Codex Dream Skin.lnk'),
-        (Join-Path $startMenu 'Codex Dream Skin - Tray.lnk')
+        (Join-Path $desktop 'Takemi Dream Skin.lnk'),
+        (Join-Path $desktop 'Takemi Dream Skin - Restore.lnk'),
+        (Join-Path $desktop 'Takemi Dream Skin - Tray.lnk'),
+        (Join-Path $startMenu 'Takemi Dream Skin.lnk'),
+        (Join-Path $startMenu 'Takemi Dream Skin - Tray.lnk')
       ) | ForEach-Object { Remove-Item -LiteralPath $_ -Force -ErrorAction SilentlyContinue }
     }
 

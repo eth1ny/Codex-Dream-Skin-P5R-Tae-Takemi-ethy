@@ -56,10 +56,10 @@ APPLESCRIPT
   if [ -z "$THEME_NAME" ]; then
     if [ "$(dreamskin_language)" = "zh" ]; then
       NAME_PROMPT="给这套主题起个名字"
-      DEFAULT_NAME="我的 Codex Dream Skin"
+      DEFAULT_NAME="我的 Takemi Dream Skin"
     else
       NAME_PROMPT="Name this theme"
-      DEFAULT_NAME="My Codex Dream Skin"
+      DEFAULT_NAME="My Takemi Dream Skin"
     fi
     THEME_NAME="$(/usr/bin/osascript - "$NAME_PROMPT" "$DEFAULT_NAME" \
       "$(dreamskin_text cancel)" "$(dreamskin_text continue)" <<'APPLESCRIPT'
@@ -107,7 +107,7 @@ APPLESCRIPT
 fi
 
 if [ "$APPLY_NOW" = "true" ]; then
-  "$SCRIPT_DIR/start-dream-skin-macos.sh" --port 9341 --prompt-restart
+  "$SCRIPT_DIR/start-dream-skin-macos.sh" --port 9441 --prompt-restart
 fi
 
-printf 'Codex Dream Skin Studio theme is ready.\n'
+printf 'Takemi Dream Skin theme is ready.\n'

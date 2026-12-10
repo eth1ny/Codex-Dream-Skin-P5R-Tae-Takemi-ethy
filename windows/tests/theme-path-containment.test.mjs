@@ -8,7 +8,7 @@ import { loadTheme } from "../scripts/injector.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const windowsRoot = path.resolve(here, "..");
-const sourceImage = path.join(windowsRoot, "assets", "dream-reference.jpg");
+const sourceImage = path.join(windowsRoot, "assets", "background.webp");
 
 async function writeTheme(root, image) {
   await fs.writeFile(path.join(root, "theme.json"), `${JSON.stringify({
@@ -22,7 +22,7 @@ async function writeTheme(root, image) {
 test("an in-directory image name beginning with two dots is not mistaken for traversal", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "dreamskin-dot-image."));
   try {
-    const imageName = "..hero.jpg";
+    const imageName = "..hero.webp";
     await fs.copyFile(sourceImage, path.join(root, imageName));
     await writeTheme(root, imageName);
 
@@ -40,8 +40,8 @@ test("real parent-directory traversal remains rejected", async () => {
   const root = path.join(parent, "theme");
   try {
     await fs.mkdir(root);
-    await fs.copyFile(sourceImage, path.join(parent, "outside.jpg"));
-    await writeTheme(root, `..${path.sep}outside.jpg`);
+    await fs.copyFile(sourceImage, path.join(parent, "outside.webp"));
+    await writeTheme(root, `..${path.sep}outside.webp`);
 
     await assert.rejects(
       loadTheme(root),

@@ -28,7 +28,7 @@ for required in \
 done
 
 PAYLOAD_JSON="$("$NODE" "$INJECTOR" --check-payload --theme-dir "$THEME_DIR")"
-PORT=9341
+PORT=9441
 if [ -f "$STATE_PATH" ]; then
   PORT="$(state_field port)"
 fi
@@ -43,7 +43,7 @@ fi
   const payload = JSON.parse(process.argv[1]);
   const result = {
     pass: true,
-    product: "Codex Dream Skin Studio",
+    product: "Takemi Dream Skin",
     version: process.argv[2],
     platform: `darwin-${process.argv[3]}`,
     codexVersion: process.argv[4],
