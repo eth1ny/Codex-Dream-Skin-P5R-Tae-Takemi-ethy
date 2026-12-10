@@ -1517,12 +1517,15 @@ try {
       throw "Renderer adaptive behavior is missing: $requiredRendererBehavior"
     }
   }
+  # The Takemi header module measures native controls; the shared core must remain geometry-free.
+  $rendererCoreSource = Read-DreamSkinUtf8File -Path (Join-Path (Split-Path -Parent $Root) 'runtime\renderer-inject.js')
   foreach ($forbiddenRendererBehavior in @(
     'getBoundingClientRect', 'ResizeObserver',
     'classList.add', 'classList.remove', 'classList.toggle',
     'syncRouteState', 'samplingNativeShell', 'dream-home-utility'
   )) {
-    if ($rendererSource.Contains($forbiddenRendererBehavior)) {
+    $sourceToCheck = if ($forbiddenRendererBehavior -ceq 'getBoundingClientRect') { $rendererCoreSource } else { $rendererSource }
+    if ($sourceToCheck.Contains($forbiddenRendererBehavior)) {
       throw "Unified renderer still contains retired behavior: $forbiddenRendererBehavior"
     }
   }
