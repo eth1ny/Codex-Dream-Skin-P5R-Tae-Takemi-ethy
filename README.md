@@ -6,7 +6,7 @@
 
 <img width="1726" alt="P5R 武见妙主题效果参考" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
 
-> **当前正式版本：v1.5.26。完整主题适配基线：Codex Codex Dream Skin 1.5.26。**
+> **当前正式版本：v1.5.26。完整主题适配基线：Codex Dream Skin 1.5.26。**
 > v3 表示本次三种交付方式的主题批次；正式发行号与内置引擎版本统一为 1.5.26，保证应用更新检测一致。
 > 三种方式均需要先安装 Codex 桌面应用。
 
@@ -36,7 +36,7 @@ GitHub 自动生成的 `Source code (zip/tar.gz)` 是开发源码，不是上述
 
 ### Windows 安装
 
-1. 安装并打开原版 **Codex Codex Dream Skin 1.5.26**。
+1. 安装并打开原版 **Codex Dream Skin 1.5.26**。
 2. 下载 `TakemiDreamSkin-v3.zip`，完整解压。
 3. 双击解压目录内 `Windows/Install-Theme.bat`，查看完成提示。
 4. 在原版 Codex Dream Skin 的 **Saved Themes / 已保存主题** 中选择 **P5R · Tae Takemi · v3**，点击 **应用**。
@@ -44,7 +44,7 @@ GitHub 自动生成的 `Source code (zip/tar.gz)` 是开发源码，不是上述
 
 ### Mac 安装
 
-1. 安装原版 **Codex Codex Dream Skin 1.5.26**，完整解压同一份 ZIP。
+1. 安装原版 **Codex Dream Skin 1.5.26**，完整解压同一份 ZIP。
 2. 打开 `Mac/Install-Theme.command`。
 3. 在原版 Codex Dream Skin 的已保存主题中选择 **P5R · Tae Takemi · v3**，点击应用，按提示完成重启。
 4. 若传输后双击提示没有执行权限，在终端输入 `bash `（末尾留一个空格），把该文件拖入终端，再回车。
@@ -111,7 +111,7 @@ DMG 为 macOS 13+ 的独立应用；安装使用不需要 Xcode，也不需要�
 | 项目 | 当前说明 |
 | --- | --- |
 | 本仓库发行版本 | **v1.5.26** |
-| 上游引擎基线 | **Codex Codex Dream Skin 1.5.26** |
+| 上游引擎基线 | **Codex Dream Skin 1.5.26** |
 | ZIP 的完整适配 | 原版 Codex Dream Skin **1.5.26**，Windows / macOS |
 | Windows 独立版 | Windows 10 / 11 x64，内置 1.5.26 引擎 |
 | Mac 独立版 | macOS 13+，内置 1.5.26 引擎 |

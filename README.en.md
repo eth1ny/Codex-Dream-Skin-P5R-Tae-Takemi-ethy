@@ -6,7 +6,7 @@ A Persona 5 Royal / Tae Takemi theme for Codex Desktop, with red, white, and bla
 
 <img width="1726" alt="P5R Tae Takemi theme reference" src="https://github.com/user-attachments/assets/137595f2-2225-4cfd-9ba4-19b5d312bbbc" />
 
-> **Current release: v1.5.26. Full-theme compatibility baseline: Codex Codex Dream Skin 1.5.26.**
+> **Current release: v1.5.26. Full-theme compatibility baseline: Codex Dream Skin 1.5.26.**
 > v3 identifies this theme delivery batch. The release and bundled engine both use version 1.5.26 so the application's update checks remain consistent.
 > All three options require Codex Desktop to be installed first.
 
@@ -36,7 +36,7 @@ Some full-theme effects require rendering capabilities not yet exposed by the or
 
 ### Windows installation
 
-1. Install and open the original **Codex Codex Dream Skin 1.5.26**.
+1. Install and open the original **Codex Dream Skin 1.5.26**.
 2. Download `TakemiDreamSkin-v3.zip` and extract the entire archive.
 3. Double-click `Windows/Install-Theme.bat` and check the completion message.
 4. In the original manager's **Saved Themes**, select **P5R · Tae Takemi · v3** and click **Apply**.
@@ -44,7 +44,7 @@ Some full-theme effects require rendering capabilities not yet exposed by the or
 
 ### Mac installation
 
-1. Install the original **Codex Codex Dream Skin 1.5.26** and fully extract the same ZIP.
+1. Install the original **Codex Dream Skin 1.5.26** and fully extract the same ZIP.
 2. Open `Mac/Install-Theme.command`.
 3. In the original manager's saved themes, select **P5R · Tae Takemi · v3**, apply it, and follow any restart prompt.
 4. If double-clicking reports a permission error after transferring the files, type `bash ` in Terminal, including the trailing space, drag the file into Terminal, and press Return.
@@ -111,7 +111,7 @@ This project does not promise Apple Developer ID notarization. If macOS blocks t
 | Item | Current scope |
 | --- | --- |
 | This repository's release | **v1.5.26** |
-| Upstream engine baseline | **Codex Codex Dream Skin 1.5.26** |
+| Upstream engine baseline | **Codex Dream Skin 1.5.26** |
 | Full ZIP adaptation | Original Codex Dream Skin **1.5.26**, Windows / macOS |
 | Standalone Windows edition | Windows 10 / 11 x64; bundled 1.5.26 engine |
 | Standalone Mac edition | macOS 13+; bundled 1.5.26 engine |
