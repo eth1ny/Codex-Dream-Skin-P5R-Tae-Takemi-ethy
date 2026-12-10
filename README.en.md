@@ -115,7 +115,7 @@ This project does not promise Apple Developer ID notarization. If macOS blocks t
 | Full ZIP adaptation | Original Dream Skin **1.5.26**, Windows / macOS |
 | Standalone Windows edition | Windows 10 / 11 x64; bundled 1.5.26 engine |
 | Standalone Mac edition | macOS 13+; bundled 1.5.26 engine |
-| Live Codex checks | Windows baseline 26.1201.5006.0; an earlier Mac candidate was confirmed by the user. The final DMG is rebuilt from release sources and checked before publication. |
+| Live Codex checks | Windows baseline 26.1201.5006.0; the Mac release package was confirmed on a real Mac by the user |
 
 The standalone edition reduces the risk of an original-manager update replacing theme enhancements. **It does not guarantee permanent compatibility with every future Codex interface redesign.** If a Codex update causes layout or application problems, pause the theme and use a verified update from this project.
 
