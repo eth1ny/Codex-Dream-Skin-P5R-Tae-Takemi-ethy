@@ -16,13 +16,13 @@ A Persona 5 Royal / Tae Takemi theme for Codex Desktop, with red, white, and bla
 
 The three downloads provide the same Tae Takemi theme. The difference is whether you use an existing theme manager or the standalone application.
 
-| Download | Platform | Best suited to | Original Dream Skin required? |
+| Download | Platform | Best suited to | Original Codex Dream Skin required? |
 | --- | --- | --- | --- |
 | **TakemiDreamSkin-v3.zip** | Windows / macOS | Existing manager users who switch between themes and want to continue following upstream updates themselves | **Yes, version 1.5.26** |
 | **TakemiDreamSkin-Setup-v1.5.26.exe** | Windows x64 | Users who want the Tae Takemi theme in a standalone installation with less manual adaptation | No; includes an independent manager and engine |
 | **TakemiDreamSkin-v1.5.26.dmg** | macOS 13 or later | Mac users who want to install the theme as a normal application | No; includes an independent manager and engine |
 
-**Already use Dream Skin and want to keep choosing between themes? Choose the ZIP. Prefer a standalone installation for this theme? Choose the EXE on Windows or the DMG on Mac.**
+**Already use Codex Dream Skin and want to keep choosing between themes? Choose the ZIP. Prefer a standalone installation for this theme? Choose the EXE on Windows or the DMG on Mac.**
 
 GitHub's automatically generated `Source code (zip/tar.gz)` downloads are developer sources, not the theme installer ZIP above. Download the corresponding file from the release's Assets.
 
@@ -49,7 +49,7 @@ Some full-theme effects require rendering capabilities not yet exposed by the or
 3. In the original manager's saved themes, select **P5R · Tae Takemi · v3**, apply it, and follow any restart prompt.
 4. If double-clicking reports a permission error after transferring the files, type `bash ` in Terminal, including the trailing space, drag the file into Terminal, and press Return.
 
-The Windows entry point uses the original Dream Skin's bundled Node. On Mac, the installer looks for Node on PATH and then for Codex's bundled Node. If neither is available, Node.js 22 or later is required. Normal use does not require Xcode.
+The Windows entry point uses the original Codex Dream Skin's bundled Node. On Mac, the installer looks for Node on PATH and then for Codex's bundled Node. If neither is available, Node.js 22 or later is required. Normal use does not require Xcode.
 
 ### Updates, restoration, and important details
 
@@ -83,7 +83,7 @@ You can keep the original manager installed. Before switching between managers, 
 
 ### When to use it
 
-The Mac counterpart to the Windows EXE: a standalone Tae Takemi application that does not require the original Dream Skin manager.
+The Mac counterpart to the Windows EXE: a standalone Tae Takemi application that does not require the original Codex Dream Skin manager.
 
 ### Installation and use
 
@@ -112,7 +112,7 @@ This project does not promise Apple Developer ID notarization. If macOS blocks t
 | --- | --- |
 | This repository's release | **v1.5.26** |
 | Upstream engine baseline | **Codex Dream Skin 1.5.26** |
-| Full ZIP adaptation | Original Dream Skin **1.5.26**, Windows / macOS |
+| Full ZIP adaptation | Original Codex Dream Skin **1.5.26**, Windows / macOS |
 | Standalone Windows edition | Windows 10 / 11 x64; bundled 1.5.26 engine |
 | Standalone Mac edition | macOS 13+; bundled 1.5.26 engine |
 | Live Codex checks | Windows baseline 26.1201.5006.0; the Mac release package was confirmed on a real Mac by the user |

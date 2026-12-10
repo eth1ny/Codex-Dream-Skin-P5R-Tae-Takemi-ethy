@@ -16,13 +16,13 @@
 
 三个下载提供同一套武见妙主题，区别在于是否使用你现有的主题管理器。
 
-| 下载 | 适用系统 | 适合谁 | 是否需要原版 Dream Skin |
+| 下载 | 适用系统 | 适合谁 | 是否需要原版 Codex Dream Skin |
 | --- | --- | --- | --- |
 | **TakemiDreamSkin-v3.zip** | Windows / macOS | 已在使用原版管理器、经常切换皮肤，希望继续自行跟进上游的人 | **需要 1.5.26** |
 | **TakemiDreamSkin-Setup-v1.5.26.exe** | Windows x64 | 希望安装后直接使用武见妙主题，减少手动适配的人 | 不需要，已包含独立管理器和引擎 |
 | **TakemiDreamSkin-v1.5.26.dmg** | macOS 13 及以上 | 希望像安装普通 Mac 应用一样使用这套主题的人 | 不需要，已包含独立管理器和引擎 |
 
-**已有 Dream Skin、想保留多主题选择：下载 ZIP。只想稳定使用这一套主题：Windows 下载 EXE，Mac 下载 DMG。**
+**已有 Codex Dream Skin、想保留多主题选择：下载 ZIP。只想稳定使用这一套主题：Windows 下载 EXE，Mac 下载 DMG。**
 
 GitHub 自动生成的 `Source code (zip/tar.gz)` 是开发源码，不是上述纯净主题安装包。请从 Release 的 Assets 下载对应文件。
 
@@ -39,17 +39,17 @@ GitHub 自动生成的 `Source code (zip/tar.gz)` 是开发源码，不是上述
 1. 安装并打开原版 **Codex Dream Skin 1.5.26**。
 2. 下载 `TakemiDreamSkin-v3.zip`，完整解压。
 3. 双击解压目录内 `Windows/Install-Theme.bat`，查看完成提示。
-4. 在原版 Dream Skin 的 **Saved Themes / 已保存主题** 中选择 **P5R · Tae Takemi · v3**，点击 **应用**。
+4. 在原版 Codex Dream Skin 的 **Saved Themes / 已保存主题** 中选择 **P5R · Tae Takemi · v3**，点击 **应用**。
 5. 如果应用提示需要重启 Codex，按提示完成。
 
 ### Mac 安装
 
 1. 安装原版 **Codex Dream Skin 1.5.26**，完整解压同一份 ZIP。
 2. 打开 `Mac/Install-Theme.command`。
-3. 在原版 Dream Skin 的已保存主题中选择 **P5R · Tae Takemi · v3**，点击应用，按提示完成重启。
+3. 在原版 Codex Dream Skin 的已保存主题中选择 **P5R · Tae Takemi · v3**，点击应用，按提示完成重启。
 4. 若传输后双击提示没有执行权限，在终端输入 `bash `（末尾留一个空格），把该文件拖入终端，再回车。
 
-Windows 入口使用原版 Dream Skin 自带的 Node；Mac 优先查找已安装的 Node，再查找 Codex / ChatGPT 应用内的 Node。Mac 若找不到可用环境，需要 Node.js 22 或更高版本。普通使用不需要 Xcode。
+Windows 入口使用原版 Codex Dream Skin 自带的 Node；Mac 优先查找已安装的 Node，再查找 Codex / ChatGPT 应用内的 Node。Mac 若找不到可用环境，需要 Node.js 22 或更高版本。普通使用不需要 Xcode。
 
 ### 升级、恢复与注意事项
 
@@ -83,7 +83,7 @@ Windows 入口使用原版 Dream Skin 自带的 Node；Mac 优先查找已安装
 
 ### 适用情况
 
-与 Windows EXE 对应，适合希望直接安装独立武见妙主题应用的 Mac 用户，不需要先安装原版 Dream Skin。
+与 Windows EXE 对应，适合希望直接安装独立武见妙主题应用的 Mac 用户，不需要先安装原版 Codex Dream Skin。
 
 ### 安装与使用
 
@@ -112,7 +112,7 @@ DMG 为 macOS 13+ 的独立应用；安装使用不需要 Xcode，也不需要�
 | --- | --- |
 | 本仓库发行版本 | **v1.5.26** |
 | 上游引擎基线 | **Codex Dream Skin 1.5.26** |
-| ZIP 的完整适配 | 原版 Dream Skin **1.5.26**，Windows / macOS |
+| ZIP 的完整适配 | 原版 Codex Dream Skin **1.5.26**，Windows / macOS |
 | Windows 独立版 | Windows 10 / 11 x64，内置 1.5.26 引擎 |
 | Mac 独立版 | macOS 13+，内置 1.5.26 引擎 |
 | Codex 实机验证 | Windows 验证基线 26.1201.5006.0；Mac 发布包已由使用者实机确认 |
