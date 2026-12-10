@@ -70,16 +70,16 @@ try {
   $paths = Initialize-DreamSkinThemeStore -SkillRoot $Root -StateRoot $stateRoot
   $packRoot = Join-Path $testRoot 'pack'
   $null = New-Item -ItemType Directory -Path $packRoot
-  Copy-Item -LiteralPath (Join-Path $Root 'assets\background.webp') -Destination (Join-Path $packRoot 'background.jpg')
+  Copy-Item -LiteralPath (Join-Path $Root 'assets\background.webp') -Destination (Join-Path $packRoot 'background.webp')
   $theme = [ordered]@{
     schemaVersion = 1; id = 'native-stderr-fixture'; name = 'Native stderr fixture'
-    image = 'background.jpg'; appearance = 'auto'; quote = 'STDERR REGRESSION'
+    image = 'background.webp'; appearance = 'auto'; quote = 'STDERR REGRESSION'
     art = [ordered]@{ safeArea = 'auto'; taskMode = 'auto' }
   }
   [IO.File]::WriteAllText((Join-Path $packRoot 'theme.json'), ($theme | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
   $cssPath = Join-Path $packRoot 'theme.css'
   [IO.File]::WriteAllText($cssPath, '[data-ds-part="root"] { color: var(--ds-theme-color-text); }', [Text.UTF8Encoding]::new($false))
-  $null = Get-DreamSkinValidatedImageMetadata -Path (Join-Path $packRoot 'background.jpg')
+  $null = Get-DreamSkinValidatedImageMetadata -Path (Join-Path $packRoot 'background.webp')
   Assert-DreamSkinSafeCssFile -Path $cssPath
   $archive = Join-Path $testRoot 'valid.zip'
   [IO.Compression.ZipFile]::CreateFromDirectory($packRoot, $archive)
