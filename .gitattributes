@@ -34,3 +34,10 @@ windows/scripts/validate-safe-css-file.mjs text eol=lf
 *.webp binary
 *.ico binary
 *.icns binary
+
+# Takemi preset bytes are pinned and must match bundled default metadata.
+macos/presets/preset-takemi-default/theme.json text eol=lf
+windows/presets/preset-takemi-default/theme.json text eol=lf
+
+# Preserve the reviewed ZIP bytes and its FILE-HASHES manifest.
+theme-package/** -text -eol whitespace=cr-at-eol

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { cssPredicateManifest } from "./css-predicate-cache.mjs";
 import { adaptWindowsHomeCss } from "./windows-home-css.mjs";
 import { adaptWindowsReducedMotionCss } from "./windows-motion-css.mjs";
+import { validateAppearancePresets } from "../runtime/theme-preferences.mjs";
 
 const toolsRoot = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(toolsRoot, "..");
@@ -62,7 +63,8 @@ function compileRuntime(source, expandedCss) {
     throw new Error(`runtime/renderer-inject.js must contain exactly one ${predicateToken} token`);
   }
   return source.replace(token, () => JSON.stringify(runtimeContract))
-    .replace(predicateToken, () => JSON.stringify(cssPredicateManifest(expandedCss)));
+    .replace(predicateToken, () => JSON.stringify(cssPredicateManifest(expandedCss)))
+    .replace('__TAKEMI_RENDERER_MODULE__', () => sourceTakemiRenderer);
 }
 
 function compileSafeCssFileValidator(source) {
@@ -116,11 +118,14 @@ function compileWindowsImageMetadata(source) {
   return `${imports}${source.trimEnd()}\n${WINDOWS_IMAGE_METADATA_CLI}`;
 }
 
-const sourceCss = await fs.readFile(path.join(projectRoot, "runtime", "dream-skin.css"), "utf8");
+const sourceTakemiRenderer = await fs.readFile(path.join(projectRoot, "runtime", "takemi-renderer.js"), "utf8");
+const sourceTakemiCss = await fs.readFile(path.join(projectRoot, "runtime", "takemi.css"), "utf8");
+const sourceCss = await fs.readFile(path.join(projectRoot, "runtime", "dream-skin.css"), "utf8") + '\n' + sourceTakemiCss;
 const expandedCss = compileSelectorTokens(sourceCss, "runtime/dream-skin.css");
 const windowsShellCss = await fs.readFile(path.join(toolsRoot, "windows-shell.css"), "utf8");
 const windowsCss = compileSelectorTokens(adaptWindowsReducedMotionCss(adaptWindowsHomeCss(sourceCss)), "runtime/dream-skin.css (Windows)") + windowsShellCss;
 const sourceRuntime = await fs.readFile(path.join(projectRoot, "runtime", "renderer-inject.js"), "utf8");
+if (sourceRuntime.split('__TAKEMI_RENDERER_MODULE__').length !== 2) throw new Error('Expected one owned Takemi module marker.');
 const sourceThemePackageValidator = await fs.readFile(
   path.join(projectRoot, "runtime", "theme-package-validator.mjs"),
   "utf8",
@@ -141,7 +146,27 @@ const sourceImageMetadata = await fs.readFile(
   path.join(projectRoot, "runtime", "image-metadata.mjs"),
   "utf8",
 );
+const sourceAppearancePresets = await fs.readFile(
+  path.join(projectRoot, "runtime", "appearance-presets.json"),
+  "utf8",
+);
+if (Buffer.byteLength(sourceAppearancePresets, "utf8") > 64 * 1024) {
+  throw new Error("runtime/appearance-presets.json exceeds the catalog size limit");
+}
+validateAppearancePresets(JSON.parse(sourceAppearancePresets));
 const outputs = [
+  {
+    content: await fs.readFile(path.join(projectRoot, "runtime", "renderer-readiness.mjs"), "utf8"),
+    paths: ["macos/assets/renderer-readiness.mjs", "windows/assets/renderer-readiness.mjs"],
+  },
+  {
+    content: sourceAppearancePresets,
+    paths: ["macos/assets/appearance-presets.json", "windows/assets/appearance-presets.json"],
+  },
+  {
+    content: await fs.readFile(path.join(projectRoot, "runtime", "cdp-json.mjs"), "utf8"),
+    paths: ["macos/assets/cdp-json.mjs", "windows/assets/cdp-json.mjs"],
+  },
   {
     content: await fs.readFile(path.join(projectRoot, "runtime", "theme-preferences.mjs"), "utf8"),
     paths: ["macos/assets/theme-preferences.mjs", "windows/assets/theme-preferences.mjs"],

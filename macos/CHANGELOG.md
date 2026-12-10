@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.5.26
+
+- 修复换肤完成后迟到的加载更新重开提示或状态通知遗漏导致提示残留的问题，保留原操作标识与失败、取消反馈（[#494](https://github.com/Fei-Away/Codex-Dream-Skin/pull/494)，感谢 @pretendhigh 的 #440）。
+- 修复选中文字操作条和注释输入卡片透出后方正文的问题，保留原生选区与输入（[#493](https://github.com/Fei-Away/Codex-Dream-Skin/pull/493)，感谢 @X-Immortal 的 #465）。
+- 新增“主题 → 外观设置…”原生编辑器，支持侧栏、会话、输入框及焦点状态的区域透明度、七套玻璃预设、小数输入、实时预览与按主题保存的命名方案；打开时保留原设置，取消撤销本次预览（[#483](https://github.com/Fei-Away/Codex-Dream-Skin/pull/483)，感谢 @pretendhigh 在 #434、#474 中的贡献）。
+- 诊断 DOM 采集仅保留登记的结构信息，写入前移除任意属性、ID、类名哈希、私人路由及错误内容（[#492](https://github.com/Fei-Away/Codex-Dream-Skin/pull/492)）。
+- 修复设置区域菜单模糊后会话预览卡片再次偏到窗口左上角的问题；保留原生定位、卡片模糊和主题透明度（[#469](https://github.com/Fei-Away/Codex-Dream-Skin/issues/469)）。
+- 修复 macOS 将正在运行的 ChatGPT / Codex 误报为已关闭、菜单错误提示冷启动的问题；统一按完整主程序路径显示运行状态，保留原有重启确认与会话身份校验（[#274](https://github.com/Fei-Away/Codex-Dream-Skin/pull/274)，感谢 @Es1lama）。
+- 在解析本地 CDP 发现响应前限制读取大小、目标数量和字段长度，拒绝损坏或重定向响应，保留现有身份验证（[#280](https://github.com/Fei-Away/Codex-Dream-Skin/issues/280)，JavaScript 注入器部分）。
+- macOS 与 Windows 的渲染就绪判断改用同一共享实现，并以相同场景保护已有平台差异；本次不调整启动、重试或窗口可见性策略（[#277](https://github.com/Fei-Away/Codex-Dream-Skin/issues/277)，第一阶段）。
+- 修复附件移除按钮被主题覆盖原生实色配色、悬停时对比度下降的问题，保留原生焦点与点击行为（[#468](https://github.com/Fei-Away/Codex-Dream-Skin/pull/468)，感谢 @X-Immortal）。
+- 限制最终回复中的图片宽块，避免宽图超出主题消息卡片；保留小图尺寸和表格横向滚动（[#463](https://github.com/Fei-Away/Codex-Dream-Skin/pull/463)，感谢 @X-Immortal）。
+- 修复执行摘要的旧文字无法淡出和侧栏会话标题重复选中边框的问题，保留原生过渡与整行选中状态（[#466](https://github.com/Fei-Away/Codex-Dream-Skin/pull/466)、[#467](https://github.com/Fei-Away/Codex-Dream-Skin/pull/467)，感谢 @X-Immortal）。
+- 修复纯注释消息被社区主题画成横跨对话区的空气泡；保留注释按钮、正文气泡和旧版消息样式（[#461](https://github.com/Fei-Away/Codex-Dream-Skin/pull/461)，感谢 @X-Immortal）。
+- 双端共享修复通过 [#487](https://github.com/Fei-Away/Codex-Dream-Skin/pull/487) 集成。完整说明见 [v1.5.26 发布说明](../docs/releases/v1.5.26.md)。
+
+## 1.5.25
+
+- 修复 macOS 在 `config.toml` 含有与主题无关的合法 TOML 多行字符串（包括 MCP 参数）时拒绝安装或恢复外观的问题；保留这些内容，只改写受管外观设置，歧义或未闭合配置仍会被拒绝（[#485](https://github.com/Fei-Away/Codex-Dream-Skin/pull/485)）。
+- 后续 GitHub Release 默认展示完整英文说明，顶部保留对应版本的中文入口，下载与安装信息英文在前。完整说明见 [v1.5.25 发布说明](../docs/releases/v1.5.25.md)。
+
+## 1.5.24
+
+- 修复原生锚定会话预览卡片偏到窗口左上角的问题；仅将模糊滤镜移至实际卡片，保留公开主题部件、社区滤镜值、背景与文字样式（[#469](https://github.com/Fei-Away/Codex-Dream-Skin/issues/469)、[#480](https://github.com/Fei-Away/Codex-Dream-Skin/pull/480)，感谢 @LingYingNX）。
+- 本版同时包含 Windows 托盘进程识别修复。完整说明见 [v1.5.24 发布说明](../docs/releases/v1.5.24.md)。
+
+## 1.5.23
+
+- 修复源码安装器（`Install Codex Dream Skin.command`）在安装成功后启动失败（如 CDP 超时，#448）时回滚并删除刚安装的引擎、而 `config.toml` 已被固定 `appearanceTheme`，导致无法使用 Restore 的问题。现在安装与启动分开处理：启动失败仍返回非零退出码，但保留已安装、可恢复的引擎。感谢 @thejesh23（[#471](https://github.com/Fei-Away/Codex-Dream-Skin/pull/471)）。
+- 本版同时包含 Windows PowerShell 7 会话时间读取修复。完整说明见 [v1.5.23 发布说明](../docs/releases/v1.5.23.md)。
+
+## 1.5.22
+
+- 适配当前 Codex 标题栏、Work 首页和输入框，修复换肤后校验失败、壁纸被原生背景遮挡及浅色输入框被深色底覆盖的问题。
+- 横向壁纸统一使用连续的窗口遮罩，移除侧栏与主区域接缝、顶栏重复底色及右侧额外蒙层；保留主题作者样式和用户透明度。
+- 恢复当前对话页的主题文字、Markdown 和回复表面，并保留旧版界面兼容。完整说明见 [v1.5.22 发布说明](../docs/releases/v1.5.22.md)。
+
+## 1.5.21
+
+- 本版修复 Windows Node.js 代理警告问题；macOS 无运行时行为变更，仅同步版本号。完整说明见 [v1.5.21 发布说明](../docs/releases/v1.5.21.md)。
+
 ## 1.5.20
 
 - 修复首页副文案不跟随 `home-hero` 的 Safe CSS 字号和颜色的问题（[#427](https://github.com/Fei-Away/Codex-Dream-Skin/issues/427)）：支持 12–20px 合法字号，保留 76% 不透明度；未指定字号时仍为桌面 13px、窄窗口 11px。

@@ -76,7 +76,7 @@ public enum SavedThemeDeletion {
   }
 
   private static func matches(_ left: String, _ right: String) -> Bool {
-    let aliases = ["preset-gothic-void-crusade", "gothic-void-crusade"]
+    let aliases = ["preset-takemi-default", "gothic-void-crusade"]
     let a = left.lowercased(), b = right.lowercased()
     return a == b || (aliases.contains(a) && aliases.contains(b))
   }

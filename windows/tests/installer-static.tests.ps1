@@ -57,7 +57,7 @@ foreach ($requiredDefinition in @(
   'PrivilegesRequired=lowest',
   'ArchitecturesAllowed=x64compatible',
   'ChangesAssociations=yes',
-  'OutputBaseFilename=CodexDreamSkin-Setup-v{#AppVersion}',
+  'OutputBaseFilename=TakemiDreamSkin-Setup-v{#AppVersion}',
   'Source: "{#StageRoot}\payload\*"',
   'DestDir: "{app}\payload"',
   'Flags: unchecked',
@@ -71,17 +71,17 @@ foreach ($requiredDefinition in @(
   "ExtractTemporaryFiles('{tmp}\setup-bootstrap.ps1');",
   "ExtractTemporaryFiles('{tmp}\payload\*');",
   "RunBootstrap(TemporaryBootstrap, '-Install', WizardSilent, ExitCode)",
-  "RaiseException('Codex Dream Skin initialization could not be started.');",
+  "RaiseException('Takemi Dream Skin initialization could not be started.');",
   'procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);',
   'if CurUninstallStep <> usUninstall then',
   "RunBootstrap(ExpandConstant('{app}\setup-bootstrap.ps1'), '-Uninstall', True, ExitCode)",
-  "'Codex Dream Skin could not restore Codex (exit code ' +",
+  "'Takemi Dream Skin could not restore Codex (exit code ' +",
   "IntToStr(ExitCode) + '). No installed files were removed.'",
   '[Registry]',
-  'Root: HKCU; Subkey: "Software\Classes\dreamskin"',
+  'Root: HKCU; Subkey: "Software\Classes\takemidreamskin"',
   'ValueName: "URL Protocol"; ValueData: ""',
-  'Software\Classes\dreamskin\shell\open\command',
-  '{localappdata}\CodexDreamSkin\engine\scripts\apply-community-theme.ps1',
+  'Software\Classes\takemidreamskin\shell\open\command',
+  '{localappdata}\TakemiDreamSkin\engine\scripts\apply-community-theme.ps1',
   '""%1""'
 )) {
   if (-not $definition.Contains($requiredDefinition)) {
@@ -89,17 +89,17 @@ foreach ($requiredDefinition in @(
   }
 }
 if ($definition.Contains('Root: HKLM') -or
-  $definition.Contains('dreamskin://apply?url=') -or
-  [regex]::Matches($definition, '(?m)^Root: HKCU; Subkey: "Software\\Classes\\dreamskin').Count -ne 4) {
+  $definition.Contains('takemidreamskin://apply?url=') -or
+  [regex]::Matches($definition, '(?m)^Root: HKCU; Subkey: "Software\\Classes\\takemidreamskin').Count -ne 4) {
   throw 'The dreamskin protocol must be a four-entry current-user registration with no arbitrary URL contract.'
 }
 if (-not $definition.Contains('#define PersistentPowerShellPath "{win}\System32\WindowsPowerShell\v1.0\powershell.exe"')) {
   throw 'Persistent shortcuts and URL handlers must use a System32 PowerShell path that 64-bit launchers can access.'
 }
 $persistentCommandEntries = @(
-  'Name: "{group}\Codex Dream Skin"',
-  'Name: "{userstartup}\Codex Dream Skin"',
-  'Subkey: "Software\Classes\dreamskin\shell\open\command"'
+  'Name: "{group}\Takemi Dream Skin"',
+  'Name: "{userstartup}\Takemi Dream Skin"',
+  'Subkey: "Software\Classes\takemidreamskin\shell\open\command"'
 )
 foreach ($entry in $persistentCommandEntries) {
   $line = ([regex]::Match(
@@ -123,7 +123,7 @@ $runBootstrapIndex = $definition.IndexOf(
   [System.StringComparison]::Ordinal
 )
 $uninstallFailureIndex = $definition.LastIndexOf(
-  "'Codex Dream Skin could not restore Codex (exit code ' +",
+  "'Takemi Dream Skin could not restore Codex (exit code ' +",
   [System.StringComparison]::Ordinal
 )
 if ($uninstallStepIndex -lt 0 -or $runBootstrapIndex -le $uninstallStepIndex -or
@@ -159,12 +159,14 @@ foreach ($requiredBuilderContract in @(
   '$innoChineseLanguageSha256',
   '$innoSetupLicenseSha256',
   'Copy-Item -LiteralPath $innoChineseLanguagePath',
-  "'preset-gothic-void-crusade'",
-  "'presets\preset-gothic-void-crusade'",
-  "`$publicPresetTheme.image = 'dream-reference.jpg'",
+  "'preset-takemi-default'",
+  "'presets\preset-takemi-default'",
+  "`$publicPresetTheme.image = 'background.webp'",
   '$stagedPublicImageHash',
   'Staged installer payload did not retain the reviewed public release theme.',
   "'assets\theme-package-validator.mjs'",
+  "'assets\theme-preferences.mjs'",
+  "'assets\appearance-presets.json'",
   "'assets\safe-css-policy.json'",
   "'assets\safe-css-validator.mjs'",
   "'scripts\validate-safe-css-file.mjs'",
@@ -172,7 +174,7 @@ foreach ($requiredBuilderContract in @(
   "'LICENSE.txt'",
   "'NOTICE.md'",
   "Write-DreamSkinIcon -Path",
-  '"CodexDreamSkin-Setup-v$version.exe"'
+  '"TakemiDreamSkin-Setup-v$version.exe"'
 )) {
   if (-not $builder.Contains($requiredBuilderContract)) {
     throw "Windows release builder is missing a required operation: $requiredBuilderContract"
@@ -185,18 +187,20 @@ foreach ($requiredRepairContract in @(
   '$requiredEngineFiles',
   'assets\codex-dream-skin.ico',
   'assets\theme-package-validator.mjs',
+  'assets\theme-preferences.mjs',
+  'assets\appearance-presets.json',
   'assets\safe-css-policy.json',
   'assets\safe-css-validator.mjs',
   'scripts\validate-safe-css-file.mjs',
   'scripts\apply-community-theme.ps1',
   'scripts\localization-windows.ps1',
-  'presets\preset-gothic-void-crusade\theme.json',
+  'presets\preset-takemi-default\theme.json',
   'scripts\start-dream-skin.ps1',
   'scripts\check-update.ps1',
   'runtime\node\node.exe',
   'runtime\node\LICENSE',
   '$missingEngineFiles.Count -eq 0',
-  'A newer Codex Dream Skin',
+  'A newer Takemi Dream Skin',
   'The installer payload is missing its bundled Node.js runtime'
 )) {
   if (-not $bootstrap.Contains($requiredRepairContract)) {

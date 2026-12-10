@@ -127,7 +127,7 @@ $originalLocalAppData = $env:LOCALAPPDATA
 $fixtureStateRoot = Join-Path ([System.IO.Path]::GetTempPath()) `
   ('dreamskin-start-cdp-failure-' + [guid]::NewGuid().ToString('N'))
 $env:LOCALAPPDATA = $fixtureStateRoot
-$childStateRoot = Join-Path $fixtureStateRoot 'CodexDreamSkin'
+$childStateRoot = Join-Path $fixtureStateRoot 'TakemiDreamSkin'
 $failure = $null
 try {
   $startBlock = [scriptblock]::Create($source)

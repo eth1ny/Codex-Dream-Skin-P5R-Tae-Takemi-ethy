@@ -4,7 +4,7 @@ public enum CommunityThemeContract {
   public static let apiOrigin = "https://api.dreamskin.cc"
   public static let maximumPackageBytes: Int64 = 32 * 1024 * 1024
 
-  private static let linkPattern = #"^dreamskin://apply\?version=(ver_[a-z0-9]{8,64})$"#
+  private static let linkPattern = #"^takemidreamskin://apply\?version=(ver_[a-z0-9]{8,64})$"#
   private static let versionPattern = #"^ver_[a-z0-9]{8,64}$"#
   private static let sha256Pattern = #"^[a-f0-9]{64}$"#
   private static let semanticVersionPattern = #"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"#

@@ -150,7 +150,7 @@ function Write-DreamSkinState {
   $script:stateWritten = $true
 }
 function Invoke-DreamSkinNative {
-  param([string]$FilePath, [object[]]$ArgumentList, [switch]$DiscardStderr)
+  param([string]$FilePath, [object[]]$ArgumentList, [switch]$DiscardStderr, [switch]$SeparateStderr)
   if ($ArgumentList -contains '--verify') {
     $script:verifyCalls += 1
     return [pscustomobject]@{ ExitCode = 2; Output = @('{"pass":false}') }
@@ -204,7 +204,7 @@ try {
 }
 
 $announcedActive = @($script:hostMessages | Where-Object {
-  $_ -like 'Codex Dream Skin is active*'
+  $_ -like 'Takemi Dream Skin is active*'
 }).Count -gt 0
 if (-not $failed -or $script:verifyCalls -ne 1 -or $script:onceCalls -ne 1 -or
   $script:removeCalls -ne 0 -or $script:appearanceInstallCalls -ne 1 -or

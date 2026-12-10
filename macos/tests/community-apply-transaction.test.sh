@@ -29,9 +29,9 @@ SCRIPTS="$ENGINE/scripts"
   '#!/bin/bash' \
   'mode="$(cat "$HOME/state/test-mode")"' \
   'if [ "$mode" = "preflight-mismatch" ]; then' \
-  '  printf "%s\n" "{\"session\":\"paused\",\"operation\":\"\",\"port\":9341,\"injectorAlive\":true,\"cdpOk\":true,\"codexRunning\":true,\"themeId\":\"old-theme\",\"appliedThemeId\":\"\"}"' \
+  '  printf "%s\n" "{\"session\":\"paused\",\"operation\":\"\",\"port\":9441,\"injectorAlive\":true,\"cdpOk\":true,\"codexRunning\":true,\"themeId\":\"old-theme\",\"appliedThemeId\":\"\"}"' \
   'else' \
-  '  printf "%s\n" "{\"session\":\"active\",\"operation\":\"\",\"port\":9341,\"injectorAlive\":true,\"cdpOk\":true,\"codexRunning\":true,\"themeId\":\"old-theme\",\"appliedThemeId\":\"old-theme\"}"' \
+  '  printf "%s\n" "{\"session\":\"active\",\"operation\":\"\",\"port\":9441,\"injectorAlive\":true,\"cdpOk\":true,\"codexRunning\":true,\"themeId\":\"old-theme\",\"appliedThemeId\":\"old-theme\"}"' \
   'fi' \
   > "$SCRIPTS/status-dream-skin-macos.sh"
 
@@ -57,7 +57,7 @@ SCRIPTS="$ENGINE/scripts"
   'fs.writeFileSync(countPath, `${count + 1}\n`);' \
   'const valueAfter = (flag) => { const index = args.indexOf(flag); return index >= 0 ? args[index + 1] : ""; };' \
   'const expectedSnapshot = path.join(home, `state/.community-apply-${mode}/active-before`);' \
-  'if (!args.includes("--verify") || valueAfter("--port") !== "9341"' \
+  'if (!args.includes("--verify") || valueAfter("--port") !== "9441"' \
   '    || valueAfter("--theme-dir") !== expectedSnapshot || valueAfter("--timeout-ms") !== "12000") process.exit(7);' \
   'if (mode === "verify-fail") process.exit(8);' \
   > "$SCRIPTS/injector.mjs"

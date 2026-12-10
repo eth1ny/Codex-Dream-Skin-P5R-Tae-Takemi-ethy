@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
-import { readThemeTransparency, themePreferencesPath } from "../assets/theme-preferences.mjs";
+import { fetchCdpJson } from "../assets/cdp-json.mjs";
+import { assessRendererReadiness } from "../assets/renderer-readiness.mjs";
+import { readThemePreferences, validateAppearancePresets, themePreferencesPath } from "../assets/theme-preferences.mjs";
 import { constants as fsConstants } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -40,13 +42,35 @@ const stableTestidLiteral = (testid) => {
   }
   return JSON.stringify(`[data-testid="${testid}"]`);
 };
-const SKIN_VERSION = "1.5.20";
+const SKIN_VERSION = "1.5.26";
 // .github/workflows/ci.yml's version-consistency check greps this file for a
 // literal `const SKIN_VERSION = "...";` line, so the export stays a separate
 // statement rather than an inline `export const`.
 export { SKIN_VERSION };
 const MAX_ART_BYTES = 10 * 1024 * 1024;
 const MAX_SAFE_CSS_BYTES = 256 * 1024;
+export async function loadAppearancePresets(catalogPath = path.join(root, "assets", "appearance-presets.json")) {
+  const maximum = 64 * 1024;
+  let handle;
+  try {
+    handle = await fs.open(catalogPath, fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0));
+    const stat = await handle.stat();
+    if (!stat.isFile() || stat.size < 1 || stat.size > maximum) throw new Error("Invalid appearance preset catalog");
+    const bytes = Buffer.alloc(maximum + 1);
+    let length = 0;
+    while (length < bytes.length) {
+      const result = await handle.read(bytes, length, bytes.length - length, null);
+      if (!result.bytesRead) break;
+      length += result.bytesRead;
+    }
+    if (length > maximum) throw new Error("Invalid appearance preset catalog");
+    return validateAppearancePresets(JSON.parse(bytes.subarray(0, length).toString("utf8")));
+  } catch {
+    throw new Error("Appearance preset catalog unavailable or invalid");
+  } finally {
+    await handle?.close();
+  }
+}
 const STRONG_THEME_AUDIT_MS = 30000;
 const MIN_RENDERER_VIEWPORT_WIDTH = 320;
 const MIN_RENDERER_VIEWPORT_HEIGHT = 240;
@@ -149,7 +173,7 @@ class CdpIdentityMismatchError extends Error {}
 
 function parseArgs(argv) {
   const options = {
-    port: 9335,
+    port: 9435,
     mode: "watch",
     timeoutMs: 30000,
     screenshot: null,
@@ -409,21 +433,6 @@ class BrowserIdentityAnchor {
   }
 }
 
-async function fetchCdpJson(port, resource) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 2000);
-  try {
-    const response = await fetch(`http://127.0.0.1:${port}${resource}`, {
-      redirect: "error",
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 async function listAppTargets(port, expectedBrowserId = null) {
   const targets = await fetchCdpJson(port, "/json/list");
   if (!Array.isArray(targets)) throw new Error("CDP target list is not an array");
@@ -590,8 +599,16 @@ export async function loadTheme(themeDir, preferenceOptions = {}) {
     explicitColorKeys: rawColors ? colorKeys.filter((key) => Object.hasOwn(rawColors, key)) : [],
     colors,
   };
-  const userTransparency = await readThemeTransparency(theme.id, { preferencesPath: themePreferencesPath("win32"), ...preferenceOptions });
-  if (userTransparency !== undefined) theme.userTransparency = userTransparency;
+  const preferences = await readThemePreferences(theme.id, { preferencesPath: themePreferencesPath("win32"), ...preferenceOptions });
+  for (const [key, target] of Object.entries({
+    transparency: "userTransparency", surfaceTransparency: "userSurfaceTransparency",
+    appearanceOverrides: "userAppearanceOverrides", appearancePreset: "userAppearancePreset",
+    appearancePresetEditable: "userAppearancePresetEditable", transparencyEnabled: "transparencyEnabled",
+    followTheme: "followTheme",
+  })) {
+    if (Object.hasOwn(preferences, key)) theme[target] = preferences[key];
+  }
+  const appearancePresets = await loadAppearancePresets();
   const [themeStat, imageStat, safeCss] = await Promise.all([
     fs.stat(themePath),
     fs.stat(realImagePath),
@@ -613,7 +630,8 @@ export async function loadTheme(themeDir, preferenceOptions = {}) {
   theme.artMetadata = artMetadata;
   const fingerprint = createHash("sha256")
     .update(themeText, "utf8")
-    .update(JSON.stringify({ userTransparency: theme.userTransparency }))
+    .update(JSON.stringify(preferences))
+    .update(JSON.stringify(appearancePresets))
     .update("\0")
     .update(imageBytes)
     .update("\0")
@@ -629,6 +647,8 @@ export async function loadTheme(themeDir, preferenceOptions = {}) {
     safeCssPath: safeCss?.path ?? null,
     safeCssStatus: safeCss ? "validated" : "none",
     fingerprint,
+    preferences,
+    appearancePresets,
     sourceStamp: `${themeStat.size}:${themeStat.mtimeMs}:${imageStat.size}:${imageStat.mtimeMs}:` +
       (safeCss ? `${safeCss.stat.size}:${safeCss.stat.mtimeMs}` : "none"),
   };
@@ -642,6 +662,7 @@ export async function loadPayload(themeDir = path.join(root, "assets"), candidat
   ]);
   const combinedCss = loadedTheme.safeCssRuntime
     ? `${css}\n${loadedTheme.safeCssRuntime}\n` : css;
+  if (loadedTheme.safeCssRuntime) loadedTheme.theme.communityCssOffset = css.length + 1;
   const extension = path.extname(loadedTheme.imagePath).toLowerCase();
   const mime = extension === ".jpg" || extension === ".jpeg" ? "image/jpeg"
     : extension === ".webp" ? "image/webp" : "image/png";
@@ -653,6 +674,7 @@ export async function loadPayload(themeDir = path.join(root, "assets"), candidat
     .update(SKIN_VERSION)
     .update(combinedCss)
     .update(template)
+    .update(JSON.stringify(loadedTheme.appearancePresets))
     .update(JSON.stringify(loadedTheme.theme))
     .digest("hex")
     .slice(0, 20);
@@ -667,6 +689,7 @@ export async function loadPayload(themeDir = path.join(root, "assets"), candidat
     .replace("__DREAM_SKIN_ART_JSON__", () => JSON.stringify(artDataUrl))
     .replace("__DREAM_SKIN_THEME_JSON__", () => JSON.stringify(loadedTheme.theme))
     .replace("__DREAM_SKIN_VERSION_JSON__", () => JSON.stringify(SKIN_VERSION))
+    .replace("__DREAM_SKIN_APPEARANCE_PRESETS_JSON__", () => JSON.stringify(loadedTheme.appearancePresets))
     .replace("__DREAM_SKIN_STYLE_REVISION_JSON__", () => JSON.stringify(styleRevision))
     .replace("__DREAM_SKIN_PAYLOAD_REVISION_JSON__", () => JSON.stringify(revision));
   // Defence in depth for every caller, not just --check-payload: a template
@@ -1158,6 +1181,24 @@ export async function cleanupExcludedSurface(session) {
   return verifyRemovedSession(session);
 }
 
+export function assessRendererVerification(renderer, nativeWindow, expected) {
+  const result = { ...renderer };
+  const {
+    pass, homeComposerPass, windowPass, documentPass, viewportPass, structurePass,
+    nativeWindowPass, fallbackWindowPass,
+  } = assessRendererReadiness(result, nativeWindow, expected, "windows");
+  result.nativeWindow = nativeWindow;
+  result.expectedThemeId = expected.expectedThemeId;
+  result.expectedRevision = expected.expectedRevision;
+  result.readiness = {
+    windowPass, documentPass, viewportPass, structurePass,
+    nativeWindowPass, fallbackWindowPass,
+  };
+  result.homeComposerPass = homeComposerPass;
+  result.pass = pass;
+  return result;
+}
+
 export async function verifySession(
   session,
   targetId,
@@ -1165,7 +1206,7 @@ export async function verifySession(
   expectedRevision = null,
 ) {
   const nativeWindow = await inspectTargetWindow(session, targetId);
-  return session.evaluate(`(() => {
+  const renderer = await session.evaluate(`(() => {
     const box = (node) => {
       if (!node) return null;
       const r = node.getBoundingClientRect();
@@ -1204,11 +1245,13 @@ export async function verifySession(
     const homeIndicator = firstActive(${selectorLiteral("home-icon")});
     const homeSignal = homeIndicator ?? firstActive(${selectorLiteral("game-source")}) ??
       firstActive(${selectorLiteral("home-suggestions")});
-    const homeRoute = homeSignal?.closest('[role="main"]') ?? null;
+    const homeRoute = firstActive(${selectorLiteral("work-home-route")}) ??
+      homeSignal?.closest('[role="main"]') ?? null;
     // Codex 26.721.x can render the home content before home-icon. Reuse the
     // already-resolved semantic home container so a healthy home session is
     // not rejected solely because the stricter home-icon selector is late.
-    const home = firstVisible(${selectorLiteral("home-route")}) ?? homeRoute;
+    const home = firstVisible(${selectorLiteral("home-route")}) ??
+      firstVisible(${selectorLiteral("work-home-route")}) ?? homeRoute;
     const suggestions = home?.querySelector(${selectorLiteral("home-suggestions")}) ?? null;
     const cardButtons = suggestions ? [...suggestions.querySelectorAll('button')] : [];
     const cards = cardButtons.map(box);
@@ -1289,63 +1332,13 @@ export async function verifySession(
         y: document.documentElement.scrollHeight > document.documentElement.clientHeight,
       },
     };
-    const homeScope = result.scope?.baseState === 'home' || result.homePresent;
-    const l1ScopePass = result.scope?.level === 'L1' &&
-      Array.isArray(result.scope?.missingL1) && result.scope.missingL1.length === 0;
-    const genericStructurePass = l1ScopePass && Boolean(result.genericMain?.visible) &&
-      Boolean(result.genericInput?.visible || (homeScope && result.homeSurface?.visible));
-    const l0StructurePass = result.scope?.level === 'L0' &&
-      result.scope?.baseState === 'settings' && Boolean(result.settingsAnchor?.visible);
-    const structurePass = l0StructurePass || (l1ScopePass &&
-      (Boolean(result.shell?.visible && result.sidebar?.visible) || genericStructurePass));
-    const documentPass = result.documentVisibility === 'visible' && !result.documentHidden;
-    const viewportPass = result.viewport.width >= ${MIN_RENDERER_VIEWPORT_WIDTH} &&
-      result.viewport.height >= ${MIN_RENDERER_VIEWPORT_HEIGHT};
-    const nativeWindowPass = result.nativeWindow?.pass === true;
-    // Codex 26.721.x (Chrome/150) cannot resolve a native window for our target
-    // even when that window is real, focused and on-screen (-32000), and older
-    // builds omit the Browser domain outright (-32601). The injector classifies
-    // both as unsupported; in that case fall back to the renderer's own
-    // visibility evidence instead of failing every install. documentPass and
-    // viewportPass below stay hard requirements, so a genuinely hidden or
-    // collapsed window still fails closed. Mirrors the macOS
-    // assessRendererVerification fallbackWindowPass. See #256.
-    const fallbackWindowPass = result.nativeWindow?.unsupported === true;
-    const windowPass = nativeWindowPass || fallbackWindowPass;
-    const expectedThemeId = ${JSON.stringify(expectedThemeId)};
-    const expectedRevision = ${JSON.stringify(expectedRevision)};
-    const payloadPass = (!expectedThemeId || result.themeId === expectedThemeId) &&
-      (!expectedRevision || result.revision === expectedRevision);
-    result.expectedThemeId = expectedThemeId;
-    result.expectedRevision = expectedRevision;
-    result.readiness = {
-      windowPass, documentPass, viewportPass, structurePass,
-      nativeWindowPass, fallbackWindowPass,
-    };
-    // A visible shell can coexist with a Home composer pushed below the window.
-    // Mere intersection is insufficient: the observed Windows regression left
-    // only 37px of a 98px composer inside a 600px viewport. Keep this requirement
-    // scoped to Home, since tool/settings pages can legitimately omit input.
-    const homeComposer = result.composer ?? result.genericInput;
-    result.homeComposerPass = !homeScope || Boolean(
-      homeComposer?.visible && homeComposer.withinViewport
-    );
-    const homePass = !homeScope || (
-      result.homeComposerPass &&
-      result.homePresent && Boolean(result.homeSurface?.visible) &&
-      ((result.hero?.visible && result.hero.width >= 280 && result.hero.height >= 120) ||
-        Boolean(result.genericMain?.visible)) &&
-      (!result.suggestionsPresent || result.visibleCardCount === 0 || (
-        result.suggestionLabels.filter((item) => item?.visible).length >= result.visibleCardCount &&
-        result.suggestionLabelColorsMatch
-      ))
-    );
-    result.pass = result.installed && result.version === result.expectedVersion &&
-      result.stylePresent && result.businessClassPollution === 0 && !result.documentOverflow.x &&
-      windowPass && documentPass && viewportPass && structurePass &&
-      payloadPass && homePass;
     return result;
   })()`);
+  return assessRendererVerification(renderer, nativeWindow, {
+    skinVersion: SKIN_VERSION,
+    expectedThemeId,
+    expectedRevision,
+  });
 }
 
 async function waitForVerifiedSession(
@@ -1615,10 +1608,10 @@ async function runWatch(options) {
           const now = Date.now();
           let shouldAudit = !loadedPayload || now - lastStrongThemeAuditAt >= STRONG_THEME_AUDIT_MS;
           if (!shouldAudit) {
-            const userTransparency = await readThemeTransparency(loadedPayload.theme.id, {
+            const preferences = await readThemePreferences(loadedPayload.theme.id, {
               preferencesPath: themePreferencesPath("win32"),
             });
-            shouldAudit = userTransparency !== loadedPayload.theme.userTransparency;
+            shouldAudit = JSON.stringify(preferences) !== JSON.stringify(loadedPayload.preferences);
           }
           if (!shouldAudit) {
             try {
@@ -1649,6 +1642,7 @@ async function runWatch(options) {
       paused = nextPaused;
 
       if (pauseChanged || payloadChanged) {
+        let verifiedTargets = 0;
         for (const [id, session] of sessions) {
           try {
             const previousEarlyScript = earlyScripts.get(id);
@@ -1677,6 +1671,12 @@ async function runWatch(options) {
               else earlyScripts.delete(id);
               await removeEarlyPayload(session, previousEarlyScript);
               await applyToSession(session, loadedPayload.payload);
+              const verification = await waitForVerifiedSession(
+                session, id, Math.min(options.timeoutMs, 8000),
+                loadedPayload.theme.id, loadedPayload.revision,
+              );
+              if (!verification?.pass) throw new Error("Theme refresh verification failed");
+              verifiedTargets += 1;
             }
           } catch (error) {
             console.error(`[dream-skin] live theme update failed for ${id}: ${error.message}`);
@@ -1688,7 +1688,8 @@ async function runWatch(options) {
             sessions.delete(id);
           }
         }
-        console.log(paused ? "[dream-skin] paused" : `[dream-skin] active theme ${loadedPayload.theme.id}`);
+        if (paused) console.log("[dream-skin] paused");
+        else if (verifiedTargets > 0) console.log(`[dream-skin] active theme ${loadedPayload.theme.id} (${verifiedTargets} verified renderers)`);
       }
 
       const activeIds = new Set(targets.map((target) => target.id));
@@ -1754,6 +1755,13 @@ async function runWatch(options) {
           }
           if (paused) await removeFromSession(session);
           else if (!earlyApplied) await applyToSession(session, loadedPayload.payload);
+          if (!paused) {
+            const verification = await waitForVerifiedSession(
+              session, target.id, Math.min(options.timeoutMs, 8000),
+              loadedPayload.theme.id, loadedPayload.revision,
+            );
+            if (!verification?.pass) throw new Error("Initial theme verification failed");
+          }
           sessions.set(target.id, session);
           if (earlyScriptId) earlyScripts.set(target.id, earlyScriptId);
           targetFailures.delete(target.id);

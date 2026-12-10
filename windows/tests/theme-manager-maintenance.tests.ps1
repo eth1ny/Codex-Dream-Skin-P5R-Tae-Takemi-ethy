@@ -6,7 +6,7 @@ $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $root 'scripts\common-windows.ps1')
 . (Join-Path $root 'scripts\theme-windows.ps1')
 $fixture = Join-Path ([System.IO.Path]::GetTempPath()) ('dreamskin-manager-maintenance-' + [guid]::NewGuid().ToString('N'))
-$managerPath = Join-Path $fixture 'engine\assets\theme-manager\DreamSkin.ThemeManager.exe'
+$managerPath = Join-Path $fixture 'engine\assets\theme-manager\TakemiDreamSkin.ThemeManager.exe'
 New-Item -ItemType Directory -Path (Split-Path -Parent $managerPath) -Force | Out-Null
 [System.IO.File]::WriteAllText($managerPath, 'isolated process-boundary fixture')
 $script:fixtureProcesses = @()
@@ -26,7 +26,7 @@ function Refuses([scriptblock]$Action, [string]$Name) {
 # execute unchanged; no installed process or user theme is touched.
 function Get-Process {
   param([string]$Name)
-  if ($Name -ne 'DreamSkin.ThemeManager') { throw 'Unexpected process query.' }
+  if ($Name -ne 'TakemiDreamSkin.ThemeManager') { throw 'Unexpected process query.' }
   return $script:fixtureProcesses
 }
 function Stop-Process { throw 'Forced process termination is forbidden.' }
@@ -59,7 +59,7 @@ try {
   Check ($known.CloseRequested -and $known.Waited -and $known.SavedPending -and $known.Disposed) 'Managed manager closes normally and finishes saving before return'
 
   $known = New-ManagerProcess $managerPath
-  $unknown = New-ManagerProcess (Join-Path $fixture 'unknown\DreamSkin.ThemeManager.exe')
+  $unknown = New-ManagerProcess (Join-Path $fixture 'unknown\TakemiDreamSkin.ThemeManager.exe')
   $script:fixtureProcesses = @($known, $unknown)
   Refuses { Stop-DreamSkinThemeManagerProcess -StateRoot $fixture } 'Unknown executable prevents shutdown'
   Check (-not $known.CloseRequested -and -not $unknown.CloseRequested) 'All identities are validated before any window closes'
@@ -105,7 +105,7 @@ public static class DreamSkinMaintenanceMutexProbe {
 '@
   }
   $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  $mutexName = "Local\CodexDreamSkin.$sid.ThemeManager"
+  $mutexName = "Local\TakemiDreamSkin.$sid.ThemeManager"
   $maintenance = Enter-DreamSkinThemeManagerMaintenance
   try {
     Check (-not [DreamSkinMaintenanceMutexProbe]::CanAcquire($mutexName)) 'Maintenance prevents a second thread from starting the manager'

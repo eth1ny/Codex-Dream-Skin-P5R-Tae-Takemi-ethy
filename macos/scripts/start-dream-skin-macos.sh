@@ -26,9 +26,9 @@ record_start_exit() {
   printf '%s exit=%s line=%s\n' "$(/bin/date -u '+%Y-%m-%dT%H:%M:%SZ')" "$code" "$line" \
     >> "$START_ERROR_LOG" 2>/dev/null || true
   write_operation_state failed "$(dreamskin_text apply_unconfirmed)" "${OPERATION_TOKEN:-}" 2>/dev/null || true
-  finish_client_operation "${PORT:-9341}" error "$(dreamskin_text apply_unconfirmed)" \
+  finish_client_operation "${PORT:-9441}" error "$(dreamskin_text apply_unconfirmed)" \
     "$OPERATION_TOKEN" 1500 >/dev/null 2>&1 || true
-  printf 'ChatGPT Dream Skin: start failed at line %s (exit %s). See %s\n' "$line" "$code" "$START_ERROR_LOG" >&2
+  printf 'Takemi Dream Skin: start failed at line %s (exit %s). See %s\n' "$line" "$code" "$START_ERROR_LOG" >&2
 }
 trap 'code=$?; record_start_exit "$code" "$LINENO"' EXIT
 
@@ -44,7 +44,7 @@ cancel_start() {
   exit 20
 }
 
-PORT=9341
+PORT=9441
 PORT_EXPLICIT="false"
 RESTART_EXISTING="false"
 PROMPT_RESTART="false"
@@ -55,6 +55,7 @@ while [ "$#" -gt 0 ]; do
     --restart-existing) RESTART_EXISTING="true"; shift ;;
     --prompt-restart) PROMPT_RESTART="true"; shift ;;
     --foreground-injector) FOREGROUND_INJECTOR="true"; shift ;;
+    --operation-token) OPERATION_TOKEN="${2:-}"; shift 2 ;;
     *) fail "Unknown start argument: $1" ;;
   esac
 done
@@ -63,7 +64,8 @@ case "$PORT" in ''|*[!0-9]*) fail "Invalid port: $PORT" ;; esac
 
 ensure_state_root
 if [ "$FOREGROUND_INJECTOR" != "true" ]; then
-  OPERATION_TOKEN="$(new_operation_token)"
+  [ -n "$OPERATION_TOKEN" ] || OPERATION_TOKEN="$(new_operation_token)"
+  operation_token_is_valid "$OPERATION_TOKEN" || fail "Invalid operation token."
   write_operation_state applying "$(dreamskin_text applying_skin)" "$OPERATION_TOKEN" \
     || fail "Could not publish the apply operation state."
 fi
@@ -98,7 +100,7 @@ on run argv
   set promptText to item 1 of argv
   set okLabel to item 2 of argv
   set cancelLabel to item 3 of argv
-  display dialog promptText buttons {cancelLabel, okLabel} default button okLabel cancel button cancelLabel with title "ChatGPT Dream Skin"
+  display dialog promptText buttons {cancelLabel, okLabel} default button okLabel cancel button cancelLabel with title "Takemi Dream Skin"
 end run
 APPLESCRIPT
     then
@@ -204,5 +206,7 @@ cleanup_verify_output
 mark_state_active || fail "Could not commit the verified active skin state."
 write_operation_state success "$(dreamskin_text skin_applied)" "$OPERATION_TOKEN" \
   || fail "Could not publish the completed apply state."
+finish_client_operation "$PORT" success "$(dreamskin_text skin_applied)" \
+  "$OPERATION_TOKEN" 1500 >/dev/null 2>&1 || true
 OPERATION_FINISHED="true"
-printf 'ChatGPT Dream Skin %s is active on loopback port %s.\n' "$SKIN_VERSION" "$PORT"
+printf 'Takemi Dream Skin %s is active on loopback port %s.\n' "$SKIN_VERSION" "$PORT"

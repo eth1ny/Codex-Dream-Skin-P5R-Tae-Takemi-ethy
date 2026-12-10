@@ -28,11 +28,11 @@ $innoSetupLicensePath = Join-Path $innoLanguageRoot 'Inno-Setup-License.txt'
 $innoChineseLanguageSha256 = '7d544b9bb1d142cfa11f2e5d3cc8abe2e55f8e066c5124e3772675aa236e1278'
 $innoSetupLicenseSha256 = '0c81595601bce47eeef8d865d5da7f9ca2c6a12235b7482b29f5ab23ed02ee5a'
 $publicPresetRoot = Join-Path (Join-Path (Join-Path $repositoryRoot 'macos') 'presets') `
-  'preset-gothic-void-crusade'
-$publicPresetImagePath = Join-Path $publicPresetRoot 'background.jpg'
+  'preset-takemi-default'
+$publicPresetImagePath = Join-Path $publicPresetRoot 'background.webp'
 $publicPresetThemePath = Join-Path $publicPresetRoot 'theme.json'
-$publicPresetImageSha256 = 'b76a7cbe2ff9d923846e931984d243a7ba1f25de8d190b5c6412c809c41aee42'
-$publicPresetThemeSha256 = '8316c6ad29e3b84806358ab4a730c7e063b261e379179b9608cf751c282d66a7'
+$publicPresetImageSha256 = 'a7478a9eab850e4e27ed9523a1e61f592079823b1cc1ab366135c0f5255a0a1f'
+$publicPresetThemeSha256 = '075a15e78f2d0a1c3037736fb24c8ff8d1a687579ec43078a910df1bab279357'
 
 function Read-ReleaseTextFile {
   param([Parameter(Mandatory = $true)][string]$Path)
@@ -139,126 +139,13 @@ function Copy-ZipEntry {
 
 function Write-DreamSkinIcon {
   param([Parameter(Mandatory = $true)][string]$Path)
-  $sizes = @(16, 24, 32, 48, 64, 256)
-  $images = New-Object System.Collections.Generic.List[byte[]]
-
-  foreach ($size in $sizes) {
-    $pixelBytes = $size * $size * 4
-    $maskStride = [int]([Math]::Ceiling($size / 32.0) * 4)
-    $stream = [System.IO.MemoryStream]::new()
-    $writer = [System.IO.BinaryWriter]::new($stream)
-    try {
-      $writer.Write([uint32]40)
-      $writer.Write([int32]$size)
-      $writer.Write([int32]($size * 2))
-      $writer.Write([uint16]1)
-      $writer.Write([uint16]32)
-      $writer.Write([uint32]0)
-      $writer.Write([uint32]$pixelBytes)
-      $writer.Write([int32]3780)
-      $writer.Write([int32]3780)
-      $writer.Write([uint32]0)
-      $writer.Write([uint32]0)
-
-      $alphaRows = New-Object 'byte[][]' $size
-      for ($row = $size - 1; $row -ge 0; $row--) {
-        $alphaRow = New-Object byte[] $size
-        for ($column = 0; $column -lt $size; $column++) {
-          $coverage = 0
-          $darkCoverage = 0
-          $dotCoverage = 0
-          $edgeCoverage = 0
-          foreach ($sampleY in @(0.125, 0.375, 0.625, 0.875)) {
-            foreach ($sampleX in @(0.125, 0.375, 0.625, 0.875)) {
-              # DreamSkin 品牌 mark（与网站 favicon 同源）：白圆角方 +
-              # 墨色对角半区（x+y>=1）+ 青点 + 14% 发丝描边环。
-              $x = ($column + $sampleX) / $size
-              $y = ($row + $sampleY) / $size
-              $dx = [Math]::Max([Math]::Abs($x - 0.5) - 0.16, 0.0)
-              $dy = [Math]::Max([Math]::Abs($y - 0.5) - 0.16, 0.0)
-              $edgeDistance = [Math]::Sqrt($dx * $dx + $dy * $dy)
-              if ($edgeDistance -le 0.285) {
-                $coverage++
-                if (($x + $y) -ge 1.0) { $darkCoverage++ }
-                $ddx = $x - 0.719
-                $ddy = $y - 0.281
-                if (($ddx * $ddx + $ddy * $ddy) -le (0.08 * 0.08)) { $dotCoverage++ }
-                if ($edgeDistance -gt (0.285 - [Math]::Max(0.028, 1.1 / $size))) { $edgeCoverage++ }
-              }
-            }
-          }
-
-          $alpha = [int][Math]::Round(255.0 * $coverage / 16.0)
-          $alphaRow[$column] = [byte]$alpha
-          $darkBlend = $darkCoverage / 16.0
-          $dotBlend = $dotCoverage / 16.0
-          $edgeBlend = 0.14 * ($edgeCoverage / 16.0)
-          $red = 253.0 * (1.0 - $darkBlend) + 23.0 * $darkBlend
-          $green = 253.0 * (1.0 - $darkBlend) + 24.0 * $darkBlend
-          $blue = 252.0 * (1.0 - $darkBlend) + 28.0 * $darkBlend
-          $red = $red * (1.0 - $dotBlend) + 45.0 * $dotBlend
-          $green = $green * (1.0 - $dotBlend) + 225.0 * $dotBlend
-          $blue = $blue * (1.0 - $dotBlend) + 194.0 * $dotBlend
-          $red = [int][Math]::Round($red * (1.0 - $edgeBlend) + 23.0 * $edgeBlend)
-          $green = [int][Math]::Round($green * (1.0 - $edgeBlend) + 24.0 * $edgeBlend)
-          $blue = [int][Math]::Round($blue * (1.0 - $edgeBlend) + 28.0 * $edgeBlend)
-          $writer.Write([byte]$blue)
-          $writer.Write([byte]$green)
-          $writer.Write([byte]$red)
-          $writer.Write([byte]$alpha)
-        }
-        $alphaRows[$row] = $alphaRow
-      }
-
-      for ($row = $size - 1; $row -ge 0; $row--) {
-        $maskRow = New-Object byte[] $maskStride
-        for ($column = 0; $column -lt $size; $column++) {
-          if ($alphaRows[$row][$column] -eq 0) {
-            $byteIndex = [int][Math]::Floor($column / 8.0)
-            $maskRow[$byteIndex] = $maskRow[$byteIndex] -bor (0x80 -shr ($column % 8))
-          }
-        }
-        $writer.Write($maskRow)
-      }
-      $writer.Flush()
-      $images.Add($stream.ToArray())
-    } finally {
-      $writer.Dispose()
-      $stream.Dispose()
-    }
+  $source = Join-Path $windowsRoot 'assets\codex-dream-skin.ico'
+  $bytes = [System.IO.File]::ReadAllBytes($source)
+  if ($bytes.Length -lt 102 -or [BitConverter]::ToUInt16($bytes, 0) -ne 0 -or
+      [BitConverter]::ToUInt16($bytes, 2) -ne 1 -or [BitConverter]::ToUInt16($bytes, 4) -ne 6) {
+    throw 'The reviewed Takemi portrait ICO is missing or invalid.'
   }
-
-  $parent = Split-Path -Parent $Path
-  New-Item -ItemType Directory -Path $parent -Force | Out-Null
-  $iconStream = [System.IO.File]::Open(
-    $Path,
-    [System.IO.FileMode]::Create,
-    [System.IO.FileAccess]::Write,
-    [System.IO.FileShare]::None
-  )
-  $iconWriter = [System.IO.BinaryWriter]::new($iconStream)
-  try {
-    $iconWriter.Write([uint16]0)
-    $iconWriter.Write([uint16]1)
-    $iconWriter.Write([uint16]$sizes.Count)
-    $offset = 6 + (16 * $sizes.Count)
-    for ($index = 0; $index -lt $sizes.Count; $index++) {
-      $dimension = if ($sizes[$index] -eq 256) { 0 } else { $sizes[$index] }
-      $iconWriter.Write([byte]$dimension)
-      $iconWriter.Write([byte]$dimension)
-      $iconWriter.Write([byte]0)
-      $iconWriter.Write([byte]0)
-      $iconWriter.Write([uint16]1)
-      $iconWriter.Write([uint16]32)
-      $iconWriter.Write([uint32]$images[$index].Length)
-      $iconWriter.Write([uint32]$offset)
-      $offset += $images[$index].Length
-    }
-    foreach ($image in $images) { $iconWriter.Write($image) }
-  } finally {
-    $iconWriter.Dispose()
-    $iconStream.Dispose()
-  }
+  [System.IO.File]::WriteAllBytes($Path, $bytes)
 }
 
 $version = (Read-ReleaseTextFile -Path $versionPath).Trim()
@@ -288,8 +175,8 @@ if ($innoSetupLicenseHash -cne $innoSetupLicenseSha256) {
   throw "The pinned Inno Setup license changed. Expected $innoSetupLicenseSha256, found $innoSetupLicenseHash."
 }
 $publicPresetTheme = (Read-ReleaseTextFile -Path $publicPresetThemePath) | ConvertFrom-Json
-if ("$($publicPresetTheme.id)" -cne 'preset-gothic-void-crusade' -or
-  "$($publicPresetTheme.image)" -cne 'background.jpg') {
+if ("$($publicPresetTheme.id)" -cne 'preset-takemi-default' -or
+  "$($publicPresetTheme.image)" -cne 'background.webp') {
   throw 'The public Windows release preset metadata is unexpected.'
 }
 if (-not (Test-Path -LiteralPath $publicPresetImagePath -PathType Leaf)) {
@@ -354,11 +241,21 @@ try {
   New-Item -ItemType Directory -Path $languageRoot | Out-Null
   Copy-ReleaseDirectory -Source (Join-Path $windowsRoot 'assets') -Destination (Join-Path $payloadRoot 'assets')
   Copy-ReleaseDirectory -Source (Join-Path $windowsRoot 'scripts') -Destination (Join-Path $payloadRoot 'scripts')
+  # The manager is a self-contained single-file publish. Exclude stale dev
+  # outputs and the upstream sample wallpaper from the reviewed payload.
+  $stagedAssets = Join-Path $payloadRoot 'assets'
+  $stagedManager = Join-Path $stagedAssets 'theme-manager'
+  foreach ($stale in Get-ChildItem -LiteralPath $stagedManager -File) {
+    if ($stale.Name -cne 'TakemiDreamSkin.ThemeManager.exe') { Remove-Item -LiteralPath $stale.FullName -Force }
+  }
+  $unusedArt = Join-Path $stagedAssets 'dream-reference.jpg'
+  if (Test-Path -LiteralPath $unusedArt) { Remove-Item -LiteralPath $unusedArt -Force }
+
   Copy-ReleaseDirectory -Source $publicPresetRoot `
-    -Destination (Join-Path $payloadRoot 'presets\preset-gothic-void-crusade')
+    -Destination (Join-Path $payloadRoot 'presets\preset-takemi-default')
   Copy-Item -LiteralPath $publicPresetImagePath `
-    -Destination (Join-Path (Join-Path $payloadRoot 'assets') 'dream-reference.jpg') -Force
-  $publicPresetTheme.image = 'dream-reference.jpg'
+    -Destination (Join-Path (Join-Path $payloadRoot 'assets') 'background.webp') -Force
+  $publicPresetTheme.image = 'background.webp'
   [System.IO.File]::WriteAllText(
     (Join-Path (Join-Path $payloadRoot 'assets') 'theme.json'),
     (($publicPresetTheme | ConvertTo-Json -Depth 8) + "`r`n"),
@@ -390,17 +287,19 @@ try {
 
   $expectedPayloadFiles = @(
     'VERSION',
-    'assets\dream-reference.jpg',
+    'assets\background.webp',
     'assets\dream-skin.css',
     'assets\renderer-inject.js',
     'assets\safe-css-policy.json',
     'assets\safe-css-validator.mjs',
     'assets\selectors.json',
     'assets\theme-package-validator.mjs',
+    'assets\theme-preferences.mjs',
+    'assets\appearance-presets.json',
     'assets\theme.json',
     'assets\codex-dream-skin.ico',
-    'presets\preset-gothic-void-crusade\background.jpg',
-    'presets\preset-gothic-void-crusade\theme.json',
+    'presets\preset-takemi-default\background.webp',
+    'presets\preset-takemi-default\theme.json',
     'scripts\apply-community-theme.ps1',
     'scripts\check-update.ps1',
     'scripts\common-windows.ps1',
@@ -413,7 +312,7 @@ try {
     'scripts\start-dream-skin.ps1',
     'scripts\theme-windows.ps1',
     'scripts\tray-dream-skin.ps1',
-    'assets\theme-manager\DreamSkin.ThemeManager.exe',
+    'assets\theme-manager\TakemiDreamSkin.ThemeManager.exe',
     'scripts\validate-safe-css-file.mjs',
     'scripts\verify-dream-skin.ps1',
     'runtime\node\node.exe',
@@ -424,17 +323,17 @@ try {
       throw "Staged installer payload is incomplete: $relative"
     }
   }
-  $stagedPublicImage = Join-Path (Join-Path $payloadRoot 'assets') 'dream-reference.jpg'
+  $stagedPublicImage = Join-Path (Join-Path $payloadRoot 'assets') 'background.webp'
   $stagedPublicImageHash = (Get-FileHash -LiteralPath $stagedPublicImage -Algorithm SHA256).Hash.ToLowerInvariant()
   $stagedPublicThemePath = Join-Path (Join-Path $payloadRoot 'presets') `
-    'preset-gothic-void-crusade\theme.json'
+    'preset-takemi-default\theme.json'
   $stagedPublicThemeHash = (Get-FileHash -LiteralPath $stagedPublicThemePath -Algorithm SHA256).Hash.ToLowerInvariant()
   $stagedPublicTheme = (Read-ReleaseTextFile `
     -Path (Join-Path (Join-Path $payloadRoot 'assets') 'theme.json')) | ConvertFrom-Json
   if ($stagedPublicImageHash -cne $publicPresetImageSha256 -or
     $stagedPublicThemeHash -cne $publicPresetThemeSha256 -or
-    "$($stagedPublicTheme.id)" -cne 'preset-gothic-void-crusade' -or
-    "$($stagedPublicTheme.image)" -cne 'dream-reference.jpg') {
+    "$($stagedPublicTheme.id)" -cne 'preset-takemi-default' -or
+    "$($stagedPublicTheme.image)" -cne 'background.webp') {
     throw 'Staged installer payload did not retain the reviewed public release theme.'
   }
 
@@ -444,11 +343,11 @@ try {
     "/DOutputDir=$OutputDirectory",
     $definitionPath
   )
-  Write-Host "Building CodexDreamSkin-Setup-v$version.exe..."
+  Write-Host "Building TakemiDreamSkin-Setup-v$version.exe..."
   & $compiler @arguments
   if ($LASTEXITCODE -ne 0) { throw "ISCC.exe failed with exit code $LASTEXITCODE." }
 
-  $artifactPath = Join-Path $OutputDirectory "CodexDreamSkin-Setup-v$version.exe"
+  $artifactPath = Join-Path $OutputDirectory "TakemiDreamSkin-Setup-v$version.exe"
   if (-not (Test-Path -LiteralPath $artifactPath -PathType Leaf)) {
     throw "Inno Setup did not create the expected artifact: $artifactPath"
   }

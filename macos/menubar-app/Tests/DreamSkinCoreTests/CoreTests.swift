@@ -52,7 +52,7 @@ final class CoreTests: XCTestCase {
   }
 
   func testStatusSnapshotParsesChineseTheme() throws {
-    let data = Data(#"{"session":"active","operation":"","operationMessage":"","port":9341,"injectorAlive":true,"cdpOk":true,"codexRunning":true,"themeId":"theme-cn","themeName":"中文主题","appliedThemeId":"theme-cn","appliedThemeName":"中文主题"}"#.utf8)
+    let data = Data(#"{"session":"active","operation":"","operationMessage":"","port":9441,"injectorAlive":true,"cdpOk":true,"codexRunning":true,"themeId":"theme-cn","themeName":"中文主题","appliedThemeId":"theme-cn","appliedThemeName":"中文主题"}"#.utf8)
     let snapshot = try XCTUnwrap(StatusSnapshot(jsonData: data))
     XCTAssertEqual(snapshot.session, "active")
     XCTAssertEqual(snapshot.themeID, "theme-cn")
@@ -65,19 +65,19 @@ final class CoreTests: XCTestCase {
 
   func testSavedThemesCollapseOnlyBundledAliasAndKeepCurrentSelection() {
     let themes = [
-      SavedThemeOption(id: "gothic-void-crusade", name: "Gothic Void Crusade"),
-      SavedThemeOption(id: "preset-gothic-void-crusade", name: "Gothic Void Crusade"),
+      SavedThemeOption(id: "takemi-default", name: "P5R · Tae Takemi"),
+      SavedThemeOption(id: "preset-takemi-default", name: "P5R · Tae Takemi"),
       SavedThemeOption(id: "forest", name: "Forest"),
       SavedThemeOption(id: "preset-forest", name: "Forest")
     ]
 
     XCTAssertEqual(
-      Set(deduplicatedSavedThemes(themes, currentThemeID: "preset-gothic-void-crusade").map(\.id)),
-      Set(["preset-gothic-void-crusade", "forest", "preset-forest"])
+      Set(deduplicatedSavedThemes(themes, currentThemeID: "preset-takemi-default").map(\.id)),
+      Set(["preset-takemi-default", "forest", "preset-forest"])
     )
     XCTAssertEqual(
-      Set(deduplicatedSavedThemes(themes, currentThemeID: "gothic-void-crusade").map(\.id)),
-      Set(["gothic-void-crusade", "forest", "preset-forest"])
+      Set(deduplicatedSavedThemes(themes, currentThemeID: "takemi-default").map(\.id)),
+      Set(["takemi-default", "forest", "preset-forest"])
     )
   }
 
@@ -92,7 +92,7 @@ final class CoreTests: XCTestCase {
   func testCommunityApplyRequiresAnExactVisibleBaseline() {
     let ready = StatusSnapshot(
       session: "active",
-      port: 9341,
+      port: 9441,
       injectorAlive: true,
       cdpOK: true,
       codexRunning: true,
@@ -118,7 +118,7 @@ final class CoreTests: XCTestCase {
   }
 
   func testCommunityThemeLinkAcceptsOnlyCanonicalVersionLink() throws {
-    let valid = try XCTUnwrap(URL(string: "dreamskin://apply?version=ver_1234abcd"))
+    let valid = try XCTUnwrap(URL(string: "takemidreamskin://apply?version=ver_1234abcd"))
     XCTAssertEqual(CommunityThemeContract.versionID(from: valid), "ver_1234abcd")
     XCTAssertEqual(
       CommunityThemeContract.metadataURL(for: "ver_1234abcd")?.absoluteString,
@@ -131,15 +131,15 @@ final class CoreTests: XCTestCase {
 
     for source in [
       "https://dreamskin.cc/apply?version=ver_1234abcd",
-      "dreamskin://apply?url=https://example.com/theme.zip",
-      "dreamskin://apply?version=ver_short",
-      "dreamskin://apply?version=ver_1234abcd&extra=1",
-      "dreamskin://apply/path?version=ver_1234abcd",
-      "dreamskin://apply?version=ver_1234abcd#fragment",
-      "dreamskin://user@apply?version=ver_1234abcd",
-      "dreamskin://apply:443?version=ver_1234abcd",
+      "takemidreamskin://apply?url=https://example.com/theme.zip",
+      "takemidreamskin://apply?version=ver_short",
+      "takemidreamskin://apply?version=ver_1234abcd&extra=1",
+      "takemidreamskin://apply/path?version=ver_1234abcd",
+      "takemidreamskin://apply?version=ver_1234abcd#fragment",
+      "takemidreamskin://user@apply?version=ver_1234abcd",
+      "takemidreamskin://apply:443?version=ver_1234abcd",
       "DREAMSKIN://apply?version=ver_1234abcd",
-      "dreamskin://apply?version=ver_1234ABCD"
+      "takemidreamskin://apply?version=ver_1234ABCD"
     ] {
       let url = try XCTUnwrap(URL(string: source), source)
       XCTAssertNil(CommunityThemeContract.versionID(from: url), source)

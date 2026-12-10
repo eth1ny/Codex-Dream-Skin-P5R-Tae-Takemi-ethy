@@ -7,7 +7,7 @@ export LC_CTYPE=C
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 VERSION="$(/usr/bin/tr -d '[:space:]' < "$ROOT/VERSION")"
 RELEASE_DIR="$ROOT/release"
-DMG="$RELEASE_DIR/CodexDreamSkin-v$VERSION.dmg"
+DMG="$RELEASE_DIR/TakemiDreamSkin-v$VERSION.dmg"
 SKIP_TESTS="false"
 
 while [ "$#" -gt 0 ]; do
@@ -32,22 +32,22 @@ cleanup() {
   /bin/rm -rf "$TMP"
 }
 trap cleanup EXIT
-APP="$TMP/Codex Dream Skin.app"
+APP="$TMP/Takemi Dream Skin.app"
 STAGE="$TMP/stage"
 /bin/mkdir -p "$STAGE" "$RELEASE_DIR"
 "$ROOT/scripts/build-menubar-app.sh" --skip-tests --output "$APP"
-/usr/bin/ditto "$APP" "$STAGE/Codex Dream Skin.app"
+/usr/bin/ditto "$APP" "$STAGE/Takemi Dream Skin.app"
 /bin/ln -s /Applications "$STAGE/Applications"
 
 /bin/rm -f "$DMG" "$DMG.sha256"
 LC_ALL=C LANG=C /usr/bin/hdiutil create -quiet -ov -format UDZO \
-  -volname "Codex Dream Skin" -srcfolder "$STAGE" "$DMG"
+  -volname "Takemi Dream Skin" -srcfolder "$STAGE" "$DMG"
 [ -s "$DMG" ] || { printf 'DMG was not created: %s\n' "$DMG" >&2; exit 1; }
 
 MOUNT="$TMP/mount"
 /bin/mkdir -p "$MOUNT"
 /usr/bin/hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG" >/dev/null
-MOUNTED_APP="$MOUNT/Codex Dream Skin.app"
+MOUNTED_APP="$MOUNT/Takemi Dream Skin.app"
 [ -d "$MOUNTED_APP" ] || { printf 'DMG does not contain the app bundle.\n' >&2; exit 1; }
 [ -L "$MOUNT/Applications" ] \
   && [ "$(/usr/bin/readlink "$MOUNT/Applications")" = "/Applications" ] \
@@ -55,8 +55,8 @@ MOUNTED_APP="$MOUNT/Codex Dream Skin.app"
 /usr/bin/codesign --verify --deep --strict "$MOUNTED_APP"
 [ "$(/usr/bin/plutil -extract CFBundleShortVersionString raw -o - "$MOUNTED_APP/Contents/Info.plist")" = "$VERSION" ] \
   || { printf 'Mounted app version does not match VERSION.\n' >&2; exit 1; }
-[ "$(/usr/bin/plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw -o - "$MOUNTED_APP/Contents/Info.plist")" = "dreamskin" ] \
-  || { printf 'Mounted app does not register the dreamskin URL scheme.\n' >&2; exit 1; }
+[ "$(/usr/bin/plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw -o - "$MOUNTED_APP/Contents/Info.plist")" = "takemidreamskin" ] \
+  || { printf 'Mounted app does not register the takemidreamskin URL scheme.\n' >&2; exit 1; }
 [ "$(/usr/bin/tr -d '[:space:]' < "$MOUNTED_APP/Contents/Resources/engine/VERSION")" = "$VERSION" ] \
   || { printf 'Mounted engine version does not match VERSION.\n' >&2; exit 1; }
 [ -f "$MOUNTED_APP/Contents/Resources/LICENSE.txt" ] \
@@ -73,13 +73,20 @@ MOUNTED_ICON_NAME="$(/usr/bin/plutil -extract CFBundleIconFile raw -o - \
 MOUNTED_ICON="$MOUNTED_APP/Contents/Resources/${MOUNTED_ICON_NAME%.icns}.icns"
 [ -s "$MOUNTED_ICON" ] \
   || { printf 'Mounted app icon is missing or empty: %s\n' "$MOUNTED_ICON" >&2; exit 1; }
-[ -f "$MOUNTED_APP/Contents/Resources/engine/presets/preset-gothic-void-crusade/theme.json" ] \
+[ -f "$MOUNTED_APP/Contents/Resources/engine/presets/preset-takemi-default/theme.json" ] \
   || { printf 'Mounted app is missing the public release preset.\n' >&2; exit 1; }
+for preset_file in background.webp theme.css; do
+  [ -s "$MOUNTED_APP/Contents/Resources/engine/presets/preset-takemi-default/$preset_file" ] \
+    || { printf 'Mounted app is missing Takemi preset file: %s\n' "$preset_file" >&2; exit 1; }
+done
 [ ! -e "$MOUNTED_APP/Contents/Resources/engine/presets/preset-arina-hashimoto" ] \
   || { printf 'Mounted app contains a rights-restricted preset.\n' >&2; exit 1; }
 MOUNTED_ENGINE="$MOUNTED_APP/Contents/Resources/engine"
 [ -f "$MOUNTED_ENGINE/assets/selectors.json" ] \
   || { printf 'Mounted app is missing the selector contract.\n' >&2; exit 1; }
+for asset in theme-preferences.mjs appearance-presets.json; do
+  [ -s "$MOUNTED_ENGINE/assets/$asset" ] || { printf 'Mounted app is missing asset: %s\n' "$asset" >&2; exit 1; }
+done
 for runtime_script in apply-community-theme-macos.sh snapshot-active-theme-macos.sh \
   theme-switch-lock-macos.sh localization-macos.sh; do
   [ -x "$MOUNTED_ENGINE/scripts/$runtime_script" ] \

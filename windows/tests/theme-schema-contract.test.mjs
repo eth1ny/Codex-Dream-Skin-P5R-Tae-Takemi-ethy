@@ -8,14 +8,14 @@ import { loadTheme } from "../scripts/injector.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const windowsRoot = path.resolve(here, "..");
-const sourceImage = path.join(windowsRoot, "assets", "dream-reference.jpg");
+const sourceImage = path.join(windowsRoot, "assets", "background.webp");
 
 async function makeTheme(root, schemaVersion, includeSchema = true) {
-  await fs.copyFile(sourceImage, path.join(root, "background.jpg"));
+  await fs.copyFile(sourceImage, path.join(root, "background.webp"));
   const theme = {
     id: "schema-contract-fixture",
     name: "Schema contract fixture",
-    image: "background.jpg",
+    image: "background.webp",
   };
   if (includeSchema) theme.schemaVersion = schemaVersion;
   await fs.writeFile(path.join(root, "theme.json"), `${JSON.stringify(theme, null, 2)}\n`);

@@ -22,13 +22,13 @@ test("injector timestamps and identity remain stable across macOS locales", {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "dreamskin-identity-locale-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const fixtureHome = path.join(root, "home");
-  const stateRoot = path.join(fixtureHome, "Library/Application Support/CodexDreamSkinStudio");
+  const stateRoot = path.join(fixtureHome, "Library/Application Support/TakemiDreamSkin");
   await fs.mkdir(stateRoot, { recursive: true });
   const injector = path.join(root, "inert-injector.mjs");
   // Only this owned inert process is inspected. No CDP connection or app launch.
   await fs.writeFile(injector, 'setInterval(() => {}, 60000); process.stdout.write("ready\\n");\n');
   const node = await fs.realpath(process.execPath);
-  const child = spawn(node, [injector, "--watch", "--port", "9341", "--theme-dir", root], {
+  const child = spawn(node, [injector, "--watch", "--port", "9441", "--theme-dir", root], {
     stdio: ["ignore", "pipe", "pipe"],
   });
   t.after(async () => {
@@ -56,7 +56,7 @@ test("injector timestamps and identity remain stable across macOS locales", {
   });
   assert.equal(new Set(startTimes).size, 1);
   const state = {
-    schemaVersion: 4, session: "active", port: 9341, injectorPid: child.pid,
+    schemaVersion: 4, session: "active", port: 9441, injectorPid: child.pid,
     injectorStartedAt: startTimes[0], nodePath: node, injectorPath: injector,
   };
   async function assertIdentity(record, locale, expected) {

@@ -12,8 +12,8 @@ $payloadRoot = Join-Path $PSScriptRoot 'payload'
 $payloadScripts = Join-Path $payloadRoot 'scripts'
 $commonPath = Join-Path $payloadScripts 'common-windows.ps1'
 $themePath = Join-Path $payloadScripts 'theme-windows.ps1'
-$stateRoot = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'
-$startupShortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'Codex Dream Skin.lnk'
+$stateRoot = Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'
+$startupShortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'Takemi Dream Skin.lnk'
 $managerMaintenance = $null
 
 function Show-DreamSkinBootstrapMessage {
@@ -30,7 +30,7 @@ function Show-DreamSkinBootstrapMessage {
   }
   [void][System.Windows.Forms.MessageBox]::Show(
     $Message,
-    'Codex Dream Skin',
+    'Takemi Dream Skin',
     [System.Windows.Forms.MessageBoxButtons]::OK,
     $icon
   )
@@ -41,11 +41,11 @@ function Wait-DreamSkinCodexClosedForSetup {
     $registered = @(Get-DreamSkinRegisteredCodexInstalls)
     $running = @($registered | Where-Object { (Get-DreamSkinCodexProcesses -Codex $_).Count -gt 0 })
     if ($running.Count -eq 0) { return }
-    if ($Silent) { throw 'Close Codex before installing or updating Codex Dream Skin.' }
+    if ($Silent) { throw 'Close Codex before installing or updating Takemi Dream Skin.' }
     Add-Type -AssemblyName System.Windows.Forms
     $choice = [System.Windows.Forms.MessageBox]::Show(
       'Codex is currently running. Close it, then click Retry to continue setup.',
-      'Codex Dream Skin Setup',
+      'Takemi Dream Skin Setup',
       [System.Windows.Forms.MessageBoxButtons]::RetryCancel,
       [System.Windows.Forms.MessageBoxIcon]::Information
     )
@@ -74,7 +74,7 @@ try {
     $restoreRequired = (Test-Path -LiteralPath $engine.Root -PathType Container) -or
       (Test-Path -LiteralPath (Join-Path $stateRoot 'config.before-dream-skin.toml') -PathType Leaf)
     if ($restoreRequired -and -not (Test-Path -LiteralPath $engine.Restore -PathType Leaf)) {
-      throw 'The installed restore engine is missing. Reinstall Codex Dream Skin, then uninstall again so Codex can be restored safely.'
+      throw 'The installed restore engine is missing. Reinstall Takemi Dream Skin, then uninstall again so Codex can be restored safely.'
     }
     if ($restoreRequired) {
       $restoreParameters = @{
@@ -109,22 +109,24 @@ try {
   } else { '' }
   if ($installedVersion -cmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' -and
     ([version]$installedVersion) -gt ([version]$payloadVersion)) {
-    throw "A newer Codex Dream Skin v$installedVersion is already installed. Download that version or newer instead of downgrading to v$payloadVersion."
+    throw "A newer Takemi Dream Skin v$installedVersion is already installed. Download that version or newer instead of downgrading to v$payloadVersion."
   }
   $backupExists = Test-Path -LiteralPath (Join-Path $stateRoot 'config.before-dream-skin.toml') -PathType Leaf
   $requiredEngineFiles = @(
     'VERSION',
     'assets\codex-dream-skin.ico',
-    'assets\dream-reference.jpg',
+    'assets\background.webp',
     'assets\dream-skin.css',
     'assets\renderer-inject.js',
     'assets\safe-css-policy.json',
     'assets\safe-css-validator.mjs',
     'assets\selectors.json',
     'assets\theme-package-validator.mjs',
+    'assets\theme-preferences.mjs',
+    'assets\appearance-presets.json',
     'assets\theme.json',
-    'presets\preset-gothic-void-crusade\background.jpg',
-    'presets\preset-gothic-void-crusade\theme.json',
+    'presets\preset-takemi-default\background.webp',
+    'presets\preset-takemi-default\theme.json',
     'scripts\apply-community-theme.ps1',
     'scripts\check-update.ps1',
     'scripts\common-windows.ps1',
@@ -136,7 +138,7 @@ try {
     'scripts\restore-dream-skin.ps1',
     'scripts\start-dream-skin.ps1',
     'scripts\theme-windows.ps1',
-    'assets\theme-manager\DreamSkin.ThemeManager.exe',
+    'assets\theme-manager\TakemiDreamSkin.ThemeManager.exe',
     'scripts\tray-dream-skin.ps1',
     'scripts\validate-safe-css-file.mjs',
     'scripts\verify-dream-skin.ps1',

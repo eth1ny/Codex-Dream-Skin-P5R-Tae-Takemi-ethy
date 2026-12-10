@@ -23,11 +23,11 @@ function Resolve-DreamSkinCommunityApplyUri {
   param([Parameter(Mandatory = $true)][string]$Uri)
   $match = [regex]::Match(
     $Uri,
-    '\Adreamskin://apply/?\?version=(ver_[a-z0-9]{8,64})\z',
+    '\Atakemidreamskin://apply/?\?version=(ver_[a-z0-9]{8,64})\z',
     [System.Text.RegularExpressions.RegexOptions]::CultureInvariant
   )
   if (-not $match.Success) {
-    throw 'Only a canonical dreamskin://apply?version=ver_... link is accepted.'
+    throw 'Only a canonical takemidreamskin://apply?version=ver_... link is accepted.'
   }
   $versionId = $match.Groups[1].Value
   if (-not (Test-DreamSkinCommunityVersionId -Value $versionId)) {
@@ -285,11 +285,12 @@ function Get-DreamSkinValidatedImageMetadata {
   }
   $node = Get-DreamSkinNodeRuntime
   $metadataScript = Join-Path $PSScriptRoot 'image-metadata.mjs'
-  $output = @(& $node.Path $metadataScript '--check' ([System.IO.Path]::GetFullPath($Path)) 2>&1)
-  if ($LASTEXITCODE -ne 0) {
+  $result = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+    $metadataScript, '--check', ([System.IO.Path]::GetFullPath($Path))) -DiscardStderr
+  if ($result.ExitCode -ne 0) {
     throw "Image metadata is invalid or exceeds the 16384px / 50MP safety limit: $Path"
   }
-  try { $metadata = ($output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
+  try { $metadata = ($result.Output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
     throw "Image metadata helper returned invalid output: $Path"
   }
   if ($null -eq $metadata -or $null -eq $metadata.width -or $null -eq $metadata.height) {
@@ -335,15 +336,15 @@ function Assert-DreamSkinSafeCssFile {
   if (-not (Test-Path -LiteralPath $validator -PathType Leaf)) {
     throw 'Safe CSS validator is missing from the runtime engine.'
   }
-  $output = @(& $node.Path $validator $fullPath 2>&1)
-  if ($LASTEXITCODE -ne 0) {
-    $detail = ($output -join "`n").Trim()
+  $result = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @($validator, $fullPath)
+  if ($result.ExitCode -ne 0) {
+    $detail = ($result.Output -join "`n").Trim()
     throw $(if ($detail) { $detail } else { 'Theme Safe CSS failed validation.' })
   }
 }
 
 function Get-DreamSkinThemePaths {
-  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'))
+  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'))
   $fullRoot = [System.IO.Path]::GetFullPath($StateRoot)
   return [pscustomobject]@{
     Root = $fullRoot
@@ -467,7 +468,7 @@ function Get-DreamSkinActiveThemeAppearance {
 function Initialize-DreamSkinThemeStore {
   param(
     [Parameter(Mandatory = $true)][string]$SkillRoot,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   foreach ($directory in @($paths.Root, $paths.Active, $paths.Saved, $paths.Images)) {
@@ -483,6 +484,8 @@ function Initialize-DreamSkinThemeStore {
     throw "Bundled theme id must be a safe preset id: $bundledPresetId"
   }
   $activeTheme = Join-Path $paths.Active 'theme.json'
+  $bundledCss = Join-Path $assetRoot 'theme.css'
+  if (Test-Path -LiteralPath $bundledCss -PathType Leaf) { Assert-DreamSkinSafeCssFile -Path $bundledCss }
   Assert-DreamSkinNoReparseComponents -Path $activeTheme
   if (-not (Test-Path -LiteralPath $activeTheme -PathType Leaf)) {
     Ensure-DreamSkinManagedDirectory -Path $paths.Active -Root $paths.Root
@@ -498,11 +501,11 @@ function Initialize-DreamSkinThemeStore {
     Assert-DreamSkinImageFile -Path $imageArchive
     Assert-DreamSkinNoReparseComponents -Path $activeTheme
     Copy-Item -LiteralPath (Join-Path $assetRoot 'theme.json') -Destination $activeTheme -Force
-  }
-  $retiredPresetDirectory = Join-Path $paths.Saved 'preset-romantic-rose'
-  Assert-DreamSkinNoReparseComponents -Path $retiredPresetDirectory
-  if (Test-Path -LiteralPath $retiredPresetDirectory) {
-    Remove-Item -LiteralPath $retiredPresetDirectory -Recurse -Force
+    if (Test-Path -LiteralPath $bundledCss -PathType Leaf) {
+      $activeCss = Join-Path $paths.Active 'theme.css'
+      Assert-DreamSkinNoReparseComponents -Path $activeCss
+      Copy-Item -LiteralPath $bundledCss -Destination $activeCss -Force
+    }
   }
   $presetDirectory = Join-Path $paths.Saved $bundledPresetId
   $presetTheme = Join-Path $presetDirectory 'theme.json'
@@ -518,25 +521,10 @@ function Initialize-DreamSkinThemeStore {
   Assert-DreamSkinImageFile -Path $presetImage
   Assert-DreamSkinNoReparseComponents -Path $presetTheme
   Copy-Item -LiteralPath (Join-Path $assetRoot 'theme.json') -Destination $presetTheme -Force
-  # Bundled Gothic Void Crusade (same pack as macOS presets/).
-  $gothicSource = Join-Path $SkillRoot 'presets\preset-gothic-void-crusade'
-  $gothicDirectory = Join-Path $paths.Saved 'preset-gothic-void-crusade'
-  $gothicTheme = Join-Path $gothicDirectory 'theme.json'
-  $gothicSourceTheme = Join-Path $gothicSource 'theme.json'
-  $gothicSourceImage = Join-Path $gothicSource 'background.jpg'
-  Assert-DreamSkinNoReparseComponents -Path $gothicDirectory
-  Assert-DreamSkinNoReparseComponents -Path $gothicTheme
-  if ((Test-Path -LiteralPath $gothicSourceTheme -PathType Leaf) -and
-    (Test-Path -LiteralPath $gothicSourceImage -PathType Leaf)) {
-    Ensure-DreamSkinManagedDirectory -Path $gothicDirectory -Root $paths.Root
-    $gothicImage = Join-Path $gothicDirectory 'background.jpg'
-    Assert-DreamSkinNoReparseComponents -Path $gothicImage
-    Assert-DreamSkinImageFile -Path $gothicSourceImage
-    Copy-Item -LiteralPath $gothicSourceImage -Destination $gothicImage -Force
-    Assert-DreamSkinNoReparseComponents -Path $gothicImage
-    Assert-DreamSkinImageFile -Path $gothicImage
-    Assert-DreamSkinNoReparseComponents -Path $gothicTheme
-    Copy-Item -LiteralPath $gothicSourceTheme -Destination $gothicTheme -Force
+  if (Test-Path -LiteralPath $bundledCss -PathType Leaf) {
+    $presetCss = Join-Path $presetDirectory 'theme.css'
+    Assert-DreamSkinNoReparseComponents -Path $presetCss
+    Copy-Item -LiteralPath $bundledCss -Destination $presetCss -Force
   }
   # Refresh the staged active copy of official presets too; otherwise metadata
   # staged by an older engine (e.g. pre-#183 appearance "auto") keeps steering
@@ -548,8 +536,6 @@ function Initialize-DreamSkinThemeStore {
     } catch {}
     $refreshSource = $null
     if ($activeId -ceq $bundledPresetId) { $refreshSource = $assetRoot }
-    elseif ($activeId -ceq 'preset-gothic-void-crusade' -and
-      (Test-Path -LiteralPath $gothicSourceTheme -PathType Leaf)) { $refreshSource = $gothicSource }
     if ($null -ne $refreshSource) {
       $sourcePack = Read-DreamSkinTheme -ThemeDirectory $refreshSource
       $sourceJson = Read-DreamSkinUtf8File -Path $sourcePack.ThemePath
@@ -562,6 +548,11 @@ function Initialize-DreamSkinThemeStore {
         Assert-DreamSkinNoReparseComponents -Path $refreshedImage
         Assert-DreamSkinImageFile -Path $refreshedImage
         Copy-Item -LiteralPath $sourcePack.ThemePath -Destination $activeTheme -Force
+      }
+      if (Test-Path -LiteralPath $bundledCss -PathType Leaf) {
+        $activeCss = Join-Path $paths.Active 'theme.css'
+        Assert-DreamSkinNoReparseComponents -Path $activeCss
+        Copy-Item -LiteralPath $bundledCss -Destination $activeCss -Force
       }
     }
   }
@@ -581,7 +572,7 @@ function Set-DreamSkinActiveTheme {
     [AllowNull()][object]$Theme,
     [string]$Name,
     [AllowNull()][string]$SafeCssPath,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $paths.Root -Root $paths.Root
@@ -655,7 +646,7 @@ function Set-DreamSkinActiveTheme {
 function Set-DreamSkinActiveThemeImage {
   param(
     [Parameter(Mandatory = $true)][string]$ImagePath,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   $current = Read-DreamSkinTheme -ThemeDirectory $paths.Active
@@ -677,7 +668,7 @@ function Set-DreamSkinActiveThemeImage {
 function Save-DreamSkinCurrentTheme {
   param(
     [Parameter(Mandatory = $true)][string]$Name,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $trimmed = $Name.Trim()
   if (-not $trimmed -or $trimmed.Length -gt 80 -or $trimmed -match '[\u0000-\u001f]') {
@@ -1292,7 +1283,7 @@ function Test-DreamSkinLegacySuffixRecord {
 
 function New-DreamSkinThemeImportMutex {
   $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-  return [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.ThemeImport")
+  return [System.Threading.Mutex]::new($false, "Local\TakemiDreamSkin.$sid.ThemeImport")
 }
 
 function Assert-DreamSkinThemeReplacementLeafName {
@@ -1748,7 +1739,7 @@ function Invoke-DreamSkinThemeReplacementRecovery {
 function Import-DreamSkinThemeZip {
   param(
     [Parameter(Mandatory = $true)][string]$ArchivePath,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'),
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'),
     [int64]$ExpectedArchiveBytes = -1,
     [AllowNull()][string]$ExpectedArchiveSha256
   )
@@ -1785,13 +1776,14 @@ function Import-DreamSkinThemeZip {
     $validatedRoot = Join-Path $workRoot 'validated'
     Ensure-DreamSkinManagedDirectory -Path $validatedRoot -Root $paths.Root
     $clientVersion = (Read-DreamSkinUtf8File -Path $versionPath).Trim()
-    $packageOutput = @(& $node.Path $packageValidator '--source' $sourceRoot '--stage' $validatedRoot `
-      '--platform' 'windows' '--client-version' $clientVersion 2>&1)
-    if ($LASTEXITCODE -ne 0) {
-      $detail = ($packageOutput -join "`n").Trim()
+    $packageResult = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+      $packageValidator, '--source', $sourceRoot, '--stage', $validatedRoot,
+      '--platform', 'windows', '--client-version', $clientVersion) -SeparateStderr
+    if ($packageResult.ExitCode -ne 0) {
+      $detail = (($packageResult.Output + $packageResult.ErrorOutput) -join "`n").Trim()
       throw $(if ($detail) { $detail } else { 'Theme ZIP failed package validation.' })
     }
-    try { $packageInfo = ($packageOutput -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
+    try { $packageInfo = ($packageResult.Output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
       throw 'Theme package validator returned invalid output.'
     }
     if ($packageInfo.format -notin @('official', 'simple')) {
@@ -1820,8 +1812,9 @@ function Import-DreamSkinThemeZip {
     $requestedId = $sourceIdentity.RequestedId
     $injector = Join-Path $PSScriptRoot 'injector.mjs'
     if ($sourceIdentity.SourceIdIsString) {
-      $payloadCheck = @(& $node.Path $injector '--check-payload' '--theme-dir' $sourceRoot 2>&1)
-      if ($LASTEXITCODE -ne 0) {
+      $payloadCheck = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+        $injector, '--check-payload', '--theme-dir', $sourceRoot)
+      if ($payloadCheck.ExitCode -ne 0) {
         throw 'Theme ZIP failed theme.json or image payload validation.'
       }
     }
@@ -1952,8 +1945,9 @@ function Import-DreamSkinThemeZip {
     # Missing/non-string source IDs cannot pass the injector until the stable
     # fallback ID has been written. This private-stage check remains mandatory
     # and completes before any existing saved theme is moved or replaced.
-    $stagedPayloadCheck = @(& $node.Path $injector '--check-payload' '--theme-dir' $publishStage 2>&1)
-    if ($LASTEXITCODE -ne 0) { throw 'Imported theme failed final payload validation.' }
+    $stagedPayloadCheck = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+      $injector, '--check-payload', '--theme-dir', $publishStage)
+    if ($stagedPayloadCheck.ExitCode -ne 0) { throw 'Imported theme failed final payload validation.' }
 
     $destination = Join-Path $paths.Saved $id
     $backup = $null
@@ -2140,7 +2134,7 @@ function Import-DreamSkinThemeZip {
 
 function Get-DreamSkinSavedThemes {
   param(
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'),
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'),
     [switch]$SkipImageMetadata
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
@@ -2175,7 +2169,7 @@ function Get-DreamSkinSavedThemes {
 function Use-DreamSkinSavedTheme {
   param(
     [Parameter(Mandatory = $true)][string]$ThemeDirectory,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $paths.Root -Root $paths.Root
@@ -2196,7 +2190,7 @@ function Use-DreamSkinSavedTheme {
 function Set-DreamSkinPaused {
   param(
     [Parameter(Mandatory = $true)][bool]$Paused,
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $paths.Root -Root $paths.Root
@@ -2211,12 +2205,12 @@ function Set-DreamSkinPaused {
 }
 
 function Test-DreamSkinPaused {
-  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'))
+  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'))
   return (Test-Path -LiteralPath (Get-DreamSkinThemePaths -StateRoot $StateRoot).PauseFile -PathType Leaf)
 }
 
 function Get-DreamSkinLiveSessionContext {
-  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'))
+  param([string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'))
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   $state = $null
   try { $state = Read-DreamSkinState -Path $paths.State } catch { $state = $null }
@@ -2292,7 +2286,7 @@ function Show-DreamSkinOperationUi {
 # Writing only the pause file leaves CSS in the renderer until the watcher polls.
 function Invoke-DreamSkinLiveRemove {
   param(
-    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'),
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'TakemiDreamSkin'),
     [int]$TimeoutMs = 8000,
     [string]$PauseNoSessionMessage = '没有可连接的活动会话；已记录暂停，当前窗口可能仍显示皮肤。',
     [string]$PauseSucceededMessage = '皮肤已暂停',

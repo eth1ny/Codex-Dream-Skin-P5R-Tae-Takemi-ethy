@@ -12,23 +12,23 @@ import {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const windowsRoot = path.resolve(here, "..");
-const featured = await fs.readFile(path.join(windowsRoot, "assets", "dream-reference.jpg"));
+const featured = await fs.readFile(path.join(windowsRoot, "assets", "background.webp"));
 const helper = path.join(windowsRoot, "scripts", "image-metadata.mjs");
 
-assert.deepEqual(readImageMetadata(featured, ".jpg"), {
-  width: 2560,
-  height: 1440,
-  ratio: 2560 / 1440,
-  wide: true,
-  aspect: "wide",
+assert.deepEqual(readImageMetadata(featured, ".webp"), {
+  width: 1448,
+  height: 1086,
+  ratio: 1448 / 1086,
+  wide: false,
+  aspect: "landscape",
   taskMode: "ambient",
 });
 
-const cli = spawnSync(process.execPath, [helper, "--check", path.join(windowsRoot, "assets", "dream-reference.jpg")], {
+const cli = spawnSync(process.execPath, [helper, "--check", path.join(windowsRoot, "assets", "background.webp")], {
   encoding: "utf8",
 });
 assert.equal(cli.status, 0);
-assert.deepEqual(JSON.parse(cli.stdout), readImageMetadata(featured, ".jpg"));
+assert.deepEqual(JSON.parse(cli.stdout), readImageMetadata(featured, ".webp"));
 
 assert.deepEqual(classifyImageDimensions({ width: 800, height: 1200 }), {
   width: 800,

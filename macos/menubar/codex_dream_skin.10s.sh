@@ -26,7 +26,7 @@ swiftbar_attribute_path_safe() {
   return 0
 }
 
-ENGINE="${CODEX_DREAM_SKIN_ENGINE:-$HOME/.codex/codex-dream-skin-studio}"
+ENGINE="${CODEX_DREAM_SKIN_ENGINE:-$HOME/.codex/takemi-dream-skin}"
 if [ ! -d "$ENGINE/scripts" ]; then
   HERE="$(cd "$(dirname "$0")" && pwd -P)"
   [ -d "$HERE/../scripts" ] && ENGINE="$(cd "$HERE/.." && pwd -P)"
@@ -49,7 +49,7 @@ SWITCH="$SCRIPTS/switch-theme-macos.sh"
 LOAD_IMG="$SCRIPTS/load-image-theme-macos.sh"
 [ -x "$APPLY" ] || APPLY="$START"
 
-STATE_ROOT="$HOME/Library/Application Support/CodexDreamSkinStudio"
+STATE_ROOT="$HOME/Library/Application Support/TakemiDreamSkin"
 THEMES_ROOT="$STATE_ROOT/themes"
 IMAGES_DIR="$STATE_ROOT/images"
 /bin/mkdir -p "$THEMES_ROOT" "$IMAGES_DIR" 2>/dev/null

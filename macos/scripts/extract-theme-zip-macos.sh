@@ -14,7 +14,7 @@ EXTRACT_ROOT=""
 PROBE_COUNT_FILE=""
 
 fail_extract() {
-  printf 'ChatGPT Dream Skin: %s\n' "$*" >&2
+  printf 'Takemi Dream Skin: %s\n' "$*" >&2
   exit 1
 }
 

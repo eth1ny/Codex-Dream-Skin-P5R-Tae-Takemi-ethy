@@ -32,12 +32,12 @@ fi
 /usr/bin/grep -F -q 'private import snapshot no longer matches the approved package byte count' \
   "$TMP/bytes-output"
 
-STATE_ROOT="$TMP/home/Library/Application Support/CodexDreamSkinStudio"
+STATE_ROOT="$TMP/home/Library/Application Support/TakemiDreamSkin"
 [ -z "$(/usr/bin/find "$STATE_ROOT" -maxdepth 1 -name '.theme-import-work.*' -print -quit 2>/dev/null)" ]
 
 PROJECT_ROOT="$(cd "$ROOT/.." && pwd -P)"
 FALLBACK_HOME="$TMP/fallback-home"
-FALLBACK_STATE_ROOT="$FALLBACK_HOME/Library/Application Support/CodexDreamSkinStudio"
+FALLBACK_STATE_ROOT="$FALLBACK_HOME/Library/Application Support/TakemiDreamSkin"
 
 make_fallback_archive() {
   local source_dir="$1"

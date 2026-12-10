@@ -16,13 +16,13 @@ function Assert-CommunityValueRejected {
   if (-not $rejected) { throw "Community theme contract unexpectedly accepted $Label." }
 }
 
-$validUri = 'dreamskin://apply?version=ver_1234abcd'
+$validUri = 'takemidreamskin://apply?version=ver_1234abcd'
 $versionId = Resolve-DreamSkinCommunityApplyUri -Uri $validUri
 if ($versionId -cne 'ver_1234abcd' -or
   -not (Test-DreamSkinCommunityVersionId -Value $versionId)) {
   throw 'The canonical community theme link did not resolve its version id.'
 }
-$normalizedUri = 'dreamskin://apply/?version=ver_1234abcd'
+$normalizedUri = 'takemidreamskin://apply/?version=ver_1234abcd'
 $normalizedVersionId = Resolve-DreamSkinCommunityApplyUri -Uri $normalizedUri
 if ($normalizedVersionId -cne 'ver_1234abcd') {
   throw 'The browser-normalized community theme link did not resolve its version id.'
@@ -34,19 +34,20 @@ if ($endpoints.MetadataUri -cne 'https://api.dreamskin.cc/v1/themes/ver_1234abcd
 }
 
 foreach ($invalidUri in @(
+  'dreamskin://apply?version=ver_1234abcd',
   'https://dreamskin.cc/apply?version=ver_1234abcd',
-  'dreamskin://apply?url=https://example.com/theme.zip',
-  'dreamskin://apply?version=ver_short',
-  'dreamskin://apply?version=ver_1234abcd&extra=1',
-  'dreamskin://apply/?version=ver_1234abcd&extra=1',
-  'dreamskin://apply//?version=ver_1234abcd',
-  'dreamskin://apply/path?version=ver_1234abcd',
-  'dreamskin://apply?version=ver_1234abcd#fragment',
-  'dreamskin://user@apply?version=ver_1234abcd',
-  'dreamskin://apply:443?version=ver_1234abcd',
+  'takemidreamskin://apply?url=https://example.com/theme.zip',
+  'takemidreamskin://apply?version=ver_short',
+  'takemidreamskin://apply?version=ver_1234abcd&extra=1',
+  'takemidreamskin://apply/?version=ver_1234abcd&extra=1',
+  'takemidreamskin://apply//?version=ver_1234abcd',
+  'takemidreamskin://apply/path?version=ver_1234abcd',
+  'takemidreamskin://apply?version=ver_1234abcd#fragment',
+  'takemidreamskin://user@apply?version=ver_1234abcd',
+  'takemidreamskin://apply:443?version=ver_1234abcd',
   'DREAMSKIN://apply?version=ver_1234abcd',
-  'dreamskin://apply?version=ver_1234ABCD',
-  'dreamskin://apply?version=ver_1234abcd%26url%3Dhttps%3A%2F%2Fevil.example'
+  'takemidreamskin://apply?version=ver_1234ABCD',
+  'takemidreamskin://apply?version=ver_1234abcd%26url%3Dhttps%3A%2F%2Fevil.example'
 )) {
   Assert-CommunityValueRejected -Label $invalidUri -Action {
     Resolve-DreamSkinCommunityApplyUri -Uri $invalidUri
@@ -270,7 +271,7 @@ foreach ($requiredSafety in @(
   '$request.AllowAutoRedirect = $false',
   "'Accept-Encoding'] = 'identity'",
   '[System.Windows.Forms.MessageBoxDefaultButton]::Button2',
-  'Local\CodexDreamSkin.$sid.CommunityApply',
+  'Local\TakemiDreamSkin.$sid.CommunityApply',
   "('.community-apply-' + [guid]::NewGuid().ToString('N'))",
   '$written -gt $Metadata.PackageBytes',
   'Get-FileHash -LiteralPath $ArchivePath -Algorithm SHA256',

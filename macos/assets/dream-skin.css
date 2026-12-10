@@ -1,5 +1,5 @@
 /* Canonical cross-platform skin. Run tools/sync-runtime-assets.mjs after editing. */
-@layer dreamskin-accessibility, dreamskin-community;
+@layer dreamskin-accessibility, dreamskin-appearance, dreamskin-takemi, dreamskin-community;
 
 :root[data-dream-skin="active"] {
   color-scheme: dark !important;
@@ -31,36 +31,36 @@
   --ds-art-position: var(--dream-art-position, var(--dream-skin-art-position, var(--ds-focus-x) var(--ds-focus-y)));
   --ds-safe-side: left;
   --ds-hero-scrim: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .90)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .76)) 50%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .18)) 84%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .90)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .56)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .36)) 48%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .12)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .56)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .36)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
   --ds-task-fade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .10)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .18)) 32%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .76)) 68%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, 1)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 32%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 68%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, 1)) 100%);
   --ds-task-full-veil: linear-gradient(
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .10)),
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .10)));
-  --ds-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .40));
-  --ds-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .26));
-  --ds-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .16));
-  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .46));
-  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .70));
-  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .28));
-  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .44));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)));
+  --ds-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40));
+  --ds-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .26));
+  --ds-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .16));
+  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46));
+  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .70));
+  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28));
+  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .44));
   --ds-immersive-composer-solid: color-mix(in srgb,
     rgb(var(--ds-panel-2-rgb)) 88%,
     rgb(var(--ds-muted-rgb)) 12%);
   --ds-immersive-line: rgb(var(--ds-muted-rgb) / .42);
-  --ds-task-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .82));
-  --ds-task-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .74));
-  --ds-task-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .60));
+  --ds-task-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .82));
+  --ds-task-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .74));
+  --ds-task-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .60));
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"] {
@@ -81,34 +81,34 @@ html[data-dream-skin="active"][data-dream-shell="light"] {
   --ds-highlight-rgb: var(--ds-secondary-rgb);
   --ds-on-accent: rgb(var(--ds-panel-rgb) / 1);
   --ds-hero-scrim: linear-gradient(90deg,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .96)) 0%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .82)) 50%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .20)) 84%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .96)) 0%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .82)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .20)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .68)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .40)) 48%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .12)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
   --ds-task-fade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .08)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .22)) 34%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .78)) 70%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, 1)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .08)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .22)) 34%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .78)) 70%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, 1)) 100%);
   --ds-task-full-veil: linear-gradient(
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .10)),
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .10)));
-  --ds-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .44));
-  --ds-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .28));
-  --ds-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .14));
-  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .48));
-  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .72));
-  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .34));
-  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .46));
-  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .74));
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .10)),
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .10)));
+  --ds-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .44));
+  --ds-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28));
+  --ds-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .14));
+  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .48));
+  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72));
+  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .34));
+  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46));
+  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .74));
   --ds-immersive-line: rgb(var(--ds-accent-rgb) / .24);
-  --ds-task-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .86));
-  --ds-task-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .78));
-  --ds-task-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .66));
+  --ds-task-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .86));
+  --ds-task-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .78));
+  --ds-task-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .66));
 }
 
 /* Native token surfaces (dropdown/popover) resolve from Codex's own
@@ -139,72 +139,72 @@ html[data-dream-skin="active"]:is([data-dream-art-safe="right"], [data-dream-art
   --ds-safe-side: right;
   --ds-art-position: 0% var(--ds-focus-y);
   --ds-hero-scrim: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .90)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .76)) 50%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .18)) 84%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .90)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .56)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .36)) 48%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .12)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .56)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .36)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="right"], [data-dream-art-safe-area="right"]) {
   --ds-hero-scrim: linear-gradient(270deg,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .96)) 0%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .82)) 50%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .20)) 84%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .96)) 0%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .82)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .20)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .68)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .40)) 48%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .12)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"]) {
   --ds-safe-side: center;
   --ds-hero-scrim: linear-gradient(90deg,
     transparent 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .68)) 25%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .78)) 50%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .68)) 75%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 25%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .78)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 75%,
     transparent 100%);
   --ds-task-shade: radial-gradient(ellipse at center,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .48)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .30)) 52%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .10)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .48)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .30)) 52%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 100%);
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"]) {
   --ds-hero-scrim: linear-gradient(90deg,
     transparent 0%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .72)) 25%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .88)) 50%,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .72)) 75%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72)) 25%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .88)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72)) 75%,
     transparent 100%);
   --ds-task-shade: radial-gradient(ellipse at center,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .58)) 0%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .34)) 52%,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .10)) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .58)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)) 52%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 100%);
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="none"], [data-dream-art-safe-area="none"]) {
   --ds-safe-side: none;
   --ds-hero-scrim: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .34)),
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .20)));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .20)));
   --ds-task-shade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .28)),
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .14)));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .28)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .14)));
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="none"], [data-dream-art-safe-area="none"]) {
   --ds-hero-scrim: linear-gradient(180deg,
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .46)),
-    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .28)));
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46)),
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28)));
   --ds-task-shade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .34)),
-    rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .16)));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .16)));
 }
 
 html[data-dream-skin="active"] body {
@@ -238,6 +238,13 @@ html[data-dream-skin="active"] aside.app-shell-left-panel .sidebar-navigation {
   background: transparent !important;
 }
 
+/* Newer macOS shells paint a native window backdrop above the body wallpaper.
+   Clear its paint only; keep the native stacking, geometry and hit testing. */
+html[data-dream-skin="active"] .macos-window-backdrop,
+html[data-dream-skin="active"] [data-app-shell-surface-backing] {
+  background: transparent !important;
+}
+
 html[data-dream-skin="active"] aside.app-shell-left-panel button,
 html[data-dream-skin="active"] aside.app-shell-left-panel a {
   color: var(--ds-text) !important;
@@ -260,7 +267,7 @@ html[data-dream-skin="active"] aside.app-shell-left-panel svg:not([style^="color
   color: rgb(var(--ds-muted-rgb) / .96) !important;
 }
 
-html[data-dream-skin="active"] aside.app-shell-left-panel button:hover,
+html[data-dream-skin="active"] aside.app-shell-left-panel button:not([data-interactive-row-button]):hover,
 html[data-dream-skin="active"] aside.app-shell-left-panel a:hover {
   background: rgb(var(--ds-accent-rgb) / .09) !important;
   color: var(--ds-text) !important;
@@ -288,7 +295,7 @@ html[data-dream-skin="active"] aside.app-shell-left-panel button[aria-label^="�
 }
 
 html[data-dream-skin="active"] aside.app-shell-left-panel [class~="bg-token-list-hover-background"],
-html[data-dream-skin="active"] aside.app-shell-left-panel [aria-current="page"] {
+html[data-dream-skin="active"] aside.app-shell-left-panel [aria-current="page"]:not([data-interactive-row-button]) {
   background: rgb(var(--ds-accent-rgb) / .12) !important;
   border: 1px solid rgb(var(--ds-accent-rgb) / .22) !important;
   box-shadow: 0 4px 16px rgb(var(--ds-bg-rgb) / .12) !important;
@@ -354,26 +361,24 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) body {
-  background-image: var(--dream-skin-art) !important;
-  background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-image: var(--ds-window-scrim), var(--dream-skin-art) !important;
+  background-position: center, var(--ds-art-position) !important;
+  background-size: 100% 100%, cover !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) body {
-  background-image: var(--dream-skin-art) !important;
-  background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-image: var(--ds-window-scrim), var(--dream-skin-art) !important;
+  background-position: center, var(--ds-art-position) !important;
+  background-size: 100% 100%, cover !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-sidebar),
-    var(--ds-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -387,10 +392,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-edge),
-    var(--ds-immersive-mid) 64%,
-    var(--ds-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -403,9 +405,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-task-immersive-sidebar),
-    var(--ds-task-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -421,10 +421,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) {
-  background: linear-gradient(90deg,
-    var(--ds-task-immersive-edge),
-    var(--ds-task-immersive-mid) 64%,
-    var(--ds-task-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -447,7 +444,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
@@ -455,7 +452,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"], [data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) [class*="_markdown"] {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) {
   color: var(--ds-text) !important;
   text-shadow:
     0 1px 2px rgb(var(--ds-bg-rgb) / .82),
@@ -463,7 +460,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"], [data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) [class*="_markdown"] {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) {
   text-shadow:
     0 1px 2px rgb(var(--ds-panel-rgb) / .92),
     0 0 10px rgb(var(--ds-panel-rgb) / .72);
@@ -490,7 +487,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="off"], [data-dream-art-
   content: none;
 }
 
-html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > :not(header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])) {
+html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > :not(header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])) {
   position: relative;
   z-index: 1;
 }
@@ -541,7 +538,7 @@ html[data-dream-skin="active"][data-dream-shell="light"] [role="main"]:has([data
   text-shadow: none;
 }
 
-html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   /* Preserve Codex's native fixed header geometry and side-panel controls. */
   background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .90)) !important;
   border-bottom: 1px solid var(--ds-line) !important;
@@ -550,7 +547,7 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
 
 /* Decorative chrome lives on the native shell; no injected positioning host is needed. */
 html[data-dream-skin="active"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::before {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::before {
   content: none;
   position: absolute;
   left: 22px;
@@ -568,7 +565,7 @@ html[data-dream-skin="active"]
 }
 
 html[data-dream-skin="active"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::after {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::after {
   content: none;
   position: absolute;
   right: 84px;
@@ -601,9 +598,9 @@ html[data-dream-skin="active"]
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::before,
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::before,
 html[data-dream-skin="active"][data-dream-shell="light"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::after {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::after {
   text-shadow: none;
 }
 
@@ -1049,18 +1046,16 @@ html[data-dream-skin="active"][data-dream-art-wide="true"]:not(:has(main:is(.mai
 /* A wide image can carry the home screen too. The native hero remains live,
    but the artwork is painted once on the window instead of repeated in a card. */
 html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) body {
-  background-image: var(--dream-skin-art) !important;
-  background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-image: var(--ds-window-scrim), var(--dream-skin-art) !important;
+  background-position: center, var(--ds-art-position) !important;
+  background-size: 100% 100%, cover !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-sidebar),
-    var(--ds-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -1073,17 +1068,14 @@ html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-sur
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"]) {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-edge),
-    var(--ds-immersive-mid) 64%,
-    var(--ds-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
@@ -1091,7 +1083,7 @@ html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   color: var(--ds-text) !important;
   text-shadow:
     0 1px 2px rgb(var(--ds-bg-rgb) / .86),
@@ -1099,7 +1091,7 @@ html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) svg {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) svg {
   color: rgb(var(--ds-muted-rgb) / .96) !important;
   filter: drop-shadow(0 1px 2px rgb(var(--ds-bg-rgb) / .72));
 }
@@ -1230,8 +1222,8 @@ html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerL
   color: currentColor !important;
 }
 
-html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"]) button:hover,
-html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) button:not([class~="bg-token-foreground"]):hover {
+html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"]) button:not(:where([class~="group/composer-attachment"] > .bg-neutral-solid.text-neutral-solid)):hover,
+html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) button:not([class~="bg-token-foreground"]):not(:where([class~="group/composer-attachment"] > .bg-neutral-solid.text-neutral-solid)):hover {
   color: var(--ds-text) !important;
   background: rgb(var(--ds-accent-rgb) / .10) !important;
 }
@@ -1250,6 +1242,11 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
   [class~="pointer-events-none"][class~="-bottom-1"][class~="h-7"][class~="bg-gradient-to-t"][class~="from-surface"][class~="to-transparent"] {
   background: transparent !important;
   background-image: none !important;
+}
+
+html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][data-ds-part="message"]
+  [data-wide-markdown-block-kind="image"] {
+  max-width: 100%;
 }
 
 /* Native wide blocks escape the prose column with negative inline margins.
@@ -1316,11 +1313,6 @@ html[data-dream-skin="active"] .thread-scroll-container
     0 8px 22px rgb(var(--ds-bg-rgb) / .16),
     inset 0 1px rgb(var(--ds-text-rgb) / .12) !important;
   backdrop-filter: blur(18px) saturate(120%) brightness(102%) !important;
-}
-
-html[data-dream-skin="active"] .thread-scroll-container
-  [data-local-conversation-item-target-ids] :is(p, pre, code, samp, kbd, span) {
-  opacity: 1 !important;
 }
 
 /* Search routes ship an opaque sticky band and input surface. Keep the
@@ -1478,7 +1470,10 @@ html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][
   box-sizing: border-box;
   min-width: 0;
   padding: 16px;
-  border: 1px solid rgb(var(--ds-text-rgb) / .36);
+  border: 1px solid rgb(var(--ds-muted-rgb) / .12);
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .44));
+  box-shadow: 0 8px 24px rgb(var(--ds-bg-rgb) / .10);
+  backdrop-filter: blur(7px) saturate(105%);
 }
 
 @media (max-width: 1120px) {
@@ -1518,6 +1513,11 @@ html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][
       animation-iteration-count: 1 !important;
     }
   }
+
+  html[data-dream-skin="active"] [class~="group/composer-attachment"]
+    > button.bg-neutral-solid.text-neutral-solid {
+    color: var(--color-text-neutral-solid) !important;
+  }
 }
 
 /* Codex 26.930 footer paint layers. Keep the native footer/composer geometry
@@ -1529,43 +1529,56 @@ html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-
   background: transparent !important;
 }
 
-/* The 26.930 titlebar sits outside main. Continue the same scrim across its
-   native slots, whose widths already follow sidebar resize/collapse. */
+/* Paint wide wallpaper and its scrim once, in viewport coordinates. Sidebar,
+   main and the out-of-main native titlebar reveal this same layer, so resize
+   and full-bleed routes cannot restart or double the translucent overlay. */
 html[data-dream-skin="active"][data-dream-art-wide="true"] {
-  --ds-titlebar-edge: var(--ds-immersive-edge);
-  --ds-titlebar-mid: var(--ds-immersive-mid);
-  --ds-titlebar-far: var(--ds-immersive-far);
-  --ds-titlebar-sidebar: var(--ds-immersive-sidebar);
+  --ds-window-scrim: linear-gradient(90deg in oklab,
+    var(--ds-window-sidebar), var(--ds-window-edge) 30%,
+    var(--ds-window-mid) 76%, var(--ds-window-far));
+  --ds-window-edge: var(--ds-immersive-edge);
+  --ds-window-mid: var(--ds-immersive-mid);
+  --ds-window-far: var(--ds-immersive-far);
+  --ds-window-sidebar: var(--ds-immersive-sidebar);
 }
 html[data-dream-skin="active"][data-dream-art-wide="true"]:is([data-dream-task-mode="ambient"], [data-dream-task-mode="banner"]):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) {
-  --ds-titlebar-edge: var(--ds-task-immersive-edge);
-  --ds-titlebar-mid: var(--ds-task-immersive-mid);
-  --ds-titlebar-far: var(--ds-task-immersive-far);
-  --ds-titlebar-sidebar: var(--ds-task-immersive-sidebar);
+  --ds-window-edge: var(--ds-task-immersive-edge);
+  --ds-window-mid: var(--ds-task-immersive-mid);
+  --ds-window-far: var(--ds-task-immersive-far);
+  --ds-window-sidebar: var(--ds-task-immersive-sidebar);
 }
-html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
-  [data-app-shell-titlebar="true"] [data-app-shell-main-titlebar="true"] {
-  anchor-name: --ds-titlebar-main;
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
 }
-html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
-  [data-app-shell-titlebar="true"]::after {
-  content: "";
-  position: fixed;
-  position-anchor: --ds-titlebar-main;
-  /* Electron drag regions ignore pointer-events. Do not inherit `drag` from
-     the native header or this decorative layer steals real mouse clicks. */
-  -webkit-app-region: initial;
-  left: anchor(left);
-  width: anchor-size(width);
-  top: var(--app-shell-root-banner-height, 0px);
-  height: var(--app-shell-titlebar-height, var(--height-toolbar));
-  background: linear-gradient(90deg, var(--ds-titlebar-edge), var(--ds-titlebar-mid) 64%, var(--ds-titlebar-far));
-  pointer-events: none;
-  z-index: -1;
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"]::after {
+  content: none;
 }
-html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
-  [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
-  background: linear-gradient(90deg, var(--ds-titlebar-sidebar), var(--ds-titlebar-edge)) !important;
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"]::after {
+  content: none;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) [data-app-shell-titlebar="true"]::after {
+  content: none;
 }
 
 /* Resolved background alpha follows user preference, author alpha, then 70%.
@@ -1607,6 +1620,9 @@ html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] [data-ds-part=
 }
 html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
   [data-ds-part="composer"] [class*="_ComposerLayoutBody_"],
+/* Work 26.1201 drops the underscore class alias; use its semantic body. */
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
+  [data-ds-part="composer"] [data-composer-body],
 html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
   [data-ds-part="composer"] [data-ds-part="composer-toolbar"] {
   background: transparent !important;
@@ -1653,6 +1669,7 @@ html[data-dream-skin="active"][data-dream-upload-alpha="true"]
   --color-text-tertiary: var(--ds-text);
 }
 html[data-dream-skin="active"] [data-ds-part="sidebar"] nav {
+  --color-text-emphasis: var(--ds-text);
   --color-text: var(--ds-text);
   --color-text-secondary: var(--ds-muted);
   --color-text-tertiary: var(--ds-muted);
@@ -1701,11 +1718,28 @@ html[data-dream-skin="active"][data-dream-upload-alpha="true"]
   --color-text-secondary: var(--ds-text);
   --color-text-tertiary: var(--ds-text);
 }
-/* These three native popup families can overlap conversation text. Blur the
+/* These native popup families can overlap conversation text. Blur the
    backdrop of the painted popup, retaining the uploaded background alpha. */
 html[data-dream-skin="active"][data-dream-upload-alpha="true"]
-  :is([role="menu"], [data-ds-part="dialog"], [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area])) {
+  :is([role="menu"], [data-ds-part="dialog"], [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="presentation"].pointer-events-auto.w-fit.max-w-full.overflow-hidden.rounded-lg.bg-surface-elevated-secondary) {
   backdrop-filter: blur(24px) !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  [data-selected-text-annotation-editor] [data-browser-comment-editor-surface]
+  > .pointer-events-auto.isolate.bg-surface-elevated-secondary {
+  background-color: rgb(var(--ds-panel-2-rgb)) !important;
+}
+@layer dreamskin-community {
+  html[data-dream-skin="active"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]) {
+    backdrop-filter: none !important;
+  }
+}
+html[data-dream-skin="active"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: var(--ds-community-dialog-backdrop-filter, none) !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: var(--ds-community-dialog-backdrop-filter, blur(24px)) !important;
 }
 html[data-dream-skin="active"] [data-markdown-copy="code-block"] > [data-markdown-copy="exclude"] {
   background: transparent !important;
@@ -1772,4 +1806,2028 @@ html[data-dream-skin="active"] [role="dialog"] [data-testid="image-preview-dismi
 }
 html[data-dream-skin="active"] [role="dialog"]:has([data-testid="image-preview-dismiss-area"] table) [data-testid="image-preview-dismiss-area"] [class~="bg-inherit"] {
   background: transparent !important;
+}
+
+html[data-dream-skin="active"][data-dream-appearance~="sidebar"] [data-ds-part="sidebar"] {
+  --ds-user-surface-alpha: var(--ds-sidebar-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="message"] [data-ds-part="message"] {
+  --ds-user-surface-alpha: var(--ds-message-alpha);
+  --ds-upload-panel-alpha: var(--ds-message-alpha);
+  --color-background-other-user-message: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha));
+}
+html[data-dream-skin="active"][data-dream-appearance~="messageFocused"] [data-ds-part="message"]:is(:hover, :focus-within) {
+  --ds-user-surface-alpha: var(--ds-message-focused-alpha);
+  --ds-upload-panel-alpha: var(--ds-message-focused-alpha);
+  --color-background-other-user-message: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha));
+}
+html[data-dream-skin="active"][data-dream-appearance~="composer"] [data-ds-part="composer"] {
+  --ds-user-surface-alpha: var(--ds-composer-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="composerFocused"] [data-ds-part="composer"]:focus-within {
+  --ds-user-surface-alpha: var(--ds-composer-focused-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="menu-alpha"]
+  :is([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+    [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area])) {
+  --ds-user-surface-alpha: var(--ds-menu-override-alpha);
+}
+@layer dreamskin-community {
+  html[data-dream-skin="active"]:where([data-dream-appearance~="sidebar"]) [data-ds-part="sidebar"] {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-sidebar-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="message"]) [data-ds-part="message"] {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="messageFocused"]) [data-ds-part="message"]:where(:hover, :focus-within) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="message"])
+    :where(.thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:where([data-ds-part="message"] *)) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="messageFocused"])
+    :where(.thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:where([data-ds-part="message"] *)):where(:hover, :focus-within) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="composer"], [data-dream-appearance~="composer-color"]) [data-ds-part="composer"] {
+    background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="composerFocused"]) [data-ds-part="composer"]:where(:focus-within) {
+    background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="menu-alpha"])
+    :where([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning]) {
+    background-color: rgb(var(--ds-panel-rgb) / var(--ds-menu-override-alpha)) !important;
+  }
+}
+html[data-dream-skin="active"]:is([data-dream-appearance~="composer"], [data-dream-appearance~="composer-color"])
+  :is([data-composer-home-utility-bar-position="above"], :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+  background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+}
+html[data-dream-skin="active"][data-dream-appearance~="composerFocused"]
+  :is([data-codex-composer-root]:focus-within [data-composer-home-utility-bar-position="above"],
+    [role="main"]:has([data-testid="home-icon"]):has([data-ds-part="composer"]:focus-within) :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+  background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha)) !important;
+}
+
+@layer dreamskin-appearance {
+  html[data-dream-skin="active"][data-dream-appearance~="text"]
+    :is(body, [data-ds-part="sidebar"], [data-ds-part="main"], [data-ds-part="header"],
+      [data-ds-part="message"], [data-ds-part="composer"], [data-ds-part="dialog"], [role="menu"]) {
+    color: var(--ds-text) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="muted"]
+    :is([data-ds-part="sidebar"], [data-ds-part="main"])
+    :is(time[datetime], .text-secondary, .text-tertiary, .text-codex-description):not(:is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) *) {
+    color: var(--ds-muted) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    body:has([data-ds-part="main"], [data-ds-part="home"]) {
+    background-image: linear-gradient(var(--ds-wallpaper-overlay), var(--ds-wallpaper-overlay)), var(--dream-skin-art) !important;
+    background-position: center, var(--ds-art-position) !important;
+    background-size: 100% 100%, cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed, fixed !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    :is([data-ds-part="main"], [data-ds-part="home"], [data-ds-part="header"],
+      [data-app-shell-titlebar], [data-app-shell-main-titlebar], [data-app-shell-header-slot="start"], [data-app-navigation-rail]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    :is([data-ds-part="main"], [data-ds-part="home"])::before,
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    [data-ds-part="header"]::after {
+    content: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-color"] [data-ds-part="composer"] {
+    background-color: rgb(var(--ds-composer-override-color) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-color"][data-dream-appearance~="composerFocused"]
+    [data-ds-part="composer"]:focus-within {
+    background-color: rgb(var(--ds-composer-override-color) / var(--ds-composer-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-blur"]
+    :is([data-ds-part="composer"], [data-composer-home-utility-bar-position="above"], :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-frost"] [data-ds-part="composer"] {
+    position: relative;
+    isolation: isolate;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-frost"] [data-ds-part="composer"]::before {
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    backdrop-filter: var(--ds-composer-override-blur) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"] {
+    --ds-composer-frost-tint: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha)));
+    background-image: linear-gradient(var(--ds-composer-frost-tint), var(--ds-composer-frost-tint)),
+      linear-gradient(var(--ds-wallpaper-overlay), var(--ds-wallpaper-overlay)), var(--dream-skin-art) !important;
+    background-position: center, center, var(--ds-art-position) !important;
+    background-size: 100% 100%, 100% 100%, cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed, fixed, fixed !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"][data-dream-appearance~="composerFocused"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"]:focus-within {
+    --ds-composer-frost-tint: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha));
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"]::before {
+    background: inherit;
+    clip-path: border-box;
+    filter: var(--ds-composer-override-blur);
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-color"]
+    :is([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning]) {
+    background-color: rgb(var(--ds-menu-override-color, var(--ds-panel-rgb)) / var(--ds-menu-override-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-alpha"] [data-ds-part="dialog"] {
+    --ds-user-surface-alpha: var(--ds-menu-override-alpha);
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"]
+    :where([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning],
+      [data-ds-part="dialog"][popover] > [data-anchor-positioning]) {
+    backdrop-filter: var(--ds-menu-override-blur) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]),
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"] [role="dialog"].unified-search-dialog {
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"]:is([data-dream-appearance~="menu-color"], [data-dream-appearance~="menu-alpha"])
+    [role="dialog"].unified-search-dialog {
+    background: transparent !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="caret"] [data-ds-part="composer"]
+    :is(textarea, input, [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]) {
+    caret-color: var(--ds-caret-color) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="message-clear"]:not([data-dream-appearance~="messageFocused"])
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]),
+  html[data-dream-skin="active"][data-dream-appearance~="message-clear"]
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:hover, :focus-within),
+  html[data-dream-skin="active"][data-dream-appearance~="message-focused-clear"]
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):is(:hover, :focus-within) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="border"]
+    :is([data-ds-part="sidebar"], [data-ds-part="main"], [data-ds-part="header"], [data-ds-part="composer"], [data-ds-part="message"], [role="menu"], [data-ds-part="dialog"]) {
+    border-color: var(--ds-line) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="border"] {
+    --ds-immersive-line: var(--ds-line);
+  }
+}
+html[data-dream-skin="active"][data-dream-appearance~="text"]
+  :is([data-markdown-copy="code-block"], :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) :is(a[href], code)) {
+  --ds-text: var(--ds-base-text);
+  --color-text: var(--ds-base-text);
+  --color-text-primary: var(--ds-base-text);
+  --color-token-text-primary: var(--ds-base-text);
+}
+html[data-dream-skin="active"][data-dream-appearance~="muted"]
+  :is([data-markdown-copy="code-block"], :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) :is(a[href], code)) {
+  --ds-muted: var(--ds-base-muted);
+  --color-text-secondary: var(--ds-base-muted);
+  --color-text-tertiary: var(--ds-base-muted);
+}
+
+/* Built-in Takemi visual layer. Canonical source for both platforms. */
+@layer dreamskin-community {
+html[data-takemi-theme="true"] {
+  /* Shared P5R surface primitives. Keep visual tuning here so overlays,
+     reading panels and platform installers do not drift independently. */
+  --takemi-surface-bg: rgba(8, 8, 11, .94);
+  --takemi-surface-bg-soft: rgb(7 7 10 / var(--takemi-message-alpha, .79));
+  --takemi-surface-border: rgba(255, 255, 255, .92);
+  --takemi-surface-accent: #e90019;
+  --takemi-surface-radius: 4px 16px 4px 14px;
+  --takemi-surface-shadow: 7px 9px 0 rgba(0, 0, 0, .72), 0 16px 34px rgba(0, 0, 0, .34);
+}
+
+html[data-takemi-theme="true"] body {
+  /* Explicit alpha preserves the 1.5.18 baseline while still allowing the
+     1.5.20 per-theme transparency preference to override it. */
+  background-color: rgba(7, 7, 8, 1) !important;
+  background-image: none !important;
+}
+
+html[data-takemi-theme="true"] main[data-ds-part="main"] {
+  position: relative !important;
+  background-color: rgba(7, 7, 8, 1) !important;
+  background-image: linear-gradient(rgba(5, 5, 7, .21), rgba(5, 5, 7, .21)), var(--dream-skin-art) !important;
+  background-position: center center, var(--dream-art-focus-x, 42%) var(--dream-art-focus-y, 34%) !important;
+  background-size: 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border-color: rgba(236, 18, 37, .64) !important;
+  box-shadow: none !important;
+  isolation: isolate !important;
+}
+
+html[data-takemi-theme="true"] main[data-ds-part="main"]::before {
+  content: none !important;
+}
+
+/* Dream Skin's task overlay also paints the artwork. Suppress that paint so
+   the responsive main surface above is the only full-size bitmap. */
+html[data-takemi-theme="true"][data-dream-skin="active"]
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"]))::before {
+  content: none !important;
+  background-image: none !important;
+}
+
+/* Codex home adds its own cropped wallpaper card above the composer. */
+html[data-takemi-theme="true"] [class~="group/home-takeover"][data-placement="above-composer"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-takemi-theme="true"] [class~="group/home-takeover"][data-placement="above-composer"]::before {
+  content: none !important;
+}
+
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"] {
+  background-color: rgba(6, 6, 9, .68) !important;
+  background-image:
+    linear-gradient(154deg,
+      transparent 0 15%,
+      rgba(255, 20, 39, .82) 15% 18%,
+      rgba(119, 0, 19, .76) 18% 25%,
+      transparent 25% 100%),
+    linear-gradient(27deg,
+      transparent 0 47%,
+      rgba(203, 0, 31, .48) 47% 58%,
+      transparent 58% 100%),
+    linear-gradient(145deg,
+      transparent 0 67%,
+      rgba(255, 33, 51, .58) 67% 70%,
+      rgba(103, 0, 18, .44) 70% 76%,
+      transparent 76% 100%),
+    radial-gradient(ellipse 108% 50% at 86% 8%, rgba(219, 8, 35, .36), transparent 68%),
+    radial-gradient(ellipse 92% 60% at 9% 88%, rgba(130, 3, 27, .30), transparent 75%),
+    linear-gradient(116deg, rgba(19, 7, 12, .88), rgba(7, 7, 11, .76)) !important;
+  background-position: right top !important;
+  background-size: calc(100% - 52px) 100% !important;
+  background-repeat: no-repeat !important;
+  border-right: 2px solid rgba(236, 18, 37, .9) !important;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, .23) !important;
+  backdrop-filter: blur(7px) saturate(112%) !important;
+}
+
+/* The collapsed sidebar is a 52px icon rail. Keep the decorative panel fully
+   inside the expandable portion; nothing remains on the rail when closed. */
+html[data-takemi-theme="true"]
+  [data-app-shell-frame][data-app-shell-sidebar-open="false"] aside[data-ds-part="sidebar"] {
+  background-image: none !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"]::after {
+  background: transparent !important;
+}
+
+html[data-takemi-theme="true"] [data-ds-part="thread"] {
+  background: transparent !important;
+}
+
+/* The ellipsis-menu utility routes (Projects, Sites, Code Review and GPT) use
+   two stable 26.924+ shells. Keep those full-page shells transparent so the
+   portrait remains sharp; Settings-style veils belong to content groups below,
+   not to the route itself. */
+html[data-takemi-theme="true"]
+  :is([data-app-shell-focus-area] > .bg-surface, [data-app-shell-pane-frame]) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Code Review also nests native full-size surfaces inside its pane frame. */
+html[data-takemi-theme="true"]
+  [data-app-shell-pane-frame] .bg-surface {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Projects uses presentation divs rather than table/list semantics. Treat the
+   stable header + rows wrapper as one Settings-style option panel. Sites has a
+   separate tabpanel empty state, while Code Review owns leaf sections. */
+html[data-takemi-theme="true"]
+  :is(
+    [data-app-shell-focus-area] > .bg-surface
+      div:has(> [data-projects-header="true"]):has(> [data-projects-rows="true"]),
+    [data-app-shell-pane-frame] section:not(:has(section))
+  ) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .78) !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 17px 4px 14px !important;
+  box-shadow: 5px 7px 20px rgba(0, 0, 0, .22) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+
+/* Keep the Sites canvas clear and strengthen only the central empty-state card. */
+html[data-takemi-theme="true"]
+  [data-app-shell-focus-area] > .bg-surface [role="tabpanel"] > div >
+  div:has(> div > .text-lg + .text-sm) {
+  box-sizing: border-box !important;
+  padding: 22px 26px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .82) !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 17px 4px 14px !important;
+  box-shadow: 5px 7px 20px rgba(0, 0, 0, .26) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+
+html[data-takemi-theme="true"]
+  :is([data-app-shell-focus-area] > .bg-surface, [data-app-shell-pane-frame])
+  :is(.text-secondary, .text-tertiary) {
+  color: rgba(255, 255, 255, .82) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75) !important;
+}
+
+html[data-takemi-theme="true"] main[data-ds-part="main"] > header[data-ds-part="header"] {
+  background: rgba(6, 6, 9, .54) !important;
+  border-bottom: 1px solid rgba(236, 18, 37, .56) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Codex 26.930 moved the native titlebar outside main. Preserve the same
+   translucent black/red edge without covering Windows application-menu chrome. */
+html[data-takemi-theme="true"]
+  [data-app-shell-titlebar="true"]:not([data-app-shell-application-menu-bar="true"]) {
+  background: rgba(6, 6, 9, .54) !important;
+  border-bottom: 1px solid rgba(236, 18, 37, .56) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-takemi-theme="true"]
+  [data-app-shell-titlebar="true"]:not([data-app-shell-application-menu-bar="true"])
+  [data-app-shell-header-slot="start"] {
+  background: linear-gradient(90deg, rgba(6, 6, 9, .68), rgba(118, 5, 22, .4)) !important;
+}
+
+html[data-takemi-theme="true"] [data-ds-part="composer"] {
+  background: rgba(7, 7, 10, .72) !important;
+  backdrop-filter: blur(8px) saturate(112%) !important;
+}
+
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-row],
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-project-row] {
+  position: relative !important;
+  margin: 2px 6px 2px 2px !important;
+  width: calc(100% - 8px) !important;
+  background: rgba(7, 7, 10, .48) !important;
+  border-left: 3px solid rgba(236, 18, 37, .72) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .28) !important;
+  border-radius: 3px 14px 14px 3px !important;
+  box-shadow: 3px 4px 9px rgba(0, 0, 0, .18) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-row]::before,
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-project-row]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 5px;
+  background: #f20d28;
+  transform: skewY(-24deg);
+  pointer-events: none;
+}
+
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-row]:hover,
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-project-row]:hover {
+  background: rgba(119, 5, 20, .72) !important;
+  border-bottom-color: rgba(255, 255, 255, .72) !important;
+}
+
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-selected="true"] {
+  background: linear-gradient(110deg, rgba(237, 12, 38, .96), rgba(139, 4, 22, .92)) !important;
+  border-left-color: #fff !important;
+  border-bottom-color: #fff !important;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, .25) !important;
+}
+
+html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-selected="true"]::before {
+  background: #fff !important;
+}
+
+/* Keep the secondary CTA readable in conditional low-usage sidebar cards.
+   The app renders these actions as adjacent full-width pills inside a live
+   status section; scoping to that structure also survives locale changes. */
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"]
+  section[role="status"][aria-live="polite"]
+  div[class~="pointer-events-auto"][class~="gap-2"] > button + button {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: rgba(101, 7, 21, .88) !important;
+  border: 1px solid rgba(237, 0, 25, .78) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 2px 8px rgba(0, 0, 0, .2) !important;
+  opacity: 1 !important;
+  backdrop-filter: blur(8px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease !important;
+}
+
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"]
+  section[role="status"][aria-live="polite"]
+  div[class~="pointer-events-auto"][class~="gap-2"] > button + button:hover:not(:disabled) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: #e90019 !important;
+  border-color: #fff !important;
+  box-shadow: 0 0 0 1px #050506, 0 0 0 2px rgba(255, 255, 255, .78), 0 4px 10px rgba(0, 0, 0, .28) !important;
+}
+
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"]
+  section[role="status"][aria-live="polite"]
+  div[class~="pointer-events-auto"][class~="gap-2"] > button + button:focus-visible:not(:disabled) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: #b90019 !important;
+  border-color: #fff !important;
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(233, 0, 25, .68) !important;
+}
+
+html[data-takemi-theme="true"] aside[data-ds-part="sidebar"]
+  section[role="status"][aria-live="polite"]
+  div[class~="pointer-events-auto"][class~="gap-2"] > button + button:disabled {
+  color: rgba(255, 255, 255, .56) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .56) !important;
+  background: rgba(46, 46, 50, .9) !important;
+  border-color: rgba(255, 255, 255, .24) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+
+/* The narrow choice ribbons on the new-chat screen. Keep the original
+   buttons and their click/dismiss behavior; only paint the P5R silhouette. */
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode]) {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 49px !important;
+  padding: 8px 24px 8px 22px !important;
+  margin: 3px 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  text-align: left !important;
+  font-weight: 800 !important;
+  letter-spacing: .015em !important;
+  transition: transform .16s ease !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode])::before,
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode])::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 0, 96% 0, 100% 18%, 99% 80%, 96% 100%, 3% 100%, 0 80%, 2% 67%, 0 50%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode])::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(100deg, #ed0019 0 12px, #fff 12px 100%) !important;
+  filter: drop-shadow(4px 5px 0 #000) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode])::after {
+  inset: 4px 4px 4px 5px !important;
+  z-index: -1 !important;
+  background: rgba(0, 0, 0, .94) !important;
+  transition: background .16s ease !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode]) > span {
+  position: relative !important;
+  z-index: 1 !important;
+  color: #fff !important;
+  text-align: left !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode]) > span * {
+  color: inherit !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  :is(button[data-dismissible]:not(.absolute), div[data-dismissible][data-composer-mode]) > span:first-child {
+  filter: grayscale(1) brightness(0) invert(1) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  button[data-dismissible]:not(.absolute):is(:hover, :focus-visible),
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  .relative:has(> button.absolute[data-dismissible]:is(:hover, :focus-visible)) > div[data-dismissible][data-composer-mode] {
+  transform: translateX(5px) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  button[data-dismissible]:not(.absolute):is(:hover, :focus-visible)::after,
+html[data-takemi-theme="true"] main[data-ds-part="main"] .group\/home-suggestions
+  .relative:has(> button.absolute[data-dismissible]:is(:hover, :focus-visible)) > div[data-dismissible][data-composer-mode]::after {
+  background: #db0018 !important;
+}
+
+/* Scheduled-task suggestion cards use the broad dialogue-frame treatment. */
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 114px !important;
+  padding: 20px 25px 22px 27px !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transition: transform .16s ease !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button::before,
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 15%, 5% 0, 92% 0, 98% 9%, 100% 72%, 94% 100%, 11% 100%, 7% 89%, 0 89%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(112deg, #e90019 0 17px, #fff 17px 100%) !important;
+  filter: drop-shadow(6px 7px 0 #000) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button::after {
+  inset: 5px 6px 5px 6px !important;
+  z-index: -1 !important;
+  background: rgba(0, 0, 0, .94) !important;
+  transition: background .16s ease !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button > span {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button > span:first-child {
+  filter: grayscale(1) brightness(0) invert(1) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button > span:last-child > span:first-child {
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-shadow: 2px 2px 0 #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button > span:last-child > span:last-child {
+  color: rgba(255, 255, 255, .86) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button:is(:hover, :focus-visible) {
+  transform: translate(-3px, -3px) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [data-automation-card] > button:is(:hover, :focus-visible)::after {
+  background: #cb0017 !important;
+}
+
+/* Match the large editable dialogue box without clipping its popovers. */
+html[data-takemi-theme="true"] [data-ds-part="composer"] {
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="composer"]::before,
+html[data-takemi-theme="true"] [data-ds-part="composer"]::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 13%, 2% 0, 94% 0, 100% 11%, 100% 82%, 98% 100%, 6% 100%, 4% 89%, 0 89%) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="composer"]::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(105deg, #ed0019 0 15px, #fff 15px 100%) !important;
+  filter: drop-shadow(5px 6px 0 #000) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="composer"]::after {
+  inset: 4px !important;
+  z-index: -1 !important;
+  background: rgb(var(--ds-composer-override-color, 0 0 0) / var(--takemi-composer-alpha, .95)) !important;
+  backdrop-filter: var(--ds-composer-override-blur, none) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="composer"] > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="composer"] :is([data-composer-body], [data-composer-footer-responsive], [data-composer-utility-rail], [class*="_ComposerLayoutBody_"], [class*="_ComposerLayoutFooter_"]) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* A deliberately oversized headline bubble on the new-chat screen. */
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline]) {
+  position: relative !important;
+  isolation: isolate !important;
+  padding: 13px 31px 16px !important;
+  transform: rotate(-2deg) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline])::before,
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline])::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 15%, 7% 0, 94% 0, 100% 28%, 95% 100%, 12% 100%, 7% 82%, 0 87%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline])::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(106deg, #e80019 0 22%, #fff 22% 100%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline])::after {
+  inset: 5px !important;
+  z-index: -1 !important;
+  background: #080808 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [role="main"] div.relative.inline-block:has(> h1 [data-headline]) h1 {
+  color: #fff !important;
+  font-size: clamp(27px, 3.3vw, 43px) !important;
+  line-height: 1.12 !important;
+  font-weight: 950 !important;
+  letter-spacing: -.055em !important;
+  text-shadow: 3px 3px 0 #c70019 !important;
+}
+
+/* The task-page headline carries its subtitle in one broad dialogue panel. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div {
+  position: relative !important;
+  isolation: isolate !important;
+  min-width: min(510px, 82vw) !important;
+  padding: 11px 30px 15px !important;
+  transform: rotate(-1.5deg) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div::before,
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 11%, 5% 0, 91% 0, 100% 18%, 97% 82%, 88% 100%, 8% 100%, 4% 86%, 0 87%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(108deg, #e90019 0 16%, #fff 16% 100%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div::after {
+  inset: 5px !important;
+  z-index: -1 !important;
+  background: #080808 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div h1 {
+  color: #fff !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  font-weight: 950 !important;
+  letter-spacing: -.04em !important;
+  text-shadow: 3px 3px 0 #bc0017 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([data-automation-card]) span[role="img"][aria-label="🕗"] + div p {
+  color: rgba(255, 255, 255, .9) !important;
+  font-weight: 650 !important;
+}
+
+/* Customization pages keep the portrait visible through a readable glass pane. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) div.group:has(.text-codex-description) {
+  background: rgba(8, 9, 12, .62) !important;
+  border: 1px solid rgba(255, 255, 255, .23) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .22) !important;
+  backdrop-filter: blur(8px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(115%) !important;
+  padding: 10px 12px !important;
+  transition: background .18s ease, border-color .18s ease !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) div.group:has(.text-codex-description):hover {
+  background: rgba(18, 18, 22, .78) !important;
+  border-color: rgba(237, 0, 25, .84) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) div.group:has(.text-codex-description) .text-codex-description {
+  color: rgba(255, 255, 255, .88) !important;
+  text-shadow: 0 1px 3px #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) h2 {
+  width: fit-content !important;
+  padding: 5px 14px !important;
+  color: #fff !important;
+  background: rgba(3, 3, 5, .59) !important;
+  border-left: 4px solid #ed0019 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  text-shadow: 1px 2px 0 #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) [data-page-subtitle] > div {
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 3px 13px !important;
+  color: #fff !important;
+  background: rgba(8, 9, 12, .61) !important;
+  border-left: 4px solid #e90019 !important;
+  border-radius: 2px 11px 11px 2px !important;
+  backdrop-filter: blur(8px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(115%) !important;
+  text-shadow: 0 1px 3px #000 !important;
+  transform: none !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg) h1.heading-lg {
+  width: fit-content !important;
+  min-height: 0 !important;
+  padding: 8px 28px 9px !important;
+  color: #fff !important;
+  background: #e90019 !important;
+  border: 3px solid #fff !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 92% 0, 100% 28%, 94% 100%, 0 100%, 5% 52%) !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+  font-weight: 950 !important;
+  letter-spacing: -.04em !important;
+  text-shadow: 3px 3px 0 #000 !important;
+  transform: rotate(-2deg) !important;
+}
+
+/* Codex home: put the entire editable question in one Persona-style panel. */
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"]::before,
+html[data-takemi-theme="true"] [data-ds-part="home-hero"]::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] > :is([class~="group/title"], div:has(> h1[aria-hidden][inert])) {
+  position: relative !important;
+  isolation: isolate !important;
+  display: inline-block !important;
+  max-width: 100% !important;
+  padding: 13px 27px 17px 32px !important;
+  color: #fff !important;
+  font-size: clamp(25px, 3vw, 40px) !important;
+  font-weight: 950 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.055em !important;
+  text-align: center !important;
+  text-shadow: 3px 3px 0 #bd0018 !important;
+  white-space: normal !important;
+  transform: rotate(-1.7deg) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] > :is([class~="group/title"], div:has(> h1[aria-hidden][inert]))::before,
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] > :is([class~="group/title"], div:has(> h1[aria-hidden][inert]))::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  clip-path: polygon(0 16%, 6% 0, 94% 0, 100% 25%, 96% 100%, 12% 100%, 7% 83%, 0 87%) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] > :is([class~="group/title"], div:has(> h1[aria-hidden][inert]))::before {
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(106deg, #ea001c 0 18%, #fff 18% 100%) !important;
+  filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, .8)) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] > :is([class~="group/title"], div:has(> h1[aria-hidden][inert]))::after {
+  inset: 5px !important;
+  z-index: -1 !important;
+  background: rgba(4, 4, 6, .93) !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] button[data-slot="popover-trigger"] {
+  display: inline !important;
+  padding: 0 3px !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-shadow: inherit !important;
+  text-decoration: underline !important;
+  text-decoration-color: #f00023 !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 5px !important;
+  vertical-align: baseline !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] button[data-slot="popover-trigger"]::before,
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] button[data-slot="popover-trigger"]::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="home-hero"] button[data-slot="popover-trigger"]:is(:hover, :focus-visible) {
+  background: rgba(219, 0, 28, .72) !important;
+  text-decoration-color: #fff !important;
+  outline: 2px solid #fff !important;
+  outline-offset: 3px !important;
+}
+
+/* Keep the native switch in the header's layout. A fixed descendant uses
+   the viewport when the upstream header no longer has a filter. */
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  > :has(> :is([class~="@container/home-mode-toggle"], .home-mode-toggle)) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  :is([class~="@container/home-mode-toggle"], .home-mode-toggle) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  transform: translateX(2px) !important;
+}
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  :is([class~="@container/home-mode-toggle"], .home-mode-toggle) > div {
+  width: 224px !important;
+  max-width: 100% !important;
+  flex: 0 1 224px !important;
+}
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  :is([class~="@container/home-mode-toggle"], .home-mode-toggle)::before,
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  :is([class~="@container/home-mode-toggle"], .home-mode-toggle)::after {
+  content: none !important;
+}
+html[data-takemi-theme="true"] header[data-app-shell-titlebar="true"]
+  :is([class~="@container/home-mode-toggle"], .home-mode-toggle)
+  [role="group"]:has(> button[aria-pressed]:nth-of-type(2)):not(:has(> button[aria-pressed]:nth-of-type(3))),
+html[data-takemi-theme="true"] [data-takemi-home-mode-switch="true"] {
+  position: relative !important;
+  inset: auto !important;
+  width: 224px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 45 !important;
+}
+
+/* Floating UI primitives. Current Codex tooltips, including the expanded
+   sidebar history card, expose role="tooltip" in both compact and interactive
+   variants. Styling the semantic surface keeps this language-independent. */
+html[data-takemi-theme="true"]
+  :is([data-ds-part="tooltip"], [role="tooltip"]) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: var(--takemi-surface-bg) !important;
+  border: 2px solid var(--takemi-surface-border) !important;
+  border-left: 5px solid var(--takemi-surface-accent) !important;
+  border-radius: var(--takemi-surface-radius) !important;
+  box-shadow: var(--takemi-surface-shadow) !important;
+  backdrop-filter: blur(4px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(108%) !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="tooltip"], [role="tooltip"]) :is(svg, [class*="text-"]) {
+  color: inherit !important;
+}
+
+/* Interactive recommendation tooltips contain a real primary action. Its
+   native white surface must not inherit the tooltip's white foreground. */
+html[data-takemi-theme="true"]
+  :is([data-ds-part="tooltip"], [role="tooltip"])
+  button:is(.bg-primary-solid, [data-color="primary"][data-variant="solid"]) {
+  color: #fff !important;
+  background: #e90019 !important;
+  border-color: rgba(255, 255, 255, .82) !important;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, .58) !important;
+}
+
+html[data-takemi-theme="true"]
+  :is([data-ds-part="tooltip"], [role="tooltip"])
+  button:is(.bg-primary-solid, [data-color="primary"][data-variant="solid"]):is(:hover, :focus-visible) {
+  color: #070708 !important;
+  background: #fff !important;
+  outline-color: #e90019 !important;
+}
+
+/* Radix menus share one surface contract. Component-specific rules below only
+   describe layout or selection differences, so profile, context and model
+   menus retain their native behavior without duplicating the visual shell. */
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content]) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: var(--takemi-surface-bg) !important;
+  border: 2px solid var(--takemi-surface-border) !important;
+  border-left: 5px solid var(--takemi-surface-accent) !important;
+  border-radius: var(--takemi-surface-radius) !important;
+  box-shadow: var(--takemi-surface-shadow) !important;
+  backdrop-filter: blur(6px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(112%) !important;
+  padding: 6px !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content])
+  :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+  color: #fff !important;
+  background: transparent !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 2px 9px 9px 2px !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content])
+  :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])
+  :is(:hover, :focus, :focus-visible, [data-highlighted]) {
+  color: #fff !important;
+  background: rgba(222, 0, 29, .66) !important;
+  border-left-color: #fff !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content])
+  :is([role="menuitemcheckbox"], [role="menuitemradio"])[aria-checked="true"] {
+  background: rgba(156, 0, 24, .48) !important;
+  border-left-color: var(--takemi-surface-accent) !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content])
+  :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])
+  :is([aria-disabled="true"], [data-disabled]) {
+  color: rgba(255, 255, 255, .44) !important;
+  background: transparent !important;
+  border-left-color: transparent !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content]) [role="separator"] {
+  background: rgba(255, 255, 255, .28) !important;
+  border-color: transparent !important;
+}
+html[data-takemi-theme="true"]
+  :is([data-ds-part="menu"], [data-radix-menu-content]) svg {
+  color: currentColor !important;
+}
+
+/* Shared confirmation/modal surface. Connector prompts and recommendation
+   permission choices use the same semantic dialog contract. */
+html[data-takemi-theme="true"] [data-ds-part="dialog"] {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: rgba(8, 8, 11, .96) !important;
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: var(--takemi-surface-radius) !important;
+  box-shadow: var(--takemi-surface-shadow) !important;
+  backdrop-filter: blur(8px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
+}
+
+/* Native anchor positioning must not acquire a containing block from blur. */
+html[data-takemi-theme="true"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-takemi-theme="true"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: blur(8px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
+}
+
+html[data-takemi-theme="true"] [data-ds-part="dialog"]
+  button:is(.bg-primary-solid, [data-color="primary"][data-variant="solid"]) {
+  color: #fff !important;
+  background: #e90019 !important;
+  border-color: rgba(255, 255, 255, .82) !important;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, .64) !important;
+}
+
+html[data-takemi-theme="true"] [data-ds-part="dialog"]
+  button:is(.bg-primary-solid, [data-color="primary"][data-variant="solid"]):is(:hover, :focus-visible) {
+  color: #070708 !important;
+  background: #fff !important;
+  outline-color: #e90019 !important;
+}
+
+/* Compact conversation metadata shares the same opaque reading surface. */
+html[data-takemi-theme="true"]
+  :is(
+    [data-ds-part="duration"],
+    .thread-scroll-container [data-content-search-turn-key]
+      .text-size-chat.text-secondary > button[aria-expanded]:not([aria-labelledby])
+  ) {
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  margin-top: 5px !important;
+  padding: 3px 10px 3px 9px !important;
+  color: rgba(255, 255, 255, .9) !important;
+  background: rgba(8, 8, 11, .88) !important;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  border-left: 4px solid #e90019 !important;
+  border-radius: 3px 10px 3px 8px !important;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, .28) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8) !important;
+}
+
+html[data-takemi-theme="true"]
+  :is(
+    [data-ds-part="duration"],
+    .thread-scroll-container [data-content-search-turn-key]
+      .text-size-chat.text-secondary > button[aria-expanded]:not([aria-labelledby])
+  ):is(:hover, :focus-visible) {
+  color: #fff !important;
+  background: rgba(35, 5, 11, .94) !important;
+  border-color: rgba(255, 255, 255, .76) !important;
+}
+
+/* Model and composer menus keep only their component-specific differences. */
+html[data-takemi-theme="true"] [data-radix-menu-content][class*="_ModelPickerDropdownContent_"] {
+  padding: 6px !important;
+}
+html[data-takemi-theme="true"] [data-radix-menu-content][class*="_ModelPickerDropdownContent_"] [role="menuitemradio"] {
+  color: #fff !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 2px 9px 9px 2px !important;
+  font-weight: 650 !important;
+}
+html[data-takemi-theme="true"] [data-radix-menu-content][class*="_ModelPickerDropdownContent_"] [role="menuitemradio"]:is(:hover, :focus, [data-highlighted]) {
+  color: #fff !important;
+  background: rgba(222, 0, 29, .64) !important;
+  border-left-color: #fff !important;
+}
+html[data-takemi-theme="true"] [data-radix-menu-content][class*="_ModelPickerDropdownContent_"] [role="menuitemradio"][aria-checked="true"] {
+  color: #fff !important;
+  background: rgba(156, 0, 24, .44) !important;
+  border-left-color: #f20b2e !important;
+}
+html[data-takemi-theme="true"] [data-composer-overlay-floating-ui] [class*="_suggestionMenu_"] {
+  color: #fff !important;
+  background: var(--takemi-surface-bg) !important;
+  border: 2px solid var(--takemi-surface-border) !important;
+  border-left: 5px solid var(--takemi-surface-accent) !important;
+  border-radius: var(--takemi-surface-radius) !important;
+  box-shadow: var(--takemi-surface-shadow) !important;
+  backdrop-filter: blur(6px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(112%) !important;
+}
+html[data-takemi-theme="true"] [data-composer-overlay-floating-ui] [data-mention-list-scroll-area] [class~="sticky"] {
+  color: #fff !important;
+  background: rgba(81, 0, 13, .9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .72) !important;
+  font-weight: 850 !important;
+  letter-spacing: .04em !important;
+}
+html[data-takemi-theme="true"] [data-composer-overlay-floating-ui] [data-list-navigation-item="true"] {
+  color: #fff !important;
+  background: transparent !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 2px 8px 8px 2px !important;
+}
+html[data-takemi-theme="true"] [data-composer-overlay-floating-ui] [data-list-navigation-item="true"]:is(:hover, :focus, [data-active-item="true"], [data-selected="true"]) {
+  color: #fff !important;
+  background: rgba(210, 0, 27, .55) !important;
+  border-left-color: #fff !important;
+}
+
+/* Browser new-tab pane: a readable, lightly tinted extension of the theme. */
+html[data-takemi-theme="true"] [data-app-shell-tab-panel-controller="right"]:focus-visible {
+  outline: 2px solid #e90019 !important;
+  outline-offset: -2px !important;
+}
+html[data-takemi-theme="true"] [data-browser-sidebar-toolbar="true"] {
+  background: rgba(7, 7, 10, .8) !important;
+  border-bottom: 2px solid #e90019 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-takemi-theme="true"] [data-browser-sidebar-toolbar="true"] input {
+  color: #fff !important;
+  background: rgba(0, 0, 0, .5) !important;
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  border-radius: 4px 12px 4px 12px !important;
+}
+html[data-takemi-theme="true"] [data-new-tab-scroll-root="true"] {
+  color: #fff !important;
+  background: rgba(5, 5, 8, .77) !important;
+  border-left: 3px solid #e90019 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-takemi-theme="true"] [data-new-tab-scroll-root="true"] section > h3 {
+  width: fit-content !important;
+  padding: 4px 16px 5px !important;
+  color: #fff !important;
+  background: #c6001b !important;
+  border-left: 4px solid #fff !important;
+  font-weight: 900 !important;
+  transform: skewX(-8deg) !important;
+}
+html[data-takemi-theme="true"] [data-new-tab-scroll-root="true"] section [class~="bg-primary-soft-alpha"] {
+  background: rgba(6, 6, 9, .78) !important;
+  border: 1px solid rgba(255, 255, 255, .76) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 13px 3px 11px !important;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, .53) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-takemi-theme="true"] [data-new-tab-scroll-root="true"] section [class~="bg-primary-soft-alpha"]:is(:hover, :focus-within) {
+  background: rgba(165, 0, 24, .85) !important;
+  border-color: #fff !important;
+}
+html[data-takemi-theme="true"] [data-new-tab-scroll-root="true"] section li[class*="_tile_"] a > div {
+  background: rgba(7, 7, 10, .74) !important;
+  border: 1px solid rgba(255, 255, 255, .65) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 13px 3px 11px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-takemi-theme="true"] [data-app-shell-tab-controller="right"] [role="tab"][aria-selected="true"] {
+  color: #fff !important;
+  background: rgba(8, 8, 11, .85) !important;
+  border-bottom: 2px solid #e90019 !important;
+  border-radius: 4px 10px 0 0 !important;
+}
+
+/* The integrated terminal uses one translucent reading layer rather than a
+   root + viewport double-black stack. ANSI colors and xterm behavior remain
+   owned by Codex. */
+html[data-takemi-theme="true"] [data-codex-terminal="true"] {
+  color: #fff !important;
+  background: rgba(7, 7, 10, .34) !important;
+  border: 1px solid rgba(255, 255, 255, .52) !important;
+  border-left: 5px solid var(--takemi-surface-accent) !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .34) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-takemi-theme="true"] [data-codex-terminal="true"] .xterm {
+  background: transparent !important;
+}
+html[data-takemi-theme="true"] [data-codex-terminal="true"] .xterm-viewport {
+  background: rgba(5, 5, 8, .8) !important;
+}
+html[data-takemi-theme="true"] [data-codex-terminal="true"] .xterm-screen {
+  background: transparent !important;
+}
+
+/* Settings pages share a translucent black pane over the portrait. */
+/* Current settings headers use a titleContent prefix instead of _shell_. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([class~="group/settings"])
+  [class*="titleContent-"]:has(> h1.heading-xl) {
+  padding: 8px 14px !important;
+  color: #fff !important;
+  background: rgba(8, 8, 11, .94) !important;
+  border-left: 4px solid #e90019 !important;
+  border-radius: 2px 12px 2px 10px !important;
+}
+
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([class~="group/settings"]) [class~="electron:bg-surface"] {
+  background: transparent !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has([class~="group/settings"]) [class*="_shell_"] h1.heading-xl {
+  position: relative !important;
+  width: fit-content !important;
+  padding: 8px 27px 11px !important;
+  color: #fff !important;
+  background: #08080a !important;
+  border: 3px solid #fff !important;
+  border-left: 8px solid #e90019 !important;
+  border-radius: 2px 13px 2px 12px !important;
+  font-size: clamp(25px, 2.7vw, 34px) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.045em !important;
+  text-shadow: 3px 3px 0 #cb001a !important;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, .7) !important;
+  transform: rotate(-1.5deg) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class~="group/settings"] > div > :is(section, div:has(> [class~="@container/settings-row"])) {
+  color: #fff !important;
+  background: rgba(7, 7, 10, .96) !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 17px 4px 14px !important;
+  box-shadow: 5px 7px 20px rgba(0, 0, 0, .22) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  padding: 10px 12px !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class~="group/settings"] > div > section section {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class~="group/settings"] > div > section [style*="--color-background-panel"] {
+  background: rgba(12, 12, 16, .57) !important;
+  border-color: rgba(255, 255, 255, .3) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class~="group/settings"] > div > :is(section, div:has(> [class~="@container/settings-row"])) :is(.text-secondary, .text-tertiary) {
+  color: #d5d5db !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class~="group/settings"] > div > section button:not([role="switch"]):is(:hover, :focus-visible) {
+  color: #fff !important;
+  background: rgba(199, 0, 28, .68) !important;
+  border-color: #fff !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"] [class~="group/settings"] [role="switch"][data-state="checked"] > span:first-child {
+  background: #db001b !important;
+}
+
+/* Plugin catalogue tabs and cards need a solid reading surface. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg):has([role="tab"])
+  [role="tablist"] {
+  width: fit-content !important;
+  padding: 5px 7px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .96) !important;
+  border: 2px solid #fff !important;
+  border-left: 6px solid #e90019 !important;
+  border-radius: 3px 14px 3px 12px !important;
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, .68) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg):has([role="tab"])
+  [role="tab"] {
+  color: rgba(255, 255, 255, .84) !important;
+  background: #111114 !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  border-radius: 2px 9px 2px 8px !important;
+  font-weight: 800 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg):has([role="tab"])
+  [role="tab"][aria-selected="true"] {
+  color: #fff !important;
+  background: #c9001b !important;
+  border-color: #fff !important;
+  text-shadow: 1px 2px 0 #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg):has([role="tab"])
+  [role="tab"]:is(:hover, :focus-visible) {
+  color: #fff !important;
+  background: #7f0013 !important;
+  border-color: #fff !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-lg):has([role="tab"])
+  div.group:has(.text-codex-description) {
+  background: rgba(7, 7, 10, .88) !important;
+  border-color: rgba(255, 255, 255, .46) !important;
+  backdrop-filter: blur(8px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(108%) !important;
+}
+
+/* Settings page groups are layout-only. The visible cards are direct top-level
+   sections; keeping the group transparent prevents Configuration's descendant
+   section wrappers from becoming two extra nested frames. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"]:has(> div > section) {
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] > div > p {
+  margin: 0 !important;
+  padding: 13px 16px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .91) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 13px 3px 11px !important;
+  text-shadow: 0 1px 3px #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class*="_titleContent_"] > :not(h1) {
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-top: 7px !important;
+  padding: 5px 12px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .9) !important;
+  border-left: 4px solid #e90019 !important;
+  border-radius: 2px 10px 10px 2px !important;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, .55) !important;
+  text-shadow: 0 1px 3px #000 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] [role="tablist"],
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] [role="group"] {
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 5px !important;
+  background: rgba(7, 7, 10, .94) !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 12px 3px 10px !important;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, .58) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] [role="tab"] {
+  color: rgba(255, 255, 255, .82) !important;
+  background: #101013 !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  border-radius: 2px 8px 2px 7px !important;
+  font-weight: 800 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] [role="tab"][aria-selected="true"] {
+  color: #fff !important;
+  background: #c9001b !important;
+  border-color: #fff !important;
+  text-shadow: 1px 2px 0 #000 !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] [style*="--color-background-panel"]:not(:has(> [class~="@container/settings-row"])) {
+  background: rgba(8, 8, 11, .88) !important;
+  border-color: rgba(255, 255, 255, .4) !important;
+  backdrop-filter: blur(8px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(108%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]:has(h1.heading-xl)
+  [class~="group/settings"] :is(.text-secondary, .text-tertiary) {
+  color: rgba(255, 255, 255, .82) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75) !important;
+}
+
+/* Settings surfaces that do not use the standard direct-section layout. */
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has(video[src*="appshot-demo-"]) [class~="group/settings"] > div > :first-child:not(.grid),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has(video[src*="appshot-demo-"]) [class~="group/settings"] > div > .grid > *,
+html[data-takemi-theme="true"][data-takemi-settings-page="usage"]
+  main[data-ds-part="main"] [class~="group/settings"] > div > :is(section, article, div):not(.contents),
+html[data-takemi-theme="true"][data-takemi-settings-page="shortcuts"]
+  main[data-ds-part="main"] [class~="group/settings"] > div > :is(section, article, div):not(.contents),
+html[data-takemi-theme="true"][data-takemi-settings-page="family"]
+  main[data-ds-part="main"] [class~="group/settings"] {
+  box-sizing: border-box !important;
+  padding: 13px 16px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .78) !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 17px 4px 14px !important;
+  box-shadow: 5px 7px 20px rgba(0, 0, 0, .28) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+
+html[data-takemi-theme="true"][data-takemi-settings-page="pets"]
+  main[data-ds-part="main"] [class~="group/settings"] fieldset,
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [class~="group/settings"] fieldset {
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .82) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 17px 4px 14px !important;
+  box-shadow: 5px 7px 20px rgba(0, 0, 0, .3) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+}
+
+html[data-takemi-theme="true"][data-takemi-settings-page="pets"]
+  main[data-ds-part="main"] [class~="group/settings"] button:has(> [data-avatar-id]),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [class~="group/settings"] button:has(> [data-avatar-id]) {
+  color: #fff !important;
+  background: rgba(12, 12, 16, .9) !important;
+  border: 1px solid rgba(255, 255, 255, .4) !important;
+  border-left: 4px solid rgba(233, 0, 25, .78) !important;
+  border-radius: 4px 14px 4px 12px !important;
+  box-shadow: 3px 5px 14px rgba(0, 0, 0, .24) !important;
+}
+
+html[data-takemi-theme="true"][data-takemi-settings-page="pets"]
+  main[data-ds-part="main"] [class~="group/settings"] button:has(> [data-avatar-id]):is(:hover, :focus-visible),
+html[data-takemi-theme="true"][data-takemi-settings-page="pets"]
+  main[data-ds-part="main"] [class~="group/settings"] button[aria-pressed="true"]:has(> [data-avatar-id]),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [class~="group/settings"]
+    button:has(> [data-avatar-id]):is(:hover, :focus-visible),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [class~="group/settings"]
+    button[aria-pressed="true"]:has(> [data-avatar-id]) {
+  color: #fff !important;
+  background: rgba(108, 0, 16, .92) !important;
+  border-color: rgba(255, 255, 255, .82) !important;
+}
+
+html[data-takemi-theme="true"][data-takemi-settings-page="plugins"]
+  main[data-ds-part="main"] [class~="group/settings"] div.group:has([role="switch"]),
+html[data-takemi-theme="true"][data-takemi-settings-page="plugins"]
+  main[data-ds-part="main"] [class~="group/settings"] > div > div:has(> [role="switch"]),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [data-avatar-id] {
+  box-sizing: border-box !important;
+  padding: 12px 14px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .74) !important;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 4px 15px 4px 12px !important;
+  box-shadow: 4px 6px 16px rgba(0, 0, 0, .26) !important;
+  backdrop-filter: blur(7px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(108%) !important;
+}
+
+html[data-takemi-theme="true"][data-takemi-settings-page="plugins"]
+  main[data-ds-part="main"] [class~="group/settings"] div.group:has([role="switch"]):is(:hover, :focus-within),
+html[data-takemi-theme="true"]
+  main[data-ds-part="main"]:has([data-avatar-id]) [data-avatar-id]:is(:hover, :focus-visible, :focus-within) {
+  background: rgba(35, 5, 11, .86) !important;
+  border-color: rgba(255, 255, 255, .72) !important;
+}
+
+/* Installed plugin detail pages use a separate layout from the plugin catalog. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class*="_sections_"]:has(> header[class*="_header_"] h1) > header,
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class*="_sections_"]:has(> header[class*="_header_"] h1) > div:not(.contents),
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class*="_sections_"]:has(> header[class*="_header_"] h1) section {
+  box-sizing: border-box !important;
+  padding: 13px 16px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .89) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 15px 3px 12px !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .36) !important;
+  backdrop-filter: blur(8px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(108%) !important;
+}
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [class*="_sections_"]:has(> header[class*="_header_"] h1) :is(.text-secondary, .text-tertiary) {
+  color: rgba(255, 255, 255, .86) !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+/* Readable assistant replies in ordinary ChatGPT chats. Codex task messages do not
+   use the ChatGPT selection container, so their existing presentation is preserved. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  [data-chatgpt-selection-conversation-id]:has(> [data-markdown-text-style="assistant-message"]) {
+  box-sizing: border-box !important;
+  padding: 17px 20px 19px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .74) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 15px 3px 12px !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .36) !important;
+  backdrop-filter: blur(6px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(108%) !important;
+}
+
+/* The 26.1002 profile route has no public page-level marker. The runtime adds
+   data-takemi-profile-page after finding its current page/content module pair.
+   Paint one unified reading card rather than boxing every statistic and chart. */
+html[data-takemi-theme="true"][data-takemi-profile-page="true"]
+  main[data-ds-part="main"] [class*="_page_1eppv_"] {
+  background: transparent !important;
+}
+html[data-takemi-theme="true"][data-takemi-profile-page="true"]
+  main[data-ds-part="main"] [class*="_page_1eppv_"] > [class*="_content_1eppv_"] {
+  box-sizing: border-box !important;
+  margin-block: 18px 28px !important;
+  padding: 24px 24px 28px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .74) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 15px 3px 12px !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .36) !important;
+  backdrop-filter: blur(6px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(108%) !important;
+}
+
+/* Markdown and plain-text file previews own this exact scroll/content pair.
+   Keep the tab panel itself transparent so terminals, diffs, source editors,
+   images and websites are not turned into one full-page veil. */
+html[data-takemi-theme="true"]
+  [role="tabpanel"][data-app-shell-tab-panel-controller]
+  [class~="bg-surface"][class~="text-start"][class~="overflow-y-auto"] {
+  background: transparent !important;
+}
+html[data-takemi-theme="true"]
+  [role="tabpanel"][data-app-shell-tab-panel-controller]
+  [class~="bg-surface"][class~="text-start"][class~="overflow-y-auto"]
+  > [class~="mx-auto"][class~="w-full"] {
+  box-sizing: border-box !important;
+  width: calc(100% - 36px) !important;
+  margin: 18px auto 28px !important;
+  padding: 64px 24px 28px !important;
+  color: #fff !important;
+  background: rgba(7, 7, 10, .74) !important;
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 15px 3px 12px !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .36) !important;
+  backdrop-filter: blur(6px) saturate(108%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(108%) !important;
+}
+
+/* Reasoning and expanded tool details need the same readable mask as replies.
+   Override Dream Skin's lighter, expensive full-surface glass only here. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  .thread-scroll-container [data-local-conversation-item-target-ids],
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  .thread-scroll-container :is(
+    [data-markdown-text-style="reasoning"]:not(details *):not([data-response-annotation-conversation] *),
+    [data-testid*="reasoning" i]:not(details *):not([data-response-annotation-conversation] *),
+    [data-testid*="thinking" i]:not(details *):not([data-response-annotation-conversation] *),
+    details
+  ) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: var(--takemi-surface-bg-soft) !important;
+  border: 1px solid rgba(255, 255, 255, .46) !important;
+  border-left: 5px solid #e90019 !important;
+  border-radius: 3px 15px 3px 12px !important;
+  box-shadow: 5px 7px 0 rgba(0, 0, 0, .34) !important;
+  padding: 14px 18px !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* ChatGPT Work renders the currently streaming commentary and tool activity in
+   an active-page tail outside the legacy thread scroll container. Give that
+   changing content a lighter shared veil, while leaving completed replies to
+   their normal reading card. */
+html[data-takemi-theme="true"]
+  [data-app-shell-active-page="true"] [data-turn-key^="history-content:tail:"]
+  :is(
+    [data-response-annotation-conversation][data-response-annotation-target]:not([data-local-conversation-final-assistant] *),
+    [data-local-conversation-item-target-ids]
+  ) {
+  box-sizing: border-box !important;
+  color: #fff !important;
+  background: rgb(7 7 10 / var(--takemi-message-alpha, .56)) !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  border-left: 4px solid rgba(233, 0, 25, .72) !important;
+  border-radius: 3px 13px 3px 10px !important;
+  box-shadow: 3px 5px 14px rgba(0, 0, 0, .22) !important;
+  padding: 10px 14px !important;
+  backdrop-filter: blur(3px) saturate(106%) !important;
+  -webkit-backdrop-filter: blur(3px) saturate(106%) !important;
+}
+
+/* The collapsed "thought for …" row is the summary of the same surface.
+   Keep it readable without creating a second nested panel. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  .thread-scroll-container details > summary {
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Final replies already own an outer reading panel. Avoid a second nested box. */
+html[data-takemi-theme="true"] main[data-ds-part="main"]
+  .thread-scroll-container [data-local-conversation-final-assistant]
+  [data-response-annotation-conversation][data-response-annotation-target] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 1.5.26 preferences are opt-in. Keep the default Persona composition, but
+   let regional controls replace the painted surface rather than fade text. */
+html[data-takemi-theme="true"][data-dream-appearance~="sidebar"] aside[data-ds-part="sidebar"] {
+  background: rgb(6 6 9 / var(--ds-sidebar-alpha)) !important;
+}
+html[data-takemi-theme="true"][data-dream-appearance~="message"]
+  :is([data-ds-part="message"], .thread-scroll-container [data-local-conversation-item-target-ids],
+    .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+    .thread-scroll-container details, [data-turn-key^="history-content:tail:"] [data-local-conversation-item-target-ids],
+    [data-turn-key^="history-content:tail:"] [data-response-annotation-conversation][data-response-annotation-target]):not(:where([data-ds-part="message"] *)) {
+  --takemi-message-alpha: var(--ds-message-alpha);
+  --takemi-surface-bg-soft: rgb(7 7 10 / var(--ds-message-alpha));
+  background-color: rgb(7 7 10 / var(--ds-message-alpha)) !important;
+}
+html[data-takemi-theme="true"][data-dream-appearance~="messageFocused"]
+  :is([data-ds-part="message"], .thread-scroll-container [data-local-conversation-item-target-ids],
+    .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+    .thread-scroll-container details, [data-turn-key^="history-content:tail:"] [data-local-conversation-item-target-ids],
+    [data-turn-key^="history-content:tail:"] [data-response-annotation-conversation][data-response-annotation-target]):not(:where([data-ds-part="message"] *)):is(:hover, :focus-within) {
+  --takemi-message-alpha: var(--ds-message-focused-alpha);
+  --takemi-surface-bg-soft: rgb(7 7 10 / var(--ds-message-focused-alpha));
+  background-color: rgb(7 7 10 / var(--ds-message-focused-alpha)) !important;
+}
+html[data-takemi-theme="true"][data-dream-appearance~="composer"] [data-ds-part="composer"] {
+  --takemi-composer-alpha: var(--ds-composer-alpha);
+}
+html[data-takemi-theme="true"][data-dream-appearance~="composerFocused"] [data-ds-part="composer"]:focus-within {
+  --takemi-composer-alpha: var(--ds-composer-focused-alpha);
+}
+/* Do not create a second painted rectangle behind the polygon composer. */
+html[data-takemi-theme="true"][data-dream-appearance] [data-ds-part="composer"] {
+  background: transparent !important;
+}
+/* Cut the inner polygon out of the outline when a surface preference is
+   active. Otherwise reducing the inner alpha would expose a white plate. */
+html[data-takemi-theme="true"]:is(
+  [data-dream-appearance~="composer"], [data-dream-appearance~="composerFocused"],
+  [data-dream-appearance~="composer-color"], [data-dream-appearance~="composer-frost"])
+  [data-ds-part="composer"]::before {
+  clip-path: polygon(evenodd,
+    0 13%, 2% 0, 94% 0, 100% 11%, 100% 82%, 98% 100%, 6% 100%, 4% 89%, 0 89%, 0 13%,
+    4px calc(13% + 2.96px), calc(2% + 3.84px) 4px, calc(94% - 3.52px) 4px,
+    calc(100% - 4px) calc(11% + 3.12px), calc(100% - 4px) calc(82% - 2.56px),
+    calc(98% - 3.84px) calc(100% - 4px), calc(6% + 3.52px) calc(100% - 4px),
+    calc(4% + 3.68px) calc(89% - 3.12px), 4px calc(89% - 3.12px), 4px calc(13% + 2.96px)
+  ) !important;
+}
+}
+
+@layer dreamskin-appearance {
+  /* Upstream's frost uses ::before; Persona already owns that pseudo-element
+     for its outline. Frost the inner ::after surface instead. */
+  html[data-takemi-theme="true"][data-dream-appearance] [data-ds-part="composer"] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  html[data-takemi-theme="true"][data-dream-appearance~="composer-frost"] [data-ds-part="composer"]::before {
+    background: linear-gradient(105deg, #ed0019 0 15px, #fff 15px 100%) !important;
+    filter: drop-shadow(5px 6px 0 #000) !important;
+    backdrop-filter: none !important;
+  }
+  /* Keep one wallpaper, aligned to the conversation pane, with the user's tint. */
+  html[data-takemi-theme="true"][data-dream-appearance~="wallpaper"] body {
+    background-image: none !important;
+  }
+  html[data-takemi-theme="true"][data-dream-appearance~="wallpaper"] main[data-ds-part="main"] {
+    background-image: linear-gradient(var(--ds-wallpaper-overlay), var(--ds-wallpaper-overlay)), var(--dream-skin-art) !important;
+    background-position: center, var(--dream-art-focus-x, 42%) var(--dream-art-focus-y, 34%) !important;
+    background-size: 100% 100%, cover !important;
+  }
+}
+
+/* One glass material for user, assistant, streaming commentary, tools and
+   reasoning. Paint only the outer message owner; never fade text or native
+   execution-summary transitions. */
+@layer dreamskin-takemi {
+  html[data-takemi-theme="true"] {
+    --takemi-glass-alpha: var(--ds-user-surface-alpha,.56);
+    --takemi-composer-alpha: var(--ds-user-surface-alpha,.60);
+    --takemi-glass-blur: 12px;
+    --takemi-glass-rgb: 9 10 15;
+  }
+  html[data-takemi-theme="true"][data-dream-appearance~="message"] {
+    --takemi-glass-alpha: var(--ds-message-alpha);
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-glass-owner],
+  html[data-takemi-theme="true"][data-dream-skin="active"] main[data-ds-part="main"] [data-takemi-glass-owner] {
+    background: rgb(var(--takemi-glass-rgb) / var(--takemi-glass-alpha)) !important;
+    backdrop-filter: blur(var(--takemi-glass-blur)) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(var(--takemi-glass-blur)) saturate(115%) !important;
+    border: 1px solid rgba(255,255,255,.36) !important;
+    border-left: 4px solid #e90019 !important;
+    border-radius: 4px 16px 4px 13px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18) !important;
+    padding: 14px 18px !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] main[data-ds-part="main"] [data-takemi-glass-nested],
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-glass-inner] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-takemi-theme="true"][data-dream-appearance~="messageFocused"] [data-takemi-glass-owner]:is(:hover,:focus-within) {
+    --takemi-glass-alpha: var(--ds-message-focused-alpha);
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-ds-part="composer"]::before {
+    clip-path: polygon(evenodd,
+      0 13%, 2% 0, 94% 0, 100% 11%, 100% 82%, 98% 100%, 6% 100%, 4% 89%, 0 89%, 0 13%,
+      4px calc(13% + 2.96px), calc(2% + 3.84px) 4px, calc(94% - 3.52px) 4px,
+      calc(100% - 4px) calc(11% + 3.12px), calc(100% - 4px) calc(82% - 2.56px),
+      calc(98% - 3.84px) calc(100% - 4px), calc(6% + 3.52px) calc(100% - 4px),
+      calc(4% + 3.68px) calc(89% - 3.12px), 4px calc(89% - 3.12px), 4px calc(13% + 2.96px)
+    ) !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-ds-part="composer"]::after {
+    background: rgb(var(--ds-composer-override-color, 9 10 15) / var(--takemi-composer-alpha,.60)) !important;
+    backdrop-filter: var(--ds-composer-override-blur, blur(12px) saturate(115%)) !important;
+    -webkit-backdrop-filter: var(--ds-composer-override-blur, blur(12px) saturate(115%)) !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [class~="group/settings"] > div >
+    :is(section,div:has(> [class~="@container/settings-row"])) {
+    background: rgba(9,10,15,.74) !important;
+    backdrop-filter: blur(12px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
+    padding: 14px 18px !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [class*="titleContent-"]:has(> h1.heading-xl) {
+    padding: 10px 22px 12px !important;
+    background: rgba(9,10,15,.72) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+}
+
+@layer dreamskin-takemi {
+  /* The new animated work headline keeps a hidden sizing copy and a visible
+     overlay. Style their shared frame without removing native animation. */
+  html[data-takemi-theme="true"] [data-ds-part="home-hero"] > div:has(> h1[aria-hidden][inert]) {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    margin-inline: auto !important;
+  }
+  html[data-takemi-theme="true"] [data-ds-part="home-hero"]
+    > div:has(> h1[aria-hidden][inert]) > .absolute {
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 13px 27px 17px 32px !important;
+  }
+  html[data-takemi-theme="true"] [data-ds-part="home-hero"]
+    > div:has(> h1[aria-hidden][inert]) :is(h1,.heading-xl) {
+    font: inherit !important;
+    color: inherit !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+  }
+  /* Work mode has a taller composer and attached utility rail. Fixed bevels
+     keep its corners continuous as the editor grows. Only paint pseudos;
+     clipping the root would also clip its menus. */
+  html[data-takemi-theme="true"] [data-ds-part="composer"]:has([data-composer-utility-rail]) {
+    padding: 8px 12px !important;
+  }
+  html[data-takemi-theme="true"] [data-ds-part="composer"]:has([data-composer-utility-rail])::before {
+    clip-path: polygon(evenodd,
+      0 12px, 12px 0, calc(100% - 24px) 0, 100% 12px,
+      100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px,
+      4px 14px, 14px 4px, calc(100% - 26px) 4px, calc(100% - 4px) 14px,
+      calc(100% - 4px) calc(100% - 14px), calc(100% - 14px) calc(100% - 4px),
+      14px calc(100% - 4px), 4px calc(100% - 14px), 4px 14px) !important;
+  }
+  html[data-takemi-theme="true"] [data-ds-part="composer"]:has([data-composer-utility-rail])::after {
+    clip-path: polygon(0 10px, 10px 0, calc(100% - 22px) 0, 100% 10px,
+      100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)) !important;
+  }
+}
+
+@layer dreamskin-takemi {
+  /* Dot embeds two messaging roots and a native main. Let the wallpaper of
+     the outer app show through; do not repaint overlays or attachment media. */
+  html[data-takemi-theme="true"] [data-takemi-dot-root],
+  html[data-takemi-theme="true"] [data-takemi-dot-canvas],
+  html[data-takemi-theme="true"] [data-takemi-dot-row] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-takemi-theme="true"] [data-takemi-dot-row] > [data-takemi-glass-owner] {
+    max-width: calc(100% - 8px) !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html[data-takemi-theme="true"] [data-takemi-dot-row] .message-bubble {
+    color: #fff !important;
+  }
+  html[data-takemi-theme="true"] [data-takemi-dot-row] [data-dot-request-card] {
+    border: 1px solid rgba(255,255,255,.24) !important;
+    border-radius: 10px !important;
+  }
+}
+
+@layer dreamskin-takemi {
+  /* Folder ribbons carry the project hierarchy; individual chats stay plain. */
+  html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-row] {
+    border-left: 0 !important;
+  }
+  html[data-takemi-theme="true"] aside [data-app-action-sidebar-thread-row]::before {
+    content: none !important;
+    display: none !important;
+  }
+  /* Markdown toolbars hide their child controls until hover/focus. Painting
+     their always-visible outer positioner leaves an empty 80px rectangle. */
+  html[data-takemi-theme="true"] [data-block-actions][data-markdown-copy] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root] {
+    position: relative !important;
+    isolation: isolate !important;
+    background: rgba(5,5,8,.42) !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root]::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background: linear-gradient(rgba(5,5,8,.48),rgba(5,5,8,.48)), var(--dream-skin-art) !important;
+    background-size: cover !important;
+    background-position: var(--dream-art-focus-x,42%) var(--dream-art-focus-y,34%) !important;
+    filter: blur(10px) !important;
+    opacity: .75 !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root] > div {
+    padding-top: max(24px,var(--right-panel-composer-overlay-top-reserve,0px)) !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root] section[aria-labelledby] {
+    padding: 14px 16px 16px !important;
+    background: rgba(7,7,10,.70) !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    border-left: 5px solid #e90019 !important;
+    border-radius: 4px 16px 4px 13px !important;
+    box-shadow: 4px 6px 14px rgba(0,0,0,.24) !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root] section h3 {
+    width: fit-content !important;
+    padding: 4px 16px 5px !important;
+    color: #fff !important;
+    background: #c6001b !important;
+    border-left: 4px solid #fff !important;
+    font-weight: 900 !important;
+    transform: skewX(-8deg) !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root]
+    section button:not([aria-haspopup]) > div[class~="bg-secondary-soft"] {
+    color: #fff !important;
+    background: rgba(6,6,9,.74) !important;
+    border: 1px solid rgba(255,255,255,.65) !important;
+    border-left: 4px solid #e90019 !important;
+    border-radius: 3px 13px 3px 11px !important;
+    box-shadow: 3px 4px 0 rgba(0,0,0,.4) !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root]
+    section button:not([aria-haspopup]):is(:hover,:focus-visible) > div[class~="bg-secondary-soft"] {
+    background: rgba(165,0,24,.85) !important;
+    border-color: #fff !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root]
+    [data-menu-overlay-surface]:has(input[data-browser-sidebar-address-input]) {
+    background: rgba(7,7,10,.8) !important;
+    border: 1px solid rgba(255,255,255,.65) !important;
+    border-left: 4px solid #e90019 !important;
+    border-radius: 4px 14px 4px 12px !important;
+    box-shadow: none !important;
+  }
+  html[data-takemi-theme="true"] [data-new-tab-scroll-root]
+    [data-menu-overlay-surface]:has(input[data-browser-sidebar-address-input])::before {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+@layer dreamskin-takemi {
+  html[data-takemi-theme="true"] [data-takemi-settings-canvas] {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-settings-card] {
+    box-sizing: border-box !important;
+    color: #fff !important;
+    background: rgba(9,10,15,.74) !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    border-left: 5px solid #e90019 !important;
+    border-radius: 4px 17px 4px 14px !important;
+    box-shadow: 5px 7px 20px rgba(0,0,0,.22) !important;
+    backdrop-filter: blur(12px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
+    padding: 14px 18px !important;
+    --settings-surface-background: transparent !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-settings-card="profile"] {
+    padding: 24px !important;
+    margin-block: 18px 28px !important;
+  }
+  html[data-takemi-theme="true"] [data-takemi-settings-card] :is(.text-secondary,.text-tertiary) {
+    color: #d5d5db !important;
+  }
+  html[data-takemi-theme="true"] [data-takemi-settings-inner] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@layer dreamskin-takemi {
+  /* Match Chat's reading card rather than letting a bright patch of artwork
+     make a Dot reply look like a different bubble type. */
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-dot-root] [data-takemi-dot-row] > [data-takemi-glass-owner] {
+    background: rgba(7,7,10,.74) !important;
+    padding: 14px 18px !important;
+    border-left-width: 5px !important;
+    border-radius: 3px 15px 3px 12px !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"][data-dream-appearance~="message"]
+    [data-takemi-dot-root] [data-takemi-dot-row] > [data-takemi-glass-owner] {
+    background: rgb(7 7 10 / var(--ds-message-alpha)) !important;
+  }
+  html[data-takemi-theme="true"][data-dream-skin="active"] [data-takemi-dot-row] .message-bubble {
+    padding: 0 !important;
+  }
 }
